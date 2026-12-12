@@ -1,0 +1,108 @@
+/* Cartel de confirmación (ModalConfirmacion.js). El fondo (.modal-overlay) y
+   su animación de entrada son los de siempre (transiciones.css). */
+.modal-confirmacion {
+  width: 100%;
+  max-width: 440px;
+  box-sizing: border-box;
+  padding: 24px;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-2xl);
+  background: var(--neutral-0);
+  box-shadow: var(--shadow-xl);
+}
+
+/* Con × arriba a la derecha (cambios sin guardar): el título le deja lugar. */
+.modal-confirmacion-cerrable {
+  position: relative;
+}
+
+.modal-confirmacion-cerrable h3 {
+  padding-right: 32px;
+}
+
+.modal-confirmacion-cerrar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--neutral-600);
+  cursor: pointer;
+  transition: background var(--t-estado) var(--t-curva), color var(--t-estado) var(--t-curva);
+}
+
+.modal-confirmacion-cerrar:hover:not(:disabled) {
+  background: var(--neutral-100);
+  color: var(--neutral-900);
+}
+
+.modal-confirmacion-cerrar svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.modal-confirmacion h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  color: var(--blue-900);
+}
+
+.modal-confirmacion-texto {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--neutral-700);
+}
+
+.modal-confirmacion-texto p {
+  margin: 0 0 8px;
+}
+
+.modal-confirmacion-acciones {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+/* Acción destructiva (cerrar la búsqueda): mismo botón primario, en rojo.
+   Rojo fijo (no --peligro, que en modo oscuro se aclara): lleva texto
+   blanco encima, igual que los --marca-*. */
+.btn-primario.modal-confirmacion-peligro {
+  background: #B42318;
+  border-color: #B42318;
+}
+
+.btn-primario.modal-confirmacion-peligro:hover:not(:disabled) {
+  background: #B42318;
+  border-color: #B42318;
+  box-shadow: 0 4px 14px rgba(180, 35, 24, 0.25);
+  filter: brightness(0.92);
+}
+
+/* Tocar afuera de un cartel con algo escrito (rebote.js): no se cierra y la
+   caja rebota apenas, para mostrar que sigue ahí. */
+.modal-rebote {
+  animation: modal-rebote var(--t-modal) var(--t-curva);
+}
+
+@keyframes modal-rebote {
+  0%, 100% { transform: none; }
+  30% { transform: scale(1.015); }
+  60% { transform: scale(0.995); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-rebote { animation: none; }
+}

@@ -1,0 +1,90 @@
+/* Reportar conversación (ReportarConversacion.js). La caja, el título y los
+   botones son los de ModalConfirmacion.css; las pastillas, las de
+   CartelRespuesta.css (.cr-pastillas). */
+.reportar-conversacion {
+  max-width: 460px;
+}
+
+.reportar-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.reportar-rotulo {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--neutral-900);
+}
+
+.reportar-opcional {
+  font-weight: 400;
+  color: var(--neutral-500);
+}
+
+.reportar-detalle {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-lg);
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+  font: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.reportar-detalle:focus {
+  outline: none;
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px var(--blue-100);
+}
+
+.reportar-bloquear {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  background: var(--blue-50);
+  color: var(--neutral-900);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.reportar-bloquear input {
+  margin-top: 3px;
+  flex: none;
+}
+
+.reportar-bloquear small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.reportar-ok {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--blue-50);
+  color: var(--marca-700);
+}
+
+.reportar-ok svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

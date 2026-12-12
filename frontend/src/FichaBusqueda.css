@@ -1,0 +1,60 @@
+/* Pestaña "Búsqueda" del detalle de una búsqueda (FichaBusqueda.js, 2026-11-23). */
+.fb {
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: 12px;
+}
+.fb-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--neutral-200);
+}
+.fb-cabecera-texto {
+  color: var(--neutral-500);
+  font-size: 14px;
+}
+.fb-seccion {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: start;
+  padding: 18px 20px;
+  border-top: 1px solid var(--neutral-200);
+}
+.fb-seccion:first-of-type { border-top: 0; }
+.fb-seccion-titulo {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--blue-900);
+}
+.fb-datos {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 6px 16px;
+  font-size: 14px;
+  color: var(--neutral-900);
+}
+.fb-datos dt { color: var(--neutral-500); }
+.fb-datos dd { margin: 0; min-width: 0; }
+.fb-texto { white-space: pre-line; }
+.fb-gris { color: var(--neutral-500); }
+.fb-editar { font-size: 13px; white-space: nowrap; }
+.fb-preguntas {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (max-width: 768px) {
+  .fb-seccion { grid-template-columns: minmax(0, 1fr) auto; }
+  .fb-datos { grid-column: 1 / -1; grid-row: 2; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .fb-datos dd { margin-bottom: 8px; }
+}

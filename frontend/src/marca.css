@@ -1,0 +1,560 @@
+/* Color de marca (2026-11-03): los azules del logo como acentos chicos,
+   sin volver a las tarjetas con sombra. Se aplica a todo panel cuyo
+   contenedor tenga la clase .panel-marca (empresa, rookee, facultad, admin
+   y las páginas de detalle). Se importa una sola vez desde index.js. */
+
+/* Rayita de color debajo del título de cada sección. En empresa/facultad/
+   admin el título es .section-header h2; en el panel del rookee, el h2
+   sticky de .main-content (su ::after ya es la línea divisoria). */
+.panel-marca .section-header h2::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 3px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--marca-700), var(--blue-500));
+}
+
+.panel-marca .main-content h2::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  bottom: 9px;
+  width: 32px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--marca-700), var(--blue-500));
+}
+
+/* Cuadradito azul antes de subtítulos y títulos de tarjeta/sección. */
+.panel-marca .admin-subtitulo::before,
+.panel-marca .inicio-card-titulo::before,
+.panel-marca .detalle-seccion-titulo::before,
+.panel-marca .detalle-seccion-titulo-alumno::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 2px;
+  background: var(--blue-500);
+  vertical-align: 0.1em;
+}
+
+/* Métricas (panelComun.js) y tarjetas de Inicio: borde azul al pasar. */
+.panel-marca .admin-metrica,
+.panel-marca .inicio-card {
+  transition: border-color var(--t-estado), transform var(--t-estado);
+}
+
+.panel-marca .admin-metrica:hover {
+  border-color: var(--blue-500);
+  transform: translateY(-1px);
+}
+
+.panel-marca .inicio-card:hover {
+  border-color: var(--blue-100);
+}
+
+.panel-marca .admin-metrica-valor {
+  color: var(--blue-900);
+}
+
+.panel-marca .admin-tabla thead th {
+  background: var(--blue-50);
+  color: var(--blue-900);
+}
+
+/* Fila de filtros de los paneles de facultad y admin: los campos usan el
+   mismo lenguaje que el selector Todos / Estudiantes / Jóvenes
+   profesionales (pastilla, mismo alto y borde). */
+.admin-filtros .admin-input,
+.facultad-filtros .admin-input,
+.facultad-perfil-selector {
+  height: 38px;
+  box-sizing: border-box;
+  border: 1px solid var(--neutral-300);
+  border-radius: 999px;
+  background-color: var(--neutral-0);
+}
+
+.admin-filtros .admin-input,
+.facultad-filtros .admin-input {
+  padding: 0 16px;
+  font-size: 13px;
+  transition: border-color var(--t-estado), box-shadow var(--t-estado);
+}
+
+.admin-filtros select.admin-input {
+  padding-right: 36px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  /* Flecha propia (la nativa no respeta el redondeo en todos los navegadores). */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2357626F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 14px;
+}
+
+.admin-filtros .admin-input:hover,
+.facultad-filtros .admin-input:hover {
+  border-color: var(--blue-500);
+}
+
+.facultad-perfil-selector {
+  align-items: stretch;
+}
+
+.facultad-perfil-selector button {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ---------------------------------------------------------------------------
+   Layout claro (2026-11-03, pedido de Gonzalo: "está todo muy cerrado").
+   Barra superior, barra lateral, títulos de sección y pie comparten el mismo
+   fondo que la pantalla principal; las separaciones son líneas finas que no
+   llegan a los bordes (un background-image de 1px, sin pseudo-elementos, para
+   no pisar los ::after que ya usan estas piezas). El azul queda para lo
+   activo: el ítem elegido, los botones y la franja de bienvenida.
+   Selectores con .panel-container.panel-marca (3 clases) para ganarle a las
+   reglas de PanelEmpresa.css / PanelAlumno.css, que se cargan después. */
+.panel-container.panel-marca {
+  --lienzo: var(--neutral-100);
+  --linea: var(--neutral-200);
+  background: var(--lienzo);
+}
+
+/* Barra superior */
+.panel-container.panel-marca .app-topbar {
+  background: linear-gradient(var(--linea), var(--linea)) no-repeat center bottom / calc(100% - 48px) 1px, var(--lienzo);
+}
+
+.panel-container.panel-marca .sidebar-user {
+  color: var(--neutral-700);
+}
+
+/* Foto o inicial del usuario: mismo tamaño y borde que la campanita y el
+   selector de tema (38px); los tokens la adaptan al tema claro u oscuro. */
+.panel-container.panel-marca .app-topbar-avatar,
+.panel-container.panel-marca .app-topbar-avatar-img {
+  box-sizing: border-box;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--neutral-300);
+  transition: border-color var(--t-estado), color var(--t-estado);
+}
+
+/* Logo de empresa o facultad: entero sobre blanco, como en su perfil
+   (con `cover` se recortaba un logo ancho). La foto del rookee sigue
+   llenando el círculo. */
+.panel-container.panel-marca .app-topbar-avatar-img.app-topbar-avatar-logo {
+  object-fit: contain;
+  background: #fff;
+  padding: 3px;
+}
+
+.panel-container.panel-marca .app-topbar-avatar {
+  background: transparent;
+  color: var(--neutral-700);
+  font-size: 14px;
+}
+
+/* El logo que sube una empresa o facultad va sobre blanco en los dos modos. */
+.panel-container.panel-marca .app-topbar-avatar-img {
+  background: #fff;
+}
+
+.panel-container.panel-marca .app-topbar-user-btn:hover {
+  background: rgba(var(--blue-500-rgb), 0.1);
+}
+
+.panel-container.panel-marca .app-topbar-user-btn:hover .app-topbar-avatar,
+.panel-container.panel-marca .app-topbar-user-btn:hover .app-topbar-avatar-img {
+  border-color: var(--blue-500);
+}
+
+.panel-container.panel-marca .app-topbar-user-btn:hover .app-topbar-avatar {
+  color: var(--blue-900);
+}
+
+/* Rótulo "Admin" al lado del logo (era blanco, pensado para la barra oscura). */
+.panel-container.panel-marca .sidebar-logo-text {
+  color: var(--neutral-500);
+  font-weight: 600;
+}
+
+.panel-container.panel-marca .sidebar-logout {
+  background: transparent;
+  border: 1px solid var(--neutral-300);
+  color: var(--neutral-700);
+  transition: background var(--t-estado), border-color var(--t-estado), color var(--t-estado);
+}
+
+.panel-container.panel-marca .sidebar-logout:hover {
+  background: var(--blue-50);
+  border-color: var(--blue-500);
+  color: var(--blue-900);
+}
+
+.panel-container.panel-marca .app-topbar-logo-divisor {
+  background: var(--neutral-300);
+}
+
+.panel-container.panel-marca .marca-logo-facultad-circulo {
+  border: 1px solid var(--linea);
+}
+
+/* Barra lateral */
+.panel-container.panel-marca .sidebar {
+  background: linear-gradient(var(--linea), var(--linea)) no-repeat right center / 1px calc(100% - 48px), var(--lienzo);
+}
+
+.panel-container.panel-marca .sidebar-item,
+.panel-container.panel-marca .sidebar-subitem {
+  color: var(--neutral-700);
+}
+
+.panel-container.panel-marca .sidebar-item:hover,
+.panel-container.panel-marca .sidebar-subitem:hover {
+  background: rgba(var(--blue-500-rgb), 0.08);
+  color: var(--blue-900);
+}
+
+.panel-container.panel-marca .sidebar-item.active,
+.panel-container.panel-marca .sidebar-subitem.active {
+  background: rgba(var(--blue-500-rgb), 0.14);
+  color: var(--blue-900);
+}
+
+.panel-container.panel-marca .sidebar-icon-circle {
+  background: var(--neutral-0);
+  color: var(--neutral-600);
+  box-shadow: inset 0 0 0 1px var(--linea);
+}
+
+.panel-container.panel-marca .sidebar-item:hover .sidebar-icon-circle,
+.panel-container.panel-marca .sidebar-subitem:hover .sidebar-icon-circle,
+.panel-container.panel-marca .sidebar-item.active .sidebar-icon-circle,
+.panel-container.panel-marca .sidebar-subitem.active .sidebar-icon-circle {
+  background: linear-gradient(135deg, var(--blue-500), var(--marca-900));
+  color: #fff;
+  box-shadow: none;
+}
+
+.panel-container.panel-marca .sidebar-group-label {
+  color: var(--neutral-500);
+}
+
+/* Títulos de sección sticky: mismo fondo que todo lo demás (antes celeste). */
+.panel-container.panel-marca .section-header,
+.panel-container.panel-marca .main-content h2 {
+  background: var(--lienzo);
+}
+
+.panel-container.panel-marca .section-header::after,
+.panel-container.panel-marca .main-content h2::after {
+  border-bottom-color: var(--linea);
+}
+
+
+/* ---------------------------------------------------------------------------
+   Controles de filtro, orden, selección y búsqueda en forma de pastilla
+   (2026-11-03): el mismo lenguaje que la fila de filtros de facultad/admin
+   (.admin-filtros más arriba): 38px de alto, borde fino, redondeo completo,
+   y el estado activo relleno de azul como el selector Todos / Estudiantes /
+   Jóvenes profesionales. Aplica a las barras de filtros del rookee
+   (Ofertas, Mis intereses, etc.) y de la lista de rookees de una oferta
+   (DetalleOfertaEmpresa.js). */
+.panel-container.panel-marca .filtro-toggle-btn,
+.panel-container.panel-marca .filtro-limpiar-btn,
+.panel-container.panel-marca .filtro-caracteristicas-header .seleccion-modo-btn {
+  height: 38px;
+  box-sizing: border-box;
+  padding: 0 16px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 999px;
+  background-color: var(--neutral-0);
+  /* Mismo color de texto y transición que .btn-secundario-outline
+     (botones.css): un filtro y un botón de la misma fila se ven iguales. */
+  color: var(--blue-900);
+  font-size: 13px;
+  font-weight: 600;
+  transition: var(--boton-transicion);
+}
+
+/* Cabecera de filtros: todo centrado en la misma línea (antes un botón
+   más bajo quedaba pegado arriba). */
+.panel-container.panel-marca .filtro-caracteristicas-header {
+  align-items: center;
+}
+
+.panel-container.panel-marca .filtro-toggle-btn,
+.panel-container.panel-marca .filtro-limpiar-btn,
+.panel-container.panel-marca .filtro-caracteristicas-header .seleccion-modo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.panel-container.panel-marca .filtro-toggle-btn:hover,
+.panel-container.panel-marca .filtro-limpiar-btn:hover,
+.panel-container.panel-marca .filtro-caracteristicas-header .seleccion-modo-btn:hover {
+  border-color: var(--blue-500);
+  background-color: var(--neutral-0);
+  color: var(--blue-900);
+}
+
+.panel-container.panel-marca .filtro-toggle-btn.filtro-toggle-btn-activo,
+.panel-container.panel-marca .filtro-caracteristicas-header .seleccion-modo-btn.btn-activo {
+  border-color: var(--marca-700);
+  background-color: var(--marca-700);
+  color: #fff;
+}
+
+.panel-container.panel-marca .filtro-toggle-btn.filtro-toggle-btn-activo:hover,
+.panel-container.panel-marca .filtro-caracteristicas-header .seleccion-modo-btn.btn-activo:hover {
+  border-color: var(--marca-900);
+  background-color: var(--marca-900);
+  color: #fff;
+}
+
+/* Desplegables que abren esos controles: mismos bordes redondeados que las
+   tarjetas, con sombra suave para que floten. */
+.panel-container.panel-marca .orden-lista {
+  border-radius: var(--radius-xl);
+  padding: 6px;
+  box-shadow: var(--shadow-lg);
+}
+
+.panel-container.panel-marca .orden-opcion-btn {
+  border-radius: var(--radius-md);
+}
+
+.panel-container.panel-marca .filtro-panel,
+.panel-container.panel-marca .filtro-caracteristicas-flotante {
+  border-radius: var(--radius-xl);
+}
+
+/* Selector de tema de la barra superior (SelectorTema.js, 2026-11-03). */
+.selector-tema {
+  position: relative;
+}
+
+.selector-tema-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--neutral-300);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--neutral-700);
+  cursor: pointer;
+  transition: background var(--t-estado), border-color var(--t-estado), color var(--t-estado);
+}
+
+.selector-tema-btn:hover,
+.selector-tema-btn[aria-expanded="true"] {
+  border-color: var(--blue-500);
+  background: rgba(var(--blue-500-rgb), 0.1);
+  color: var(--blue-900);
+}
+
+.selector-tema-icono {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.selector-tema-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.selector-tema-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 50;
+  min-width: 200px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-xl);
+  background: var(--neutral-0);
+  box-shadow: var(--shadow-lg);
+  animation: t-aparecer-bajar var(--t-desplegar) var(--t-curva) backwards;
+}
+
+.selector-tema-opcion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--neutral-700);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.selector-tema-opcion:hover {
+  background: rgba(var(--blue-500-rgb), 0.08);
+  color: var(--blue-900);
+}
+
+.selector-tema-opcion.activa {
+  background: rgba(var(--blue-500-rgb), 0.14);
+  color: var(--blue-900);
+}
+
+/* "Editar perfil" en el encabezado de los perfiles de rookee, empresa y
+   facultad (2026-11-07): va a la derecha de todo, en la misma fila que el
+   nombre y los chips. */
+.perfil-encabezado-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.perfil-empresa-badge-header + .perfil-encabezado-acciones {
+  margin-left: 0;
+}
+
+/* Íconos de la barra lateral un poco más grandes (2026-11-07, los cuatro
+   paneles): el círculo pasa de 26 a 32px y el dibujo de ~14 a 18px. */
+.panel-container.panel-marca .sidebar-icon-circle {
+  width: 32px;
+  height: 32px;
+}
+
+.panel-container.panel-marca .sidebar-icon-circle .icon-inline {
+  width: 18px;
+  height: 18px;
+}
+
+.panel-container.panel-marca .sidebar-colapsado .sidebar-subitem .sidebar-icon-circle {
+  width: 26px;
+  height: 26px;
+}
+
+.panel-container.panel-marca .sidebar-colapsado .sidebar-subitem .sidebar-icon-circle .icon-inline {
+  width: 15px;
+  height: 15px;
+}
+
+/* Controles de filtro y orden sobre una lista (2026-11-12 en las Búsquedas del
+   rookee; desde 2026-11-14 también en la lista de rookees de una búsqueda y en
+   cada preselección de la empresa): una línea liviana, con la cantidad a la
+   izquierda y Filtros / Ordenar / Seleccionar como texto a la derecha. Se
+   ponen en azul solo cuando hacen algo (filtros puestos, modo selección).
+   Especificidad de 4 clases para ganarle a las pastillas de arriba. Un
+   control de filtro u orden nuevo sobre una lista usa este formato. */
+.busquedas-controles {
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 4px;
+}
+
+.busquedas-cantidad {
+  font-size: 14px;
+  color: var(--neutral-600);
+}
+
+.busquedas-controles-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 18px;
+  margin-left: auto;
+}
+
+.panel-container.panel-marca .busquedas-controles .filtro-toggle-btn,
+.panel-container.panel-marca .busquedas-controles .filtro-limpiar-btn,
+.panel-container.panel-marca .busquedas-controles .seleccion-modo-btn {
+  height: 32px;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: var(--neutral-600);
+  font-size: 14px;
+  font-weight: 500;
+  gap: 4px;
+  margin: 0;
+}
+
+.panel-container.panel-marca .busquedas-controles .filtro-toggle-btn:hover,
+.panel-container.panel-marca .busquedas-controles .filtro-limpiar-btn:hover,
+.panel-container.panel-marca .busquedas-controles .seleccion-modo-btn:hover {
+  background: none;
+  color: var(--blue-900);
+}
+
+.panel-container.panel-marca .busquedas-controles .filtro-toggle-btn:focus-visible,
+.panel-container.panel-marca .busquedas-controles .seleccion-modo-btn:focus-visible,
+.panel-container.panel-marca .busquedas-controles .filtro-limpiar-btn:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.panel-container.panel-marca .busquedas-controles .filtro-toggle-btn.con-filtros,
+.panel-container.panel-marca .busquedas-controles .seleccion-modo-btn.activo {
+  color: var(--marca-700);
+  font-weight: 600;
+}
+
+/* Listas del panel de facultad (2026-11-21): a la izquierda de la línea va
+   el buscador (si la lista tiene) y la cantidad. */
+.facultad-filtros-izq {
+  display: flex;
+  flex: 1 1 320px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  min-width: 0;
+}
+
+/* La lista de "Ordenar" se abre hacia la izquierda: el botón quedó a la derecha. */
+.busquedas-controles .orden-dropdown:not(.filtros-dropdown) .orden-lista,
+.busquedas-controles .filtros-dropdown .orden-lista {
+  left: auto;
+  right: 0;
+}
+
+/* El logo de la barra superior lleva al Inicio en los tres paneles (2026-11-27). */
+.app-topbar-logo-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.app-topbar-logo-btn:focus-visible {
+  outline: 2px solid var(--marca-700);
+  outline-offset: 4px;
+}

@@ -1,0 +1,45 @@
+/* Campo de fecha dd/mm/aaaa (CampoFecha.js). El input toma el estilo
+   del formulario donde está; acá solo se acomoda el botón del calendario. */
+.campo-fecha,
+.campo-fecha-caja {
+  position: relative;
+  width: 100%;
+}
+
+.campo-fecha-caja > input[type="text"] {
+  width: 100%;
+  padding-right: 42px;
+}
+
+.campo-fecha-calendario {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  height: 100%;
+  width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--neutral-600);
+  cursor: pointer;
+  transition: color var(--t-estado) var(--t-curva);
+}
+
+.campo-fecha-calendario:hover {
+  color: var(--marca-700);
+}
+
+/* El selector nativo solo se usa para abrir el calendario. */
+.campo-fecha-selector {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  border: 0;
+  padding: 0;
+}

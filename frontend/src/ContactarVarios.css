@@ -1,0 +1,121 @@
+/* Tarjeta para escribirles a varios rookees a la vez (ContactarVarios.js).
+   Usa el marco de .modal-confirmacion; acá solo lo propio. */
+.modal-confirmacion.contactar-varios {
+  max-width: 560px;
+}
+
+.contactar-varios-destinatarios {
+  margin: -4px 0 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--neutral-600);
+}
+
+.contactar-varios-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.contactar-varios-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--neutral-900);
+}
+
+.contactar-varios-campo {
+  min-height: 140px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 12px 14px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-xl);
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  outline: none;
+  cursor: text;
+  transition: border-color var(--t-estado), box-shadow var(--t-estado);
+}
+
+.contactar-varios-campo:focus {
+  border-color: var(--blue-700);
+  box-shadow: 0 0 0 3px var(--blue-100);
+}
+
+/* Placeholder: con el campo vacío (puede quedar un <br> suelto). */
+.contactar-varios-campo.vacio::before {
+  content: attr(data-placeholder);
+  color: var(--neutral-500);
+  pointer-events: none;
+}
+
+/* Chip de la variable "Nombre" dentro del texto. */
+.variable-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 1px;
+  padding: 0 2px 0 8px;
+  border: 1px solid var(--blue-100);
+  border-radius: var(--radius-pill);
+  background: var(--blue-50);
+  color: var(--blue-700);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  vertical-align: baseline;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.variable-chip-quitar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-circle);
+  background: transparent;
+  color: inherit;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--t-estado);
+}
+
+.variable-chip-quitar:hover {
+  background: var(--blue-100);
+}
+
+.contactar-varios-ayuda {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--neutral-600);
+}
+
+.contactar-varios-ayuda em {
+  color: var(--neutral-700);
+  white-space: pre-wrap;
+}
+
+.contactar-varios .error-message {
+  margin-top: 10px;
+}
+
+.contactar-varios-fallidos {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.contactar-varios-fallidos li {
+  margin-bottom: 4px;
+}

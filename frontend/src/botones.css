@@ -1,0 +1,434 @@
+/* ===========================================================================
+   Botones de rookee (2026-11-05, pedido de Gonzalo: "unificar criterios de
+   diseño, tamaño, formato y colores de los botones en todos los paneles").
+   ÚNICO lugar donde se define cómo se ve un botón. Se importa una sola vez
+   desde index.js. Antes había copias de .btn-primario/.btn-secundario-outline
+   en PanelAlumno.css y PanelEmpresa.css, y una docena de clases sueltas
+   (.modal-btn-confirmar, .descartar-btn, .archivar-btn, .login-btn, ...) con
+   radios, altos y colores distintos que quedaban desalineados entre sí.
+
+   Lenguaje: el mismo de los controles de filtro de la presentación de marca
+   (marca.css): pastilla (redondeo completo), borde fino, alto fijo.
+
+   Variantes (una por botón):
+     .btn-primario           acción principal: relleno azul de marca.
+     .btn-secundario-outline el resto de las acciones: borde fino.
+     .link-btn               acción dentro de un texto ("Reintentar",
+                             "Ver plan premium"): texto azul, sin borde.
+   Modificadores:
+     .btn-chico   32px (tarjetas, tablas, listas). Sin modificador: 38px.
+     .btn-grande  44px (formularios de acceso: login, registro, MFA).
+     .btn-activo  toggle encendido (Preseleccionado, Cancelar selección,
+                  Pendientes/Resueltos): relleno azul, igual que un filtro
+                  activo.
+     .btn-peligro acción destructiva (Eliminar, Suspender): texto rojo.
+
+   Reglas para que no se vuelvan a desalinear:
+   - Un botón nuevo usa una de estas clases; no se le da padding, radio,
+     alto, borde ni color propios en otra hoja (sí ancho, margen o
+     align-self, que son de layout).
+   - En una fila de controles de 38px (barras de filtros), los botones van
+     sin .btn-chico; si igual lo traen, la regla de más abajo los lleva a
+     38px.
+   - Colores siempre con tokens (modo oscuro): el relleno con --marca-*, que
+     no se invierte, y el texto blanco encima como #fff.
+   ======================================================================== */
+
+:root {
+  --peligro: #B42318;
+  --peligro-fondo: #FEF3F2;
+  /* Duración común de los cambios de estado de un botón (hover, foco,
+     activo). Las animaciones de entrada viven en transiciones.css. */
+  --boton-transicion: background-color 0.22s ease, border-color 0.22s ease,
+    color 0.22s ease, box-shadow 0.22s ease, transform 0.12s ease;
+}
+
+:root[data-tema="oscuro"] {
+  --peligro: #F97066;
+  --peligro-fondo: rgba(249, 112, 102, 0.12);
+}
+
+/* --- Base común ---------------------------------------------------------- */
+.btn-primario,
+.btn-secundario-outline,
+.login-btn,
+.login-btn-google,
+.login-btn-secundario,
+.registro-btn,
+.registro-btn-secundario,
+.cv-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  min-height: 38px;
+  padding: 8px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--boton-transicion);
+}
+
+/* En una columna flex, los botones de acción se achican a su texto; los de
+   los formularios de acceso (login, registro, MFA) ocupan todo el ancho. */
+.btn-primario,
+.btn-secundario-outline {
+  align-self: flex-start;
+}
+
+/* --- Primario ------------------------------------------------------------ */
+.btn-primario,
+.login-btn,
+.registro-btn {
+  background: var(--marca-700);
+  border-color: var(--marca-700);
+  color: #fff;
+}
+
+.btn-primario:hover:not(:disabled),
+.login-btn:hover:not(:disabled),
+.registro-btn:hover:not(:disabled) {
+  background: var(--marca-900);
+  border-color: var(--marca-900);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(var(--blue-500-rgb), 0.28);
+}
+
+/* --- Secundario ---------------------------------------------------------- */
+.btn-secundario-outline,
+.login-btn-google,
+.login-btn-secundario,
+.registro-btn-secundario,
+.cv-upload-btn {
+  background: var(--neutral-0);
+  border-color: var(--neutral-300);
+  color: var(--blue-900);
+}
+
+.btn-secundario-outline:hover:not(:disabled),
+.login-btn-google:hover:not(:disabled),
+.login-btn-secundario:hover:not(:disabled),
+.registro-btn-secundario:hover:not(:disabled),
+.cv-upload-btn:hover {
+  background: var(--blue-50);
+  border-color: var(--blue-500);
+  color: var(--blue-900);
+}
+
+/* Toggle encendido: mismo relleno que un filtro activo (marca.css). */
+.btn-secundario-outline.btn-activo,
+.btn-secundario-outline.btn-activo:hover:not(:disabled) {
+  background: var(--marca-700);
+  border-color: var(--marca-700);
+  color: #fff;
+}
+
+.btn-secundario-outline.btn-activo:hover:not(:disabled) {
+  background: var(--marca-900);
+  border-color: var(--marca-900);
+}
+
+/* Destructivo (Eliminar, Suspender). .admin-btn-peligro es el nombre viejo
+   del panel de administración, se mantiene como sinónimo. */
+.btn-secundario-outline.btn-peligro,
+.btn-secundario-outline.admin-btn-peligro {
+  color: var(--peligro);
+}
+
+.btn-secundario-outline.btn-peligro:hover:not(:disabled),
+.btn-secundario-outline.admin-btn-peligro:hover:not(:disabled) {
+  background: var(--peligro-fondo);
+  border-color: var(--peligro);
+  color: var(--peligro);
+}
+
+/* --- Tamaños ------------------------------------------------------------- */
+.btn-primario.btn-chico,
+.btn-secundario-outline.btn-chico {
+  min-height: 32px;
+  padding: 6px 14px;
+  font-size: 12px;
+}
+
+.btn-grande,
+.login-btn,
+.login-btn-google,
+.login-btn-secundario,
+.registro-btn {
+  min-height: 44px;
+  padding: 10px 22px;
+  font-size: 15px;
+}
+
+/* En las filas de controles de 38px (filtros de facultad/admin, cabecera
+   de filtros de ofertas y de rookees) todo botón mide 38px, aunque traiga
+   .btn-chico, para que quede alineado con las pastillas de al lado. */
+.admin-filtros .btn-chico.btn-chico,
+.filtro-caracteristicas-header .btn-chico.btn-chico {
+  min-height: 38px;
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+/* Cantidad dentro de un botón ("Ver preselección | 3"): separada por una
+   rayita, mismo recurso que el chip de estado de las ofertas. */
+.btn-contador {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 2px;
+  padding-left: 8px;
+  border-left: 1px solid currentColor;
+  border-left-color: color-mix(in srgb, currentColor 35%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Estados comunes ----------------------------------------------------- */
+.btn-primario:disabled,
+.btn-secundario-outline:disabled,
+.login-btn:disabled,
+.login-btn-google:disabled,
+.login-btn-secundario:disabled,
+.registro-btn:disabled,
+.registro-btn-secundario:disabled,
+.cv-upload-btn.disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-primario:focus-visible,
+.btn-secundario-outline:focus-visible,
+.login-btn:focus-visible,
+.login-btn-google:focus-visible,
+.login-btn-secundario:focus-visible,
+.registro-btn:focus-visible,
+.registro-btn-secundario:focus-visible,
+.cv-upload-btn:focus-within,
+.link-btn:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+/* Respuesta táctil al apretar. */
+.btn-primario:active:not(:disabled),
+.btn-secundario-outline:active:not(:disabled),
+.login-btn:active:not(:disabled),
+.login-btn-google:active:not(:disabled),
+.login-btn-secundario:active:not(:disabled),
+.registro-btn:active:not(:disabled),
+.registro-btn-secundario:active:not(:disabled),
+.cv-upload-btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* --- Acción dentro de un texto ------------------------------------------ */
+.link-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline;
+  align-self: flex-start;
+  padding: 2px 6px;
+  margin: -2px -6px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--blue-900);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--boton-transicion);
+}
+
+.link-btn:hover:not(:disabled) {
+  background: rgba(var(--blue-500-rgb), 0.12);
+  color: var(--blue-950);
+}
+
+.link-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* --- "+ Agregar" de las listas repetibles del perfil -------------------- */
+.entrada-agregar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  box-sizing: border-box;
+  min-height: 38px;
+  padding: 8px 18px;
+  border: 1px dashed var(--neutral-300);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--blue-900);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--boton-transicion);
+}
+
+.entrada-agregar-btn:hover {
+  border-color: var(--blue-500);
+  background: var(--blue-50);
+}
+
+/* Subir/Bajar/Eliminar de cada entrada repetible: mini pastillas. */
+.entrada-card-acciones button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-pill);
+  background: var(--neutral-0);
+  color: var(--neutral-700);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--boton-transicion);
+}
+
+.entrada-card-acciones button:hover:not(:disabled) {
+  border-color: var(--blue-500);
+  background: var(--blue-50);
+  color: var(--blue-900);
+}
+
+.entrada-card-acciones button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.entrada-card-acciones .entrada-card-eliminar:hover:not(:disabled) {
+  border-color: var(--peligro);
+  background: var(--peligro-fondo);
+  color: var(--peligro);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primario,
+  .btn-secundario-outline,
+  .link-btn,
+  .entrada-agregar-btn,
+  .entrada-card-acciones button {
+    transition: none;
+  }
+}
+
+/* --- "← Volver a ..." arriba de una pantalla de detalle ----------------- */
+.volver-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  padding: 6px 12px;
+  margin: -6px -12px 16px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--blue-900);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--boton-transicion);
+}
+
+.volver-btn:hover {
+  background: rgba(var(--blue-500-rgb), 0.12);
+  color: var(--blue-950);
+  text-decoration: none;
+}
+
+.volver-btn:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+/* --- Selector en pastillas (opciones excluyentes dentro de un formulario,
+   ej. Monto fijo / Rango / No informar de la remuneración). Mismo lenguaje
+   que el selector Todos / Estudiantes / Jóvenes profesionales. ----------- */
+.selector-pastillas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-self: flex-start;
+  padding: 3px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-pill);
+  background: var(--neutral-0);
+}
+
+.selector-pastillas button {
+  min-height: 30px;
+  padding: 4px 14px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--neutral-700);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--boton-transicion);
+}
+
+.selector-pastillas button:hover:not(.activo) {
+  background: rgba(var(--blue-500-rgb), 0.1);
+  color: var(--blue-900);
+}
+
+.selector-pastillas button.activo {
+  background: var(--marca-700);
+  color: #fff;
+}
+
+.selector-pastillas button:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+/* Campo de remuneración (remuneracion.js). */
+.campo-remuneracion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo-remuneracion-rango {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.campo-remuneracion-rango input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.campo-remuneracion-rango span {
+  color: var(--neutral-500);
+}
+
+.campo-remuneracion .campo-ayuda {
+  margin: 0;
+}

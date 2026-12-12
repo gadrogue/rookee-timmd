@@ -1,0 +1,391 @@
+/* Notas privadas de la empresa (NotasCandidato.js) y sus colores, que también
+   usa el comparador (ComparadorRookees.js). A favor = azul, en contra =
+   naranja, sin marcar = gris: se distinguen también con daltonismo. Cada tipo
+   tiene etiqueta (fondo + texto) y marca (resaltado del texto). */
+:root {
+  --nota-favor-fondo: #DCEBF8;
+  --nota-favor-texto: #16406B;
+  --nota-favor-marca: #CFE3F6;
+  --nota-contra-fondo: #FCE9D6;
+  --nota-contra-texto: #8A4208;
+  --nota-contra-marca: #FCE2C8;
+  --nota-neutro-fondo: #E9EDF2;
+  --nota-neutro-texto: #3D4652;
+  --nota-neutro-marca: #E3E8EE;
+  --nota-pendiente-marca: #B7D6F5;
+}
+
+:root[data-tema="oscuro"] {
+  --nota-favor-fondo: rgba(91, 155, 213, 0.24);
+  --nota-favor-texto: #CFE3F6;
+  --nota-favor-marca: rgba(91, 155, 213, 0.38);
+  --nota-contra-fondo: rgba(240, 150, 70, 0.22);
+  --nota-contra-texto: #FBD3AE;
+  --nota-contra-marca: rgba(240, 150, 70, 0.38);
+  --nota-neutro-fondo: rgba(162, 178, 197, 0.18);
+  --nota-neutro-texto: #C3CFDD;
+  --nota-neutro-marca: rgba(162, 178, 197, 0.3);
+  --nota-pendiente-marca: rgba(91, 155, 213, 0.55);
+}
+
+::highlight(nota-favor) { background-color: #CFE3F6; }
+::highlight(nota-contra) { background-color: #FCE2C8; }
+::highlight(nota-neutro) { background-color: #E3E8EE; }
+::highlight(nota-pendiente) { background-color: #B7D6F5; }
+::highlight(nota-activa) {
+  text-decoration: underline;
+  text-decoration-color: #16406B;
+  text-decoration-thickness: 2px;
+}
+
+/* Los ::highlight no siempre resuelven variables: van con el mismo valor que
+   los tokens de arriba, repetido a propósito. */
+:root[data-tema="oscuro"] ::highlight(nota-favor) { background-color: rgba(91, 155, 213, 0.38); }
+:root[data-tema="oscuro"] ::highlight(nota-contra) { background-color: rgba(240, 150, 70, 0.38); }
+:root[data-tema="oscuro"] ::highlight(nota-neutro) { background-color: rgba(162, 178, 197, 0.3); }
+:root[data-tema="oscuro"] ::highlight(nota-pendiente) { background-color: rgba(91, 155, 213, 0.55); }
+:root[data-tema="oscuro"] ::highlight(nota-activa) { text-decoration-color: #CFE3F6; }
+
+/* --- Página: tarjeta del perfil + columna de notas ------------------------ */
+.candidato-notas-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.candidato-notas-layout.con-panel {
+  grid-template-columns: minmax(0, 1fr) 320px;
+  column-gap: 18px;
+}
+
+.candidato-notas-layout > .oferta-card {
+  min-width: 0;
+}
+
+.notas-nombre-btn {
+  all: unset;
+  cursor: pointer;
+  border-radius: var(--radius-xs);
+  transition: background-color var(--t-estado) var(--t-curva);
+}
+
+.notas-nombre-btn:hover {
+  background-color: var(--nota-neutro-marca);
+}
+
+.notas-nombre-btn:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+.notas-nombre-btn.con-nota {
+  background-color: var(--nota-neutro-marca);
+}
+
+/* --- Panel ---------------------------------------------------------------- */
+.notas-panel {
+  min-width: 0;
+  animation: notas-entrar var(--t-entrada) var(--t-curva);
+}
+
+@keyframes notas-entrar {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.notas-encabezado {
+  margin-bottom: 12px;
+}
+
+.notas-encabezado h3 {
+  margin: 0;
+  color: var(--blue-900);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.notas-encabezado p {
+  margin: 2px 0 0;
+  color: var(--neutral-600);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.notas-lista {
+  position: relative;
+  height: var(--notas-alto, 0);
+}
+
+.notas-item {
+  position: absolute;
+  top: var(--nota-top, 0);
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  transition: border-color var(--t-estado) var(--t-curva), box-shadow var(--t-estado) var(--t-curva), top var(--t-desplegar) var(--t-curva);
+}
+
+.notas-item-activa {
+  z-index: 1;
+  border-color: var(--blue-500);
+  box-shadow: var(--shadow-focus-accent);
+}
+
+.notas-sin-ubicar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.notas-sin-ubicar .notas-item {
+  position: static;
+}
+
+.notas-item-cambio {
+  border-style: dashed;
+}
+
+.notas-cuerpo {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 12px 6px;
+  cursor: pointer;
+}
+
+.notas-cuerpo:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: -2px;
+  border-radius: var(--radius-md);
+}
+
+.notas-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.notas-etiquetas:empty {
+  display: none;
+}
+
+.notas-etiqueta {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.notas-etiqueta-borde {
+  border: 1px solid var(--neutral-300);
+  color: var(--neutral-700);
+}
+
+.notas-etiqueta.notas-tipo-favor { background: var(--nota-favor-fondo); color: var(--nota-favor-texto); }
+.notas-etiqueta.notas-tipo-contra { background: var(--nota-contra-fondo); color: var(--nota-contra-texto); }
+.notas-etiqueta.notas-tipo-neutro { background: var(--nota-neutro-fondo); color: var(--nota-neutro-texto); }
+
+.notas-cita {
+  margin: 0;
+  color: var(--neutral-600);
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.notas-texto {
+  color: var(--neutral-900);
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.notas-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px 8px;
+  color: var(--neutral-600);
+  font-size: 11px;
+}
+
+.notas-pie .link-btn {
+  margin-left: 8px;
+  font-size: 11px;
+}
+
+.notas-vacio {
+  margin: 0;
+  color: var(--neutral-600);
+  font-size: 13px;
+}
+
+/* --- Escribir una nota ----------------------------------------------------- */
+.notas-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.notas-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-sm);
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+  font-size: 13px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.notas-form textarea:focus {
+  outline: none;
+  border-color: var(--blue-500);
+}
+
+/* Menciones con @ (Ronda 99): lista del equipo debajo del campo y la mención
+   resaltada en el texto de la nota. */
+.notas-campo {
+  position: relative;
+}
+
+.notas-menciones {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 24px rgba(20, 24, 31, 0.14);
+}
+
+.notas-menciones li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--neutral-900);
+}
+
+.notas-menciones li.activa {
+  background: var(--blue-50);
+}
+
+.notas-mencion-inicial {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--blue-100);
+  color: var(--blue-900);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.notas-mencion-nombre {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notas-mencion-rol {
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+
+.notas-mencion {
+  padding: 0 3px;
+  border-radius: 4px;
+  background: var(--blue-50);
+  color: var(--blue-900);
+  font-weight: 600;
+}
+
+.notas-tipos.selector-pastillas button {
+  min-height: 26px;
+  padding: 2px 9px;
+  font-size: 12px;
+}
+
+.notas-tipos.selector-pastillas button.activo.notas-tipo-favor { background: var(--nota-favor-fondo); color: var(--nota-favor-texto); }
+.notas-tipos.selector-pastillas button.activo.notas-tipo-contra { background: var(--nota-contra-fondo); color: var(--nota-contra-texto); }
+.notas-tipos.selector-pastillas button.activo.notas-tipo-neutro { background: var(--nota-neutro-fondo); color: var(--nota-neutro-texto); }
+
+/* El tipo elegido tiene que notarse también sin distinguir el color. */
+.notas-tipos.selector-pastillas button.activo {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.notas-form-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.notas-error {
+  margin: 0;
+  font-size: 12px;
+}
+
+.notas-popover.btn-primario {
+  position: fixed;
+  z-index: 20;
+  box-shadow: var(--shadow-md);
+  animation: notas-entrar var(--t-estado) var(--t-curva);
+}
+
+/* Sin columna al costado: el panel va abajo y las notas en lista. */
+@media (max-width: 900px) {
+  .candidato-notas-layout.con-panel {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+  }
+
+  .notas-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: auto;
+  }
+
+  .notas-item {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notas-panel,
+  .notas-popover.btn-primario {
+    animation: none;
+  }
+
+  .notas-item {
+    transition: none;
+  }
+}

@@ -1,0 +1,93 @@
+/* Sedes de la empresa (SedesForm.js). */
+.sedes-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sede-card {
+  margin: 0;
+  padding: 12px 16px 4px;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-lg, 10px);
+  background: var(--neutral-0);
+  min-width: 0;
+}
+
+.sede-card.principal {
+  border-color: var(--blue-500);
+}
+
+.sede-card-cab {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 0;
+  float: left;
+  margin-bottom: 10px;
+  color: var(--neutral-900);
+}
+
+.sede-principal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--neutral-700);
+  cursor: pointer;
+}
+
+.sede-quitar {
+  margin-left: auto;
+  font-size: 13px;
+}
+
+.sede-campos {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.sede-direccion {
+  grid-column: 1 / -1;
+}
+
+.sedes-agregar {
+  align-self: flex-start;
+}
+
+.sedes-nota {
+  margin: 0;
+  font-size: 13px;
+  color: var(--neutral-500);
+}
+
+@media (max-width: 600px) {
+  .sede-campos {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sedes-form + .perfil-empresa-columnas {
+  margin-top: 20px;
+}
+
+/* Sedes en "Perfil Empresa" (modo lectura). */
+.perfil-sedes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.perfil-sede-principal {
+  color: var(--neutral-500);
+}
+
+.perfil-sede-falta {
+  color: var(--error-700);
+}

@@ -1,0 +1,111 @@
+/* Programa (Ronda 91): paso "Perfiles", con una tarjeta por perfil.
+   Clases prg-*. */
+.prg-programa { display: flex; flex-direction: column; gap: 16px; }
+.prg-intro { margin: 0; }
+.prg-perfiles { display: flex; flex-direction: column; gap: 14px; }
+
+.prg-perfil {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 12px;
+  background: var(--neutral-0);
+}
+.prg-perfil .form-group { margin-bottom: 12px; }
+.prg-perfil-cab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr) 96px auto;
+  gap: 12px;
+  align-items: end;
+}
+.prg-perfil-cab .form-group { margin-bottom: 0; }
+.prg-campo-nombre input { font-weight: 600; }
+.prg-quitar { align-self: end; margin-bottom: 3px; }
+.prg-ayuda-area { margin: 6px 0 0; }
+.prg-perfil-cab + .form-group,
+.prg-ayuda-area + .form-group { margin-top: 12px; }
+
+.prg-dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.prg-perfil textarea { resize: vertical; min-height: 72px; }
+
+.prg-distintos { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.prg-distinto {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--neutral-50);
+  border: 1px solid var(--neutral-200);
+}
+.prg-distinto-nombre { font-size: 14px; font-weight: 600; color: var(--neutral-900); }
+.prg-distinto-control select,
+.prg-distinto-control input[type="number"] { width: 160px; }
+.prg-distinto-vez { font-size: 13px; color: var(--neutral-600); white-space: nowrap; }
+
+.prg-perfil-pie {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--neutral-200);
+  padding-top: 12px;
+}
+.prg-pedir { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; flex: 1; }
+.prg-compat { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; font-size: 13px; color: var(--neutral-600); text-align: right; }
+.prg-compat strong { font-size: 20px; color: var(--blue-900); line-height: 1.1; }
+.prg-compat-nota { font-size: 13px; color: var(--neutral-600); }
+.prg-perfil-pie > .prg-compat-nota { margin-left: auto; text-align: right; }
+
+.prg-agregar {
+  width: 100%;
+  min-height: 44px;
+  border: 1px dashed var(--blue-100);
+  border-radius: 12px;
+  background: var(--neutral-50);
+  color: var(--blue-700);
+  font-weight: 600;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background var(--t-estado) var(--t-curva);
+}
+.prg-agregar:hover { background: var(--blue-50); }
+
+/* "Nuevo programa": avisos de "vale para todos" en los pasos comunes. */
+.prg-nota-todos {
+  margin: 0 0 20px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--blue-900);
+}
+
+/* Revisar: una fila por perfil. */
+.cnb-revision-perfiles-titulo { margin: 20px 0 4px; font-size: 15px; font-weight: 700; color: var(--blue-900); }
+.cnb-revision-perfil .prg-compat { flex-direction: row; gap: 4px; align-items: baseline; }
+.cnb-revision-perfil .prg-compat strong { font-size: 14px; color: var(--neutral-900); }
+.cnb-revision-uso {
+  margin: 18px 0 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  font-size: 14px;
+  color: var(--blue-900);
+}
+
+@media (max-width: 900px) {
+  .prg-perfil-cab { grid-template-columns: minmax(0, 1fr) 96px auto; }
+  .prg-campo-area { grid-column: 1 / -1; grid-row: 2; }
+  .prg-dos { grid-template-columns: minmax(0, 1fr); }
+  .prg-distinto { grid-template-columns: minmax(0, 1fr) auto; }
+  .prg-distinto-control { grid-column: 1 / -1; grid-row: 2; }
+  .prg-distinto-vez { grid-column: 1; }
+}

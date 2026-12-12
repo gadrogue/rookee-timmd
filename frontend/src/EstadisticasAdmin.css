@@ -1,0 +1,147 @@
+/* Estadísticas del panel admin (2026-11-20). Clases `est-*`. Gráficos solo en
+   la rampa azul de la marca; el rojo de error marca únicamente un número que
+   empeoró contra el período anterior. Las grillas se acomodan solas al ancho;
+   lo único propio del celular es el recorrido, al final. */
+.est {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: opacity var(--t-estado) var(--t-curva);
+}
+.est-actualizando { opacity: 0.55; pointer-events: none; }
+
+.est-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.est-comparacion { margin: 0; font-size: 13px; color: var(--neutral-600); }
+
+.est-pregunta { display: flex; flex-direction: column; gap: 12px; }
+.est-pregunta .admin-subtitulo { margin-bottom: 0; }
+.est-bajada { margin: 4px 0 0; font-size: 13px; color: var(--neutral-600); max-width: 75ch; }
+
+.est-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+.est-tile,
+.est-caja {
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  min-width: 0;
+}
+.est-tile { display: flex; flex-direction: column; gap: 4px; }
+.est-tile-rotulo { font-size: 13px; color: var(--neutral-700); }
+.est-tile-valor {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--blue-900);
+  font-variant-numeric: tabular-nums;
+}
+.est-tile-total {
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+.est-tile .est-tile-total {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--neutral-200);
+}
+.est-delta { font-size: 12.5px; color: var(--neutral-600); font-variant-numeric: tabular-nums; }
+.est-delta b { font-weight: 600; }
+.est-mejor { color: var(--blue-700); }
+.est-peor { color: var(--error-700); }
+
+.est-dos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+.est-caja-titulo { margin: 0 0 2px; font-size: 14px; font-weight: 600; color: var(--neutral-900); }
+.est-caja-ayuda { margin: 0 0 12px; font-size: 12.5px; color: var(--neutral-600); }
+.est-vacio { margin: 0; font-size: 13px; color: var(--neutral-600); }
+.est-nota { margin: 12px 0 0; font-size: 12px; color: var(--neutral-600); }
+.est-chip {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--neutral-600);
+  vertical-align: 1px;
+}
+
+/* Altas por semana */
+.est-semanas { display: block; width: 100%; height: auto; }
+.est-grid { stroke: var(--neutral-200); stroke-width: 1; }
+.est-eje { fill: var(--neutral-600); font-size: 12px; font-family: inherit; }
+.est-barra { fill: var(--blue-500); transition: fill var(--t-estado) var(--t-curva); }
+.est-barra-en-curso { fill: var(--blue-100); }
+.est-barra-grupo:hover .est-barra { fill: var(--blue-900); }
+.est-barra-hit { fill: transparent; }
+.est-barra-valor { fill: var(--neutral-900); font-size: 12px; font-weight: 600; font-family: inherit; }
+
+/* Recorrido */
+.est-recorrido { display: flex; flex-direction: column; gap: 12px; }
+.est-paso {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) minmax(120px, 1fr) minmax(150px, auto);
+  align-items: center;
+  gap: 8px 16px;
+}
+.est-paso-nombre { font-size: 13.5px; color: var(--neutral-900); }
+.est-paso-nombre small { display: block; font-size: 12px; color: var(--neutral-600); }
+.est-paso-barra { height: 22px; background: var(--blue-50); border-radius: 4px; overflow: hidden; }
+.est-paso-barra span {
+  display: block;
+  height: 100%;
+  background: var(--marca-700);
+  border-radius: 0 4px 4px 0;
+  transition: width var(--t-entrada) var(--t-curva);
+}
+.est-paso-numero { display: flex; flex-direction: column; align-items: flex-end; font-size: 13px; font-variant-numeric: tabular-nums; }
+.est-paso-numero { min-width: 170px; }
+.est-paso-cifra { white-space: nowrap; color: var(--neutral-700); }
+.est-paso-numero b { font-size: 16px; color: var(--neutral-900); }
+
+/* Cómo se cubrieron */
+.est-partida { display: flex; gap: 2px; height: 22px; border-radius: 4px; overflow: hidden; }
+.est-partida-rookee { background: var(--marca-700); }
+.est-partida-externo { background: var(--blue-500); }
+.est-partida-no_informa { background: var(--blue-100); }
+.est-leyenda { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 12.5px; color: var(--neutral-700); }
+.est-leyenda i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: -1px; }
+
+/* Números chicos dentro de una caja */
+.est-minis,
+.est-trabas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px 20px;
+}
+.est-mini { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.est-mini-valor {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--blue-900);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tabla de facultades */
+.est-tabla-caja { overflow-x: auto; }
+.est-tabla { font-variant-numeric: tabular-nums; }
+.est-tabla .est-n { text-align: right; }
+
+@media (max-width: 768px) {
+  .est-paso { grid-template-columns: minmax(0, 1fr) auto; }
+  .est-paso-barra { grid-column: 1 / -1; grid-row: 2; }
+}

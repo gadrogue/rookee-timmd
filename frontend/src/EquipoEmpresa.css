@@ -1,0 +1,211 @@
+/* Sección "Equipo" de Perfil Empresa (EquipoEmpresa.js, Ronda 97). Clases eq-*.
+   Va adentro de una fila del perfil: sin caja propia. */
+
+.eq-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.eq-cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.eq-bajada {
+  margin: 0;
+  font-size: 14px;
+  color: var(--neutral-600);
+}
+
+.eq-subtitulo {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--neutral-600);
+}
+
+.eq-aviso {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  color: var(--neutral-900);
+  font-size: 14px;
+}
+
+.eq-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.eq-fila {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--neutral-200);
+}
+
+.eq-lista .eq-fila:first-child {
+  border-top: none;
+}
+
+.eq-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--blue-50);
+  color: var(--blue-700);
+}
+
+.eq-avatar-pendiente {
+  background: var(--neutral-100);
+  color: var(--neutral-500);
+}
+
+.eq-fila-datos {
+  flex: 1;
+  min-width: 0;
+}
+
+.eq-fila-nombre {
+  font-weight: 600;
+  color: var(--neutral-900);
+  overflow-wrap: anywhere;
+}
+
+.eq-vos {
+  margin-left: 6px;
+  font-weight: 400;
+  color: var(--neutral-500);
+}
+
+.eq-fila-detalle {
+  font-size: 13px;
+  color: var(--neutral-600);
+  overflow-wrap: anywhere;
+}
+
+.eq-chip {
+  flex-shrink: 0;
+  font-size: 13px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--neutral-300);
+  color: var(--neutral-700);
+}
+
+.eq-chip-admin {
+  background: var(--marca-700);
+  border-color: var(--marca-700);
+  color: #fff;
+}
+
+.eq-fila-menu {
+  width: 38px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* --- Formularios (invitar y mis datos) ---------------------------------- */
+.eq-invitar,
+.eq-mis-datos {
+  border: 1px solid var(--neutral-200);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: var(--neutral-50);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eq-invitar-fila {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+}
+
+.eq-invitar-fila .form-group {
+  margin: 0;
+}
+
+.eq-roles {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.eq-roles legend {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--neutral-900);
+  margin-bottom: 6px;
+}
+
+.eq-rol-opcion {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 10px;
+  background: var(--neutral-0);
+  cursor: pointer;
+  transition: border-color var(--t-estado) var(--t-curva);
+}
+
+.eq-rol-opcion input {
+  margin-top: 3px;
+}
+
+.eq-rol-elegido {
+  border-color: var(--marca-700);
+}
+
+.eq-rol-opcion strong {
+  display: block;
+  color: var(--neutral-900);
+}
+
+.eq-rol-ayuda {
+  display: block;
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.eq-invitar-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@media (max-width: 768px) {
+  .eq-invitar-fila,
+  .eq-roles {
+    grid-template-columns: 1fr;
+  }
+  .eq-fila {
+    flex-wrap: wrap;
+  }
+  .eq-fila-datos {
+    flex-basis: calc(100% - 54px - 38px - 28px);
+  }
+  .eq-chip {
+    margin-left: 54px;
+  }
+}

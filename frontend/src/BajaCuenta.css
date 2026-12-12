@@ -1,0 +1,41 @@
+.baja-cuenta {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--neutral-200);
+}
+
+.baja-cuenta-link {
+  color: var(--neutral-600);
+}
+
+.baja-cuenta-rotulo {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neutral-900);
+}
+
+.baja-cuenta-campo {
+  width: 100%;
+  box-sizing: border-box;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 8px;
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+  font: inherit;
+}
+
+.baja-cuenta-olvido {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.baja-cuenta .error-message {
+  margin-top: 10px;
+}

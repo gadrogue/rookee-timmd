@@ -1,0 +1,1083 @@
+/* Los tonos de azul (relleno vs. tinta) se referencian directo como
+   var(--blue-500)/var(--blue-900)/etc. más abajo, según el rol de cada uso
+   (ver el bloque de tokens en index.css). text-primary/border/bg siguen
+   como alias locales porque su rol no cambia según el contexto. */
+:root {
+  --text-primary: var(--neutral-900);
+  --text-secondary: var(--neutral-600);
+  --border: var(--neutral-300);
+  --border-light: var(--neutral-100);
+  --error: #CC0000;
+  --bg: var(--neutral-0);
+}
+
+.registro-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--neutral-50) 0%, var(--blue-100) 100%);
+}
+
+.icon-inline {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+  margin-right: 6px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.icon-inline-standalone {
+  margin-right: 0;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+
+.registro-box {
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg);
+  border-radius: 12px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1);
+  padding: 40px 32px;
+  animation: slideUp var(--t-entrada) var(--t-curva);
+}
+
+.registro-box-angosta {
+  max-width: 420px;
+}
+
+/* Tarjeta más ancha del registro de alumno (2026-09-14, pedido de Gonzalo)
+   — RegistroEmpresa.js reusa .registro-box sin este modificador, así que
+   queda sin cambios. Con más ancho, .form-row (grid de a 2) respira mejor
+   y algunos campos que antes iban solos (email/contraseña + confirmación)
+   pasan a compartir fila — ver Registro.js. */
+.registro-box-ancha {
+  max-width: 760px;
+}
+
+/* Títulos de campo de los tres registros (2026-11-11): oración normal, 14px,
+   sin mayúsculas. Le gana a `.perfil-form .form-group > label` de
+   PanelEmpresa.css, que también usan los registros de empresa y facultad. */
+.registro-box .registro-form .form-group > label:not(.checkbox-option) {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--neutral-900);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.google-signin-wrap {
+  /* Achicado de 20px a 10px (pedido de Gonzalo, 2026-09-14, tercera ronda:
+     "achica el espacio entre ambos botones") — el de "Completar con mi CV"
+     es el siguiente elemento después de este bloque, sin nada más en medio. */
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* El botón de Google (ahora un <button> propio con className="cv-upload-btn",
+   ver GoogleSignInButton.js) y el de "Completar con mi CV" comparten la
+   misma tipografía/tamaño/color ya de por sí (misma clase) — acá se
+   scopean a esta página nada más (sin tocar PanelAlumno.js/PanelEmpresa.js/
+   RegistroEmpresa.js, que también usan .cv-upload-btn) para que ocupen todo
+   el ancho de la tarjeta, centrados, en vez de encogerse al contenido
+   (pedido de Gonzalo, 2026-09-14, segunda ronda) y con un tamaño de texto
+   un poco más grande que el resto de los botones chicos de la app (pedido
+   de Gonzalo, 2026-09-14, tercera ronda). */
+.registro-alumno .cv-upload-btn {
+  align-self: stretch;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 15px;
+}
+
+/* Títulos de sección ("Presentación personal"/"Educación"/"Perfil
+   profesional", pedido de Gonzalo 2026-09-14) — mismo tratamiento visual
+   que .detalle-seccion-titulo-alumno en PanelAlumno.css (16px, azul-900,
+   negrita), duplicado acá a propósito en vez de importar ese CSS (mismo
+   criterio que .entrada-card* más abajo en este archivo, que ya copian
+   estilos de PanelAlumno.css). El primero no lleva el borde/separación de
+   los siguientes, para no duplicar el espacio que ya da .cv-registro-bloque
+   justo arriba. */
+.registro-seccion-titulo {
+  /* Agrandado de 16px a 20px (pedido de Gonzalo, 2026-09-14, octava ronda). */
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--blue-900);
+  margin: 8px 0 4px;
+  padding-top: 20px;
+  /* Gris más marcado que --border-light (pedido de Gonzalo, 2026-09-14,
+     cuarta ronda: "casi no se nota" el separador entre secciones). */
+  border-top: 1px solid var(--neutral-300);
+}
+
+.registro-seccion-titulo:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* RegistroEmpresa.js no usa .registro-seccion-titulo (sus secciones son
+   .detalle-seccion/.detalle-seccion-titulo, compartidas con "Perfil
+   Empresa" — ver PanelEmpresa.css) — pedido de Gonzalo 2026-09-18: mismo
+   tamaño de título que estas subsecciones numeradas del registro de
+   alumno. Selector de 2 clases (contra la ".detalle-seccion-titulo" sola
+   de PanelEmpresa.css, 16px) para no tocar "Perfil Empresa", que se queda
+   en 16px a propósito (mismo tamaño que las subsecciones de "Mi Perfil"
+   del lado alumno, ver .perfil-seccion-titulo en PanelAlumno.css). */
+.registro-form .detalle-seccion-titulo {
+  font-size: 20px;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.registro-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.registro-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--blue-900);
+  margin-bottom: 8px;
+}
+
+.registro-header p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.registro-verif-texto {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.registro-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-row .form-group {
+  flex: 1;
+  /* Sin esto un campo con contenido ancho (un <select> con una opción larga,
+     un BuscadorSelect) se estiraba más allá de su mitad y se salía de la
+     tarjeta (registro de facultad, 2026-09-28). */
+  min-width: 0;
+}
+
+.form-group-chica {
+  flex: 0 0 90px !important;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg);
+  font-family: inherit;
+  transition: all var(--t-estado) ease;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px var(--blue-50);
+}
+
+.registro-divider {
+  border: none;
+  border-top: 1px solid var(--border-light);
+  margin: 4px 0;
+}
+
+.cv-registro-bloque {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cv-upload-btn {
+  /* Forma, tamaño y colores: botones.css. */
+  align-self: flex-start;
+}
+
+/* Consentimiento para que la IA lea el CV antes de crear la cuenta. */
+.cv-consentimiento { font-size: 13px; }
+.cv-consentimiento a { color: var(--blue-700); font-weight: 600; }
+.cv-consentimiento a:hover { color: var(--blue-900); }
+
+/* Foto de perfil + nombre/apellido en una misma fila (pedido de Gonzalo,
+   2026-09-14, cuarta ronda): foto en un círculo a la izquierda, con
+   nombre/apellido apilados a la derecha. Sin scope, así que RegistroEmpresa.js
+   también la reusa (2026-09-18) para logo + Razón social/Nombre comercial.
+
+   Ancho de botón fijo + alto de círculo derivado de Nombre+Apellido
+   (pedido de Gonzalo 2026-09-18, última vuelta: "el botón... el mismo
+   ancho" + "el paquete círculo+botón tenga la misma altura que el paquete
+   nombre+apellido"): ".registro-foto-btn" tiene un ancho fijo en px (ver
+   más abajo) en vez de "align-self:stretch" al ancho del círculo — así
+   "Cargar foto de perfil" y "Cargar logo"/"Cambiar logo" miden lo mismo
+   sin depender de cuánto texto tenga cada uno. Con el ancho del botón ya
+   fijo, el círculo vuelve a un esquema flex-grow + aspect-ratio (como al
+   principio): Registro.js/RegistroEmpresa.js miden el alto real de
+   Nombre+Apellido/Razón social+Nombre comercial y se lo aplican al widget,
+   y el círculo (flex-grow) se queda con lo que sobra debajo del botón —
+   mismo alto de paquete en las dos páginas porque las dos columnas son
+   estructuralmente idénticas (2 form-group apilados con el mismo gap). */
+.registro-foto-nombre-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.registro-foto-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Selector con ".registro-foto-widget" ancestor a propósito (no solo
+   ".registro-foto-circulo" sola): RegistroEmpresa.js le agrega la clase
+   ".perfil-form" al <form> (para heredar el resto del formato de "Perfil
+   Empresa"), y esa clase trae ".perfil-form label { font-weight:600;
+   font-size:12px; color:var(--neutral-900) }" (ver PanelAlumno.css) — con
+   más especificidad (clase+tag) que ".registro-foto-circulo" sola, le
+   pisaba el tamaño/color acá pero no en Registro.js (que no tiene
+   ".perfil-form"). Iguales especificidad de 2 clases en las dos reglas de
+   abajo para no depender del orden de aparición en el bundle. */
+.registro-foto-widget .registro-foto-circulo {
+  /* flex-grow ocupa el espacio vertical que deja el botón (ancho fijo,
+     alto de una sola línea) dentro del widget; con esa altura ya definida
+     por JS (ver Registro.js/RegistroEmpresa.js), aspect-ratio calcula el
+     ancho para que sea exactamente igual (círculo real, no óvalo).
+     flex-basis:0 (no "auto") a propósito, mismo motivo que la primera vez
+     que se armó esto: con "auto" el navegador no reparte bien el espacio
+     sobrante junto al botón. */
+  flex: 1 1 0;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: var(--neutral-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.registro-foto-circulo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.registro-foto-placeholder-texto {
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 0 8px;
+}
+
+/* Ancho fijo (pedido de Gonzalo 2026-09-18: "que tengan el mismo ancho",
+   después achicado a pedido: "un poco menos anchos") — 145px sigue
+   entrando en una sola línea con el texto más largo de los cuatro
+   ("Cargar foto de perfil"), y los más cortos ("Cargar logo"/"Cambiar
+   logo"/"Cambiar foto") quedan centrados en el mismo ancho en vez de un
+   botón angosto propio. */
+.registro-foto-widget .registro-foto-btn {
+  flex-shrink: 0;
+  width: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+  border: 1px solid var(--neutral-300);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: all var(--t-estado) ease;
+}
+
+.registro-foto-btn:hover {
+  background: var(--blue-50);
+}
+
+.registro-nombre-apellido-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Presentación personal / Otras experiencias (pedido de Gonzalo,
+   2026-09-14, cuarta ronda): el alumno ya no puede arrastrar el tamaño del
+   campo a mano — arranca con el alto de sus `rows` y crece solo con el
+   contenido (ver autoAjustarTextarea en Registro.js). */
+.textarea-autoajustable {
+  /* !important a propósito: ".form-group textarea { resize: vertical }" de
+     arriba (una clase + tag, más específico que ".textarea-autoajustable"
+     sola) le seguía ganando a esto y el alumno podía seguir agrandando la
+     caja arrastrando con el mouse pese a la clase puesta — iba a repetirse
+     el mismo bug de especificidad en cualquier otra página que tenga su
+     propio ".form-group textarea"/".perfil-form textarea" (Registro.css Y
+     PanelAlumno.css tienen el suyo). Con !important, esta clase gana
+     siempre, la use quien la use. */
+  resize: none !important;
+  overflow: hidden !important;
+}
+
+/* Logo de la empresa en RegistroEmpresa.js (2026-09-18, pedido de Gonzalo:
+   "estructura equivalente a la de la foto de perfil + nombre + apellido en
+   el registro del alumno") — reusa .registro-foto-nombre-row/
+   .registro-foto-widget/.registro-foto-circulo/.registro-foto-btn/
+   .registro-nombre-apellido-col tal cual (ver más arriba en este archivo),
+   con Razón social + Nombre comercial apiladas en vez de Nombre+Apellido.
+   Ninguna de esas reglas está scopeada bajo .registro-alumno, así que
+   RegistroEmpresa.js (que no usa esa clase contenedora) las puede reusar
+   directo sin duplicar nada acá. */
+
+.cv-resultado-ok {
+  padding: 10px 12px;
+  background: #E6FFE9;
+  border: 1px solid #7FD98E;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #146C2E;
+}
+
+.cv-resultado-atencion {
+  padding: 10px 12px;
+  background: #FFF6E0;
+  border: 1px solid #F0C36D;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #8A6414;
+}
+
+/* Nombre del CV recién analizado, dentro del cartel de resultado —
+   apretarlo vuelve a descargar el mismo archivo que el alumno acaba de
+   elegir (ver descargarCVLocal en Registro.js). Se ve como el <strong>
+   que reemplaza (mismo peso/color heredado del cartel), pero con
+   subrayado y cursor de link para que quede claro que es clickeable. */
+.cv-nombre-archivo-link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cv-nombre-archivo-link:hover {
+  color: var(--blue-950);
+}
+
+/* Las dos casillas legales del registro (AceptacionLegal.js), una por fila. */
+.aceptacion-legal {
+  flex-direction: column;
+  margin: 16px 0;
+}
+
+.campo-ayuda {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+/* Texto de ayuda de la contraseña, sacado de su columna angosta dentro del
+   .form-row para que entre en una sola línea (ver Registro.js) — se acerca
+   al campo de arriba en vez de heredar el gap grande de .registro-form. */
+.campo-ayuda-ancho-completo {
+  margin-top: -10px;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .campo-ayuda-ancho-completo {
+    white-space: normal;
+  }
+}
+
+/* Como ".campo-ayuda-ancho-completo" (acerca la ayuda al campo de arriba,
+   pegado en vez del gap grande de ".registro-form"/".registro-alumno")
+   pero sin forzar una sola línea — pedido de Gonzalo 2026-09-18, para la
+   ayuda de "Email" (dos oraciones, tiene que poder partirse en varias
+   líneas a diferencia de la de la contraseña). */
+.campo-ayuda-pegada {
+  margin-top: -10px;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.checkbox-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+/* "Modalidades de trabajo disponibles"/"Franjas horarias disponibles" del
+   registro de alumno (pedido de Gonzalo 2026-09-18: gris, sin negrita, en
+   vez del negro/negrita que trae ".checkbox-option" para el resto de los
+   checkbox de la app). Selector de 2 clases para ganarle a ".checkbox-option"
+   sea cual sea su orden en el bundle. */
+.checkbox-group-neutro .checkbox-option {
+  color: var(--neutral-900);
+  font-weight: 400;
+}
+
+/* Tildada, vuelve a negrita (pedido de Gonzalo 2026-09-18) — se mantiene
+   gris, no pasa a var(--text-primary), para no perder el contraste con las
+   demás opciones sin tildar. */
+.checkbox-group-neutro .checkbox-option-marcado {
+  font-weight: 700;
+}
+
+.checkbox-option input {
+  width: auto;
+  cursor: pointer;
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.toggle-password-btn {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 6px;
+  border-radius: 4px;
+}
+
+.toggle-password-btn:hover {
+  background: rgba(var(--blue-500-rgb), 0.08);
+}
+
+/* .error-message vive en index.css (2026-11-07). */
+
+.mensaje-info {
+  padding: 10px 12px;
+  background: #E6F7EC;
+  border: 1px solid #99DDB3;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #1A7A3E;
+}
+
+.registro-btn {
+  /* Forma, tamaño y colores: botones.css. */
+  margin-top: 4px;
+}
+
+.registro-footer {
+  text-align: center;
+  margin-top: 20px;
+  border-top: 1px solid var(--border-light);
+  padding-top: 20px;
+}
+
+.registro-footer p {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.registro-footer a {
+  color: var(--blue-900);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color var(--t-estado) ease;
+}
+
+.registro-footer a:hover {
+  color: var(--blue-950);
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .registro-box {
+    padding: 32px 20px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-group-chica {
+    flex: 1 !important;
+  }
+
+  .registro-foto-nombre-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Apilado en mobile: no hay ninguna columna cuya altura igualar (el JS no
+     toca el widget en este ancho, ver Registro.js/RegistroEmpresa.js), así
+     que el círculo vuelve a un tamaño fijo en vez de flex-grow. */
+  .registro-foto-widget .registro-foto-circulo {
+    flex: none;
+    width: 100px;
+    height: 100px;
+  }
+
+  .registro-nombre-apellido-col {
+    width: 100%;
+  }
+}
+
+/* Select desplegable con buscador arriba de la lista (BuscadorSelect.js,
+   2026-08-13) — reemplaza a los <select> nativos / inputs de texto libre en
+   los campos con listas largas: provincia, carrera, universidad,
+   nacionalidad, industria, área. Mismos colores que el resto de los
+   formularios de este proyecto. */
+.buscador-select {
+  position: relative;
+  width: 100%;
+}
+
+.buscador-select-boton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+  cursor: pointer;
+  text-align: left;
+  box-sizing: border-box;
+  transition: all var(--t-estado) ease;
+}
+
+.buscador-select-boton:hover {
+  border-color: var(--blue-500);
+}
+
+.buscador-select-valor,
+.buscador-select-placeholder {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.buscador-select-placeholder {
+  color: var(--neutral-600);
+}
+
+.buscador-select-limpiar {
+  margin-left: 8px;
+  color: var(--neutral-600);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 4px;
+}
+
+.buscador-select-limpiar:hover {
+  color: #CC0000;
+}
+
+.buscador-select-flecha {
+  margin-left: 8px;
+  font-size: 10px;
+  color: var(--neutral-600);
+}
+
+.buscador-select-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-300);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+.buscador-select-buscador {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-bottom: 1px solid var(--neutral-100);
+  font-size: 14px;
+  font-family: inherit;
+  box-sizing: border-box;
+  color: var(--neutral-900);
+}
+
+.buscador-select-buscador:focus {
+  outline: none;
+  background: var(--blue-50);
+}
+
+.buscador-select-lista {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.buscador-select-opcion {
+  padding: 9px 12px;
+  font-size: 14px;
+  color: var(--neutral-900);
+  cursor: pointer;
+}
+
+.buscador-select-opcion.activa {
+  background: var(--blue-50);
+}
+
+.buscador-select-opcion.seleccionada {
+  font-weight: 600;
+  color: var(--blue-900);
+}
+
+.buscador-select-sin-resultados {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--neutral-600);
+  font-style: italic;
+}
+
+/* Entradas estructuradas de "Experiencia laboral"/"Educación" (2026-08-19,
+   extensión al registro de las tarjetas repetibles que ya existían en
+   "Editar perfil" desde el 2026-08-18 — ver claude/diseno-cv-automatico.md,
+   sección de entradas estructuradas). Copia exacta de los mismos estilos
+   en PanelAlumno.css (ExperienciaLaboralForm.js/EducacionForm.js son
+   componentes compartidos entre los dos formularios). */
+.entradas-seccion {
+  gap: 10px !important;
+}
+
+.entradas-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.entrada-card {
+  border: 1px solid var(--neutral-200);
+  border-radius: 8px;
+  background: var(--neutral-50);
+  padding: 14px;
+  cursor: grab;
+}
+
+.entrada-card.arrastrando {
+  opacity: 0.5;
+  border-style: dashed;
+}
+
+.entrada-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--neutral-200);
+}
+
+.entrada-card-header strong {
+  flex: 1;
+  font-size: 13px;
+  color: var(--neutral-900);
+}
+
+.entrada-card-drag {
+  color: var(--neutral-500);
+  cursor: grab;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.entrada-card-acciones {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.entrada-card-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.entrada-card-campos .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.entrada-card-descripcion,
+.entrada-card-fecha {
+  grid-column: span 2;
+}
+
+@media (max-width: 640px) {
+  .entrada-card-campos {
+    grid-template-columns: 1fr;
+  }
+  .entrada-card-descripcion,
+  .entrada-card-fecha {
+    grid-column: span 1;
+  }
+}
+
+.entrada-card-fecha-selects {
+  display: flex;
+  gap: 8px;
+}
+
+.entrada-card-fecha-selects select {
+  flex: 1;
+}
+
+/* El label de "actualmente trabajo acá"/"actualmente asisto" ya no tiene
+   estilos propios acá — pasó a usar directamente la clase .checkbox-option
+   (mismo formato que "Híbrido"/"Presencial"/"Mañana", pedido de Gonzalo,
+   2026-09-14, octava ronda), ver ExperienciaLaboralForm.js/EducacionForm.js.
+   Se deja .entrada-card-checkbox solo como contenedor (gap del form-group).
+   La regla que había acá (".entrada-card-checkbox input[type=checkbox]
+   {width:auto}") tenía más especificidad que ".checkbox-option input"
+   (que fija 16x16px + el checkbox dibujado a mano) y se la pisaba — el
+   checkbox quedaba prácticamente invisible (novena ronda, 2026-09-14). */
+
+/* Mismo color que el resto de los títulos de campo de esta página
+   ("Descripción", "Fecha de inicio", etc. — var(--neutral-600), ver la
+   regla ".registro-alumno .form-group > label:not(.checkbox-option)" más
+   arriba) para este checkbox puntual, pese a que sigue usando la clase
+   .checkbox-option para todo lo demás (tamaño/tipografía/checkbox
+   dibujado, igual que "Híbrido"/"Presencial" — pedido de Gonzalo,
+   2026-09-14, novena ronda: mismo color que los títulos, no necesariamente
+   el mismo color que esos otros checkbox). Selector de 3 clases a
+   propósito para ganarle a ".checkbox-option" sea cual sea su color,
+   venga de este archivo o de PanelAlumno.css. */
+.registro-alumno .entrada-card-checkbox .checkbox-option {
+  color: var(--neutral-900);
+}
+
+.entrada-card-contador {
+  font-size: 11px;
+  color: var(--neutral-500);
+  text-align: right;
+  margin: 2px 0 0 0;
+}
+
+/* Habilidades (2026-08-19) — ver el mismo bloque en PanelAlumno.css para
+   el detalle completo; se duplica acá igual que el resto de las reglas
+   .entrada-card* de más arriba. */
+.entrada-card-habilidad {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+}
+
+.entrada-card-habilidad-input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Registro del rookee en dos pasos (2026-11-11) ---------------------- */
+/* Mismo ancho que los registros de empresa y facultad: a 560px
+   universidad y carrera, lado a lado, cortaban los nombres largos. */
+.registro-box.registro-pasos { max-width: 680px; }
+
+.registro-pasos-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.registro-pasos-logo.marca-logo-acceso { height: 30px; }
+.registro-pasos-lista {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--neutral-600);
+}
+.registro-pasos-lista li { display: flex; align-items: center; gap: 6px; }
+.registro-pasos-lista li span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--neutral-300);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--neutral-0);
+}
+.registro-pasos-lista li.activo { color: var(--blue-900); font-weight: 600; }
+.registro-pasos-lista li.activo span { background: var(--marca-700); border-color: var(--marca-700); color: #fff; }
+.registro-pasos-lista li.hecho span { background: var(--blue-50); border-color: var(--blue-500); color: var(--blue-700); }
+.registro-pasos-raya { width: 20px; height: 1px; background: var(--neutral-300); }
+
+.registro-pasos-titulo {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--blue-900);
+  margin-bottom: 4px;
+}
+.registro-pasos-bajada { font-size: 15px; color: var(--neutral-700); }
+
+/* "← Tu cuenta" arriba del paso 2 (2026-11-27): link liviano, para no tener
+   que bajar todo el formulario hasta el "Atrás" del pie. */
+.registro-volver-arriba {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 -4px;
+  padding: 4px 0;
+  min-height: 0;
+  border: 0;
+  background: none;
+  color: var(--blue-700);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.registro-volver-arriba:hover { text-decoration: underline; }
+.registro-volver-arriba:disabled { opacity: 0.5; cursor: default; }
+
+.registro-separador {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--neutral-600);
+  font-size: 13px;
+}
+.registro-separador::before,
+.registro-separador::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--neutral-200);
+}
+
+.registro-situacion { border: 0; padding: 0; margin: 0; }
+.registro-situacion legend {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--neutral-900);
+  margin-bottom: 8px;
+}
+.registro-situacion-opciones { display: flex; flex-wrap: wrap; gap: 10px; }
+.registro-situacion-opcion {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 13px 15px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 12px;
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--t-estado) ease, background var(--t-estado) ease;
+}
+.registro-situacion-opcion strong { font-size: 15px; }
+.registro-situacion-opcion span { font-size: 13px; color: var(--neutral-700); }
+.registro-situacion-opcion:hover { border-color: var(--blue-700); }
+.registro-situacion-opcion.activa {
+  border-color: var(--marca-700);
+  box-shadow: inset 0 0 0 1px var(--marca-700);
+  background: var(--blue-50);
+}
+
+.registro-campo-corto input,
+.registro-campo-corto .campo-fecha { max-width: 240px; }
+.registro-campo-corto .campo-fecha input { max-width: none; }
+.registro-opcional { font-weight: 400; color: var(--neutral-600); }
+.registro-cv-revision { margin-top: -8px; }
+
+.registro-pasos-acciones { display: flex; gap: 10px; }
+.registro-pasos-acciones .registro-btn { flex: 1; margin-top: 0; }
+
+@media (max-width: 600px) {
+  .registro-pasos-encabezado { flex-direction: column; align-items: flex-start; }
+  .registro-pasos-acciones { flex-direction: column-reverse; }
+}
+
+/* Encabezado común de los registros de empresa y facultad (2026-11-11) */
+.registro-intro { margin-bottom: 20px; }
+.registro-box.registro-empresa,
+.registro-box.registro-facultad { max-width: 680px; }
+
+/* Grupos de pastillas (rol y empleados de la empresa; tipo de puesto,
+   modalidad y horario del rookee). Venían de RegistroEmpresa.css. */
+.registro-empresa-grupo {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.registro-empresa-grupo legend {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--neutral-900);
+}
+
+/* Opciones sueltas en pastilla (rol, cantidad de empleados): cada una con su
+   borde, así en el celular bajan de línea sin deformar un contenedor. */
+.registro-empresa-pastillas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.registro-empresa-pastillas button {
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-pill);
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--t-estado) var(--t-curva), background-color var(--t-estado) var(--t-curva);
+}
+
+.registro-empresa-pastillas button:hover:not(.activo) {
+  border-color: var(--blue-700);
+}
+
+.registro-empresa-pastillas button.activo {
+  border-color: var(--marca-700);
+  background: var(--marca-700);
+  color: #fff;
+  font-weight: 600;
+}
+
+.registro-empresa-pastillas button:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+/* Pastillas y casillas con error (erroresFormulario.js). */
+.form-group-con-error.registro-empresa-grupo legend { color: var(--error-700); }
+.form-group-con-error .registro-empresa-pastillas button:not(.activo) { border-color: var(--error-700); }
+.checkbox-option-falta input[type=checkbox] { outline: 2px solid var(--error-700); outline-offset: 1px; }
+.aceptacion-legal-error { margin-top: -8px; }
+
+/* Links de las casillas legales en el azul de la marca, no el del navegador. */
+.aceptacion-legal a { color: var(--blue-700); font-weight: 600; }
+.aceptacion-legal a:hover { color: var(--blue-900); }
+
+/* En el paso 1 el bloque del CV va antes del separador "o completá tus
+   datos", que ya hace de línea (2026-11-24). */
+.registro-form > .cv-registro-bloque {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* El error va pegado a su campo: el grupo ya pone 6 px de separación. */
+.form-group > .campo-error-texto { margin-top: 0; }

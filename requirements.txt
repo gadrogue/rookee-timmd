@@ -1,0 +1,22 @@
+sqlalchemy==2.0.30
+psycopg2-binary==2.9.9
+alembic==1.13.1
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1  # passlib 1.7.4 se rompe con bcrypt 5.x (no se pueden crear cuentas)
+python-jose[cryptography]==3.3.0
+python-dotenv==1.0.1
+pydantic==2.7.1
+pydantic[email]==2.7.1
+pydantic-settings==2.2.1
+python-multipart==0.0.9
+openai==1.109.1
+pypdf==4.3.1
+playwright==1.47.0
+google-auth==2.35.0
+requests==2.32.3  # lo usa google-auth para validar el login con Google (app/services/google_auth.py)
+httpx==0.27.2
+pyotp==2.10.0
+qrcode==8.2
+cryptography==48.0.0  # fija: MFA (Fernet) y JWT; es la que anda en desarrollo

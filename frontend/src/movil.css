@@ -1,0 +1,1980 @@
+/* ===========================================================================
+   Celular (2026-11-06). Se carga después de todas las hojas (ver index.js).
+
+   Regla de este archivo: TODO va adentro de una media query (salvo el botón
+   de volver del chat, que afuera solo está oculto), así la computadora no
+   cambia en nada. Un ajuste para celular de una pantalla nueva va acá.
+
+   Tokens de siempre, para que funcione en claro y en oscuro.
+   =========================================================================== */
+
+.chat-hilo-volver,
+.chat-hilo-header.chat-hilo-solo-volver {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --movil-gutter: 16px;
+    --movil-topbar: 56px;
+  }
+
+  /* --- Base --------------------------------------------------------------- */
+
+  /* 100vh en el celular incluye la barra de direcciones: lo de abajo quedaba
+     tapado. dvh mide lo que realmente se ve. */
+  .app-shell {
+    height: 100dvh;
+  }
+
+  /* iOS hace zoom en cualquier campo con letra de menos de 16px. */
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']),
+  select,
+  textarea,
+  .buscador-select-boton {
+    font-size: 16px !important;
+  }
+
+  /* Tamaño cómodo para el dedo: 44px las acciones, 40px las chicas y los filtros
+     (las hojas de los paneles fijan el alto, por eso el min-height). */
+  .btn-primario,
+  .btn-secundario-outline {
+    min-height: 44px;
+  }
+
+  .btn-chico,
+  .btn-primario.btn-chico,
+  .btn-secundario-outline.btn-chico,
+  .filtro-toggle-btn,
+  .orden-dropdown > button,
+  .selector-pastillas button {
+    min-height: 40px;
+  }
+
+  /* Nada de letra de 11px: en un teléfono no se lee cómodo. */
+  .panel-container .stat-chip,
+  .panel-container .admin-chip,
+  .campo-ayuda {
+    font-size: 12px;
+  }
+
+  .link-btn,
+  .tarjeta-empresa,
+  .micv-desplegable,
+  .micv-restablecer {
+    min-height: 32px;
+  }
+
+  body {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* --- Barra superior: una sola fila -------------------------------------- */
+
+  body .panel-container.panel-marca .app-topbar,
+  .panel-container .app-topbar {
+    flex-wrap: nowrap;
+    height: var(--movil-topbar);
+    min-height: var(--movil-topbar);
+    box-sizing: border-box;
+    gap: 8px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .app-topbar .app-topbar-logo {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .app-topbar .marca-logo-topbar {
+    height: 24px;
+    width: auto;
+  }
+
+  .app-topbar .app-topbar-right {
+    flex: none;
+    margin-left: auto;
+    gap: 4px;
+  }
+
+  /* El nombre ya está en el saludo y en el perfil; en la barra no entraba. */
+  .app-topbar .sidebar-user {
+    display: none;
+  }
+
+  /* Sin el margen negativo de la computadora (-6px a los costados): se comía
+     el espacio con el botón del tema y quedaban pegados. */
+  .app-topbar .app-topbar-user-btn {
+    padding: 0;
+    margin: 0;
+    gap: 0;
+  }
+
+  /* El tema va dentro del menú (TemaEnMenu, 2026-11-23): con él, la barra
+     tenía cinco botones redondos. */
+  .app-topbar .selector-tema {
+    display: none;
+  }
+
+  .app-topbar .campana-btn,
+  .app-topbar .ayuda-btn,
+  .app-topbar .app-topbar-avatar,
+  .app-topbar .app-topbar-avatar-img {
+    width: 40px;
+    height: 40px;
+    box-sizing: border-box;
+  }
+
+  /* --- Márgenes y títulos de sección -------------------------------------- */
+
+  .panel-container .panel-content {
+    margin: 0;
+    padding: 0 var(--movil-gutter);
+  }
+
+  .panel-container .main-content {
+    margin-top: 0;
+    padding: 0 var(--movil-gutter) 32px;
+  }
+
+  /* Las páginas de detalle anidan .main-content en .panel-content y sumaban
+     los dos márgenes: el contenido quedaba 48px más angosto. */
+  .panel-container .panel-content > .main-content {
+    padding: 12px 0 24px;
+  }
+
+  /* El título ya no queda fijo: en pantallas bajas ocupaba lugar de contenido
+     (la barra superior sigue siempre a la vista). */
+  .panel-container .section-header {
+    position: relative;
+    margin: 0 calc(var(--movil-gutter) * -1) 12px;
+    padding: 16px var(--movil-gutter) 10px;
+    gap: 10px;
+  }
+
+  .panel-container-alumno .main-content h2:not(.bienvenida-saludo) {
+    position: relative;
+    margin: 0 calc(var(--movil-gutter) * -1) 12px;
+    padding: 16px var(--movil-gutter) 10px;
+  }
+
+  .panel-container .section-header h2,
+  .panel-container-alumno .main-content h2:not(.bienvenida-saludo) {
+    font-size: 21px;
+    line-height: 1.25;
+  }
+
+  .panel-container-alumno .main-content h2:not(.bienvenida-saludo) {
+    padding-bottom: 16px;
+  }
+
+  .panel-container-alumno .main-content h2:not(.bienvenida-saludo)::before {
+    left: var(--movil-gutter);
+  }
+
+  /* Tarjetas: menos relleno, para que el texto aproveche el ancho. */
+  .panel-container .form-card {
+    padding: 20px 16px;
+  }
+
+  .panel-container .inicio-card {
+    padding: 16px;
+  }
+
+  .panel-container .volver-btn {
+    margin-left: -6px;
+    max-width: 100%;
+    white-space: normal;
+    text-align: left;
+  }
+
+  /* --- Bienvenida ---------------------------------------------------------- */
+
+  .panel-container .bienvenida-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+
+  .panel-container .bienvenida-item {
+    min-width: 0;
+    padding: 8px 12px;
+    border-radius: var(--radius-lg);
+    line-height: 1.25;
+  }
+
+  .panel-container .bienvenida-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* --- Filtros, orden y selección ------------------------------------------ */
+
+  .panel-container .filtro-caracteristicas-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .panel-container .filtro-caracteristicas-header .filtro-toggle-btn,
+  .panel-container .filtro-caracteristicas-header .seleccion-modo-btn {
+    flex: 1 1 0;
+    justify-content: center;
+    margin: 0;
+  }
+
+  /* En el detalle de una búsqueda, "Seleccionar" y "Ordenar" vienen agrupados:
+     se desarman para que la fila quede igual que en la lista del rookee. */
+  .panel-container .filtro-acciones-derecha {
+    display: contents;
+  }
+
+  .panel-container .filtro-caracteristicas-header .orden-dropdown {
+    order: 3;
+    flex: 1 0 100%;
+    margin: 0;
+  }
+
+  .panel-container .filtro-caracteristicas-header .orden-dropdown > button {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* En las listas del rookee (2026-11-12) Filtros, Ordenar y Seleccionar van
+     en una sola fila: "Ordenar" sin el criterio elegido (se ve al abrirlo). */
+  .panel-container-alumno .filtro-caracteristicas-header .orden-dropdown {
+    order: 1;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .panel-container-alumno .filtro-caracteristicas-header .orden-dropdown > button {
+    justify-content: center;
+  }
+
+  .panel-container-alumno .orden-actual,
+  .panel-container .busquedas-controles .orden-actual {
+    display: none;
+  }
+
+  /* Su lista se abre hacia la izquierda: alineada a la izquierda se salía de
+     la pantalla. */
+  .panel-container-alumno .filtro-caracteristicas-header .orden-dropdown:not(.filtros-dropdown) .orden-lista {
+    left: auto;
+    right: 0;
+  }
+
+  .panel-container-alumno .filtro-caracteristicas-header .seleccion-modo-btn {
+    order: 2;
+  }
+
+  /* "Filtros" comparte la fila con "Seleccionar"; "Ordenar" va debajo. */
+  .panel-container .filtro-caracteristicas-header .filtros-dropdown {
+    order: 0;
+    flex: 1 1 0;
+  }
+
+  .panel-container .filtro-caracteristicas-header .filtros-dropdown > button {
+    justify-content: center;
+  }
+
+  .panel-container.panel-marca .filtro-caracteristicas-header .seleccion-modo-btn,
+  .panel-container.panel-marca .filtro-caracteristicas-header .filtro-limpiar-btn {
+    height: 40px;
+  }
+
+  /* Búsquedas del rookee (2026-11-12): la misma línea liviana que en la
+     computadora (cantidad a la izquierda, controles como texto a la derecha);
+     se anulan las reglas de arriba que estiraban los botones. 40px de alto
+     para que se puedan tocar. */
+  .panel-container.panel-marca .busquedas-controles .busquedas-controles-acciones > *,
+  .panel-container.panel-marca .busquedas-controles .orden-dropdown > button {
+    flex: none;
+    order: 0;
+    width: auto;
+  }
+
+  .panel-container.panel-marca .busquedas-controles .filtro-toggle-btn,
+  .panel-container.panel-marca .busquedas-controles .filtro-limpiar-btn,
+  .panel-container.panel-marca .busquedas-controles .seleccion-modo-btn {
+    height: 40px;
+    min-height: 40px;
+  }
+
+  .panel-container .busquedas-controles-acciones {
+    gap: 4px 14px;
+  }
+
+  /* Las listas de Filtros y Ordenar se anclan a la fila entera (si no, la de
+     Filtros se salía de la pantalla por la izquierda). */
+  .panel-container .busquedas-controles {
+    position: relative;
+  }
+
+  .panel-container.panel-marca .busquedas-controles .orden-dropdown {
+    position: static;
+  }
+
+  .panel-container .busquedas-controles .orden-dropdown .orden-lista {
+    left: auto;
+    right: 0;
+  }
+
+  .filtros-campo,
+  .interes-auto .buscador-select-buscador,
+  .interes-auto input[type="number"] {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .filtros-opcion {
+    min-height: 40px;
+  }
+
+  /* Interés automático. */
+  .interes-auto {
+    padding: 16px;
+  }
+
+  .interes-auto-bloque-cab {
+    min-height: 56px;
+  }
+
+  .interes-auto-bloque-cuerpo {
+    padding: 4px 12px 16px;
+  }
+
+  .interes-auto-monto {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .interes-auto-tarjeta {
+    min-height: 44px;
+  }
+
+  .facultad-perfil-selector {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .facultad-perfil-selector button {
+    flex: 1 1 auto;
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  /* Estadísticas de la facultad: números de a dos y bloques apilados. */
+  .facultad-est-tarjeta {
+    padding: 18px 16px;
+  }
+
+  .facultad-est-pregunta {
+    font-size: 17px;
+  }
+
+  .facultad-est-numeros {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .facultad-est-numero strong {
+    font-size: 26px;
+  }
+
+  .facultad-est-dos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facultad-est-paso {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+  }
+
+  .facultad-est-paso-barra {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 14px;
+  }
+
+  .facultad-est-meses,
+  .facultad-est-meses-rotulos {
+    gap: 6px;
+  }
+
+  .facultad-est-elegido {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .facultad-est-verificacion {
+    gap: 8px 20px;
+  }
+
+  /* --- Tablas de facultad y admin: una tarjeta por fila ---------------------
+     data-label lo completa etiquetasTablas.js con el encabezado de la columna.
+     Primera columna = título de la tarjeta; columna sin título = acciones. */
+
+  .admin-tabla-wrap {
+    overflow: visible;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .admin-tabla,
+  .admin-tabla tbody,
+  .admin-tabla tr,
+  .admin-tabla td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .admin-tabla {
+    background: transparent;
+  }
+
+  .admin-tabla thead {
+    display: none;
+  }
+
+  .admin-tabla tbody tr {
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-md);
+    background: var(--neutral-0);
+  }
+
+  .admin-tabla tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .admin-tabla tbody td {
+    display: flow-root;
+    min-height: 0;
+    padding: 5px 0;
+    border: none;
+    text-align: right;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-tabla tbody td::before {
+    content: attr(data-label);
+    float: left;
+    max-width: 45%;
+    margin-right: 12px;
+    color: var(--neutral-600);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+  }
+
+  .admin-tabla tbody td[data-label='']::before {
+    display: none;
+  }
+
+  .admin-tabla tbody td:first-child {
+    display: block;
+    margin-bottom: 4px;
+    padding: 0 0 8px;
+    border-bottom: 1px solid var(--neutral-200);
+    text-align: left;
+    font-size: 15px;
+  }
+
+  .admin-tabla tbody td:first-child::before {
+    display: none;
+  }
+
+  /* Filas de "No hay…" y similares (una sola celda que ocupa todo). */
+  .admin-tabla tbody td[colspan] {
+    display: block;
+    padding: 10px 0;
+    border-bottom: none;
+    text-align: center;
+    color: var(--neutral-600);
+    font-size: 14px;
+  }
+
+  .admin-tabla tbody td[colspan]::before {
+    display: none;
+  }
+
+  .admin-tabla tbody td[data-label='']:not(:first-child),
+  .admin-tabla tbody td.admin-acciones {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 8px;
+    white-space: normal;
+  }
+
+  .admin-tabla tbody td.admin-acciones::before {
+    display: none;
+  }
+
+  .admin-tabla .facultad-progreso {
+    display: inline-flex;
+    justify-content: flex-end;
+    width: 55%;
+    max-width: 100%;
+  }
+
+  .admin-tabla .facultad-progreso-barra {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+  }
+
+  /* Recorrido de una oferta (facultad, 2026-11-19): en el teléfono las
+     flechas quedaban sueltas al cortar la línea; van los números solos. */
+  .facultad-recorrido {
+    gap: 8px;
+  }
+
+  .facultad-recorrido-titulo {
+    flex-basis: 100%;
+  }
+
+  .facultad-recorrido-flecha {
+    display: none;
+  }
+
+  .facultad-recorrido > span:not(.facultad-recorrido-titulo):not(.facultad-recorrido-nota) {
+    padding: 2px 10px;
+    border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-pill);
+    background: var(--neutral-0);
+  }
+
+  .admin-paginacion {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Anterior / Siguiente como flechas, para que los números entren en una fila. */
+  .admin-paginacion-texto { display: none; }
+  .admin-paginacion-flecha { display: inline; font-size: 18px; line-height: 1; }
+  .admin-paginacion-botones .btn-secundario-outline { min-width: 36px; }
+
+  /* --- Inicio de la empresa ------------------------------------------------- */
+
+  .panel-container .inicio-resumen {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+
+  .panel-container .inicio-dato {
+    min-width: 0;
+    width: auto;
+  }
+
+  .panel-container .inicio-alerta-lista {
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+    --alerta-item-alto: auto;
+  }
+
+  .panel-container .inicio-alerta-item {
+    height: auto;
+    min-height: 0;
+    flex: none;
+    gap: 12px;
+    overflow: visible;
+  }
+
+  .panel-container .inicio-alerta-texto {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .panel-container .inicio-alerta-item > a {
+    flex: none;
+  }
+
+  /* Nombres de carreras: se cortaban en mitad de la palabra ("Industr-ial"). */
+  .panel-container .barras-apiladas-etiquetas span {
+    font-size: 10px;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: auto;
+  }
+
+  /* --- Tarjeta de rookee (listas de la empresa) ------------------------------ */
+
+  .panel-container .candidato-preview-card {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px 10px;
+  }
+
+  .panel-container .candidato-preview-identidad {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 12px;
+  }
+
+  /* !important: CandidatoPreview.js le pone el alto del bloque de texto en línea. */
+  .panel-container .candidato-preview-card .candidato-preview-avatar {
+    flex: none;
+    width: 52px !important;
+    height: 52px !important;
+  }
+
+  .panel-container .candidato-preview-avatar span {
+    font-size: 16px;
+  }
+
+  .panel-container .candidato-preview-card > .match-gauge {
+    flex: none;
+    margin: 0;
+  }
+
+  .panel-container .candidato-preview-acciones {
+    flex: 1 0 100%;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    align-items: stretch;
+  }
+
+  .panel-container .candidato-preview-acciones > .btn-secundario-outline,
+  .panel-container .candidato-preview-acciones > .btn-primario {
+    width: 100%;
+    max-width: none;
+    justify-content: center;
+  }
+
+  .panel-container .candidato-preview-acciones-par {
+    width: 100%;
+  }
+
+  .panel-container .candidato-preview-acciones-par > * {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+
+  /* --- Detalle de oferta y de rookee ----------------------------------------- */
+
+  /* Encabezado fijo: con botones llegaba a tapar casi media pantalla. */
+  .oferta-detalle-pagina .oferta-detalle-header-sticky {
+    position: static;
+  }
+
+  .detalle-empresa-pagina-completa {
+    --alto-barra-detalle: 49px;
+  }
+
+  .oferta-detalle-barra-compacta-contenido {
+    padding: 8px 12px;
+  }
+
+  .oferta-detalle-barra-compacta-contenido h4 {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .oferta-detalle-barra-compacta-acciones > a {
+    display: none;
+  }
+
+  .panel-container .candidato-perfil-header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .panel-container .candidato-info-basica {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .panel-container .candidato-perfil-badges {
+    flex: 1 0 100%;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+  }
+
+  .panel-container .oferta-card-acciones {
+    gap: 8px;
+  }
+
+  .panel-container .oferta-detalle-header-sticky .oferta-card-acciones > * {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .panel-container .oferta-detalle-header-sticky .oferta-card-acciones > .menu-puntos {
+    flex: none;
+  }
+
+  /* Encabezados con logo + nombre + chips: el nombre quedaba de una palabra
+     por línea, aplastado contra los chips. */
+  .panel-container .perfil-empresa-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .panel-container .perfil-empresa-header > .perfil-empresa-nombre,
+  .panel-container .perfil-empresa-header > .facultad-detalle-identidad {
+    flex: 1 1 calc(100% - 84px);
+    min-width: 0;
+    width: auto;
+  }
+
+  .panel-container .perfil-empresa-header .perfil-empresa-nombre {
+    font-size: 21px;
+    line-height: 1.25;
+  }
+
+  .panel-container .perfil-empresa-header > .badge,
+  .panel-container .perfil-empresa-header > .facultad-detalle-chips {
+    margin: 0;
+  }
+
+  /* --- Ficha de datos en dos columnas ----------------------------------------
+     Los datos cortos (ciudad, promedio, año) no necesitan una fila entera, y
+     en una lista de 20 datos ahorra media página. Lo largo sigue ocupando todo
+     con .perfil-item-full. */
+  .panel-container .perfil-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 14px;
+  }
+
+  .panel-container .perfil-grid .perfil-item {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .panel-container .perfil-grid .perfil-item-full {
+    grid-column: 1 / -1;
+  }
+
+  .panel-container .form-card .perfil-item-full + .perfil-item-full {
+    margin-top: 14px;
+  }
+
+  /* Mi Perfil del rookee (2026-11-12, MiPerfil.css). Encabezado: foto y
+     nombre arriba, "Cómo te ve una empresa" a lo ancho debajo. */
+  .mp-encabezado {
+    padding: 18px 16px;
+    gap: 16px;
+  }
+
+  .mp-identidad {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .mp-foto {
+    width: 64px;
+    height: 64px;
+  }
+
+  .mp-identidad-texto {
+    flex: 1 1 calc(100% - 78px);
+  }
+
+  .panel-main-area .mi-perfil h3.mp-nombre {
+    font-size: 22px;
+  }
+
+  .mp-subtitulo {
+    font-size: 14px;
+  }
+
+  .mp-identidad .perfil-encabezado-acciones,
+  .mp-identidad .perfil-encabezado-acciones .btn-secundario-outline {
+    width: 100%;
+  }
+
+  .mp-identidad .perfil-encabezado-acciones .btn-secundario-outline {
+    justify-content: center;
+  }
+
+  .mp-fila-estado {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .mp-fila-divisor {
+    display: none;
+  }
+
+  .mp-estado-busqueda {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* "Sí / No por ahora / Ya conseguí trabajo" en una sola pastilla a lo ancho. */
+  .mp-estado-busqueda .selector-pastillas {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .mp-estado-busqueda .selector-pastillas button {
+    flex: 1 1 auto;
+    min-height: 40px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .mp-cv .perfil-link-archivo {
+    max-width: 100%;
+  }
+
+  .mp-agregar {
+    height: 40px;
+  }
+
+  .mp-faltan {
+    padding: 16px;
+  }
+
+  .mp-faltan-texto {
+    min-width: 0;
+  }
+
+  .panel-main-area form.mp-secciones {
+    padding: 4px 16px;
+  }
+
+  .mp-seccion {
+    scroll-margin-top: 72px;
+  }
+
+  .mp-seccion.mp-seccion-editando {
+    margin: 12px -8px;
+    padding: 18px 8px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mp-editar {
+    min-height: 40px;
+  }
+
+  .mp-acciones .btn-primario,
+  .mp-acciones .btn-secundario-outline {
+    flex: 1;
+  }
+
+  .mp-seccion .certificado-titulo-input {
+    width: 100%;
+  }
+
+  /* Entradas repetibles del perfil (experiencia, educación…). */
+  .entrada-card-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .entrada-card-header strong {
+    white-space: nowrap;
+  }
+
+  .entrada-card-acciones {
+    margin-left: auto;
+  }
+
+  /* --- Chat: lista y conversación son dos pantallas --------------------------- */
+
+  .panel-container .chat-layout:not(.chat-layout-vacio) {
+    flex: 1 1 auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+    overflow: visible;
+    border: none;
+    border-radius: 0;
+    background: none;
+  }
+
+  .panel-container .chat-layout:not(.chat-con-hilo) .chat-hilo {
+    display: none;
+  }
+
+  .panel-container .chat-layout.chat-con-hilo .chat-lista-conversaciones {
+    display: none;
+  }
+
+  .panel-container .chat-lista-conversaciones {
+    max-height: none;
+    height: auto;
+    border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-md);
+    background: var(--neutral-0);
+    overflow: hidden;
+  }
+
+  .chat-buscador input {
+    font-size: 16px;
+  }
+
+  /* Dentro de una conversación: pantalla completa debajo de la barra. */
+  .panel-container .mensajes-section:has(.chat-con-hilo) > h2,
+  .panel-container .mensajes-section:has(.chat-con-hilo) .section-header,
+  .panel-container .panel-content:has(.chat-con-hilo) > .section-header {
+    display: none;
+  }
+
+  .panel-container .main-content:has(.chat-con-hilo),
+  .panel-container .panel-content:has(.chat-con-hilo) {
+    padding: 0;
+    margin: 0;
+  }
+
+  .panel-container .mensajes-section:has(.chat-con-hilo) {
+    height: calc(100dvh - var(--movil-topbar));
+    min-height: 0;
+  }
+
+  .panel-container .chat-con-hilo .chat-hilo {
+    height: 100%;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+  }
+
+  /* Hilo abierto desde un aviso cuando la conversación ya no está en la lista:
+     sin encabezado, igual tiene que haber cómo volver. */
+  .chat-hilo-header.chat-hilo-solo-volver {
+    display: flex;
+  }
+
+  .chat-hilo-volver {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-left: -6px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--blue-900);
+    cursor: pointer;
+  }
+
+  .panel-container .chat-hilo-header {
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 6px 10px;
+  }
+
+  .panel-container .chat-hilo-header > .chat-hilo-perfil-btn {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .panel-container .chat-hilo-header-acciones {
+    display: contents;
+  }
+
+  .panel-container .chat-form-ayuda {
+    display: none;
+  }
+
+  .panel-container .chat-mensajes-scroll {
+    padding: 14px 12px;
+  }
+
+  .panel-container .chat-form-caja {
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .panel-container .chat-form-enviar textarea,
+  .panel-container .chat-burbuja-campo textarea,
+  .panel-container .chat-burbuja-campo::after {
+    font-size: 16px;
+  }
+
+  /* Enviar: ícono de 44px, sin palabra. */
+  .panel-container .chat-enviar-btn {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .panel-container .chat-enviar-btn span {
+    display: none;
+  }
+
+  .panel-container .chat-enviar-btn svg {
+    display: block;
+  }
+
+  .panel-container .chat-vacio h3 {
+    font-size: 22px;
+  }
+
+  /* La ficha, como hoja desde abajo. */
+  .chat-ficha-fondo {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(14, 47, 82, 0.45);
+  }
+
+  .panel-container .chat-ficha {
+    position: fixed;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 61;
+    width: auto;
+    max-height: 85dvh;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    border-left: none;
+    border-radius: 20px 20px 0 0;
+    animation-name: chat-ficha-subir;
+  }
+
+  @keyframes chat-ficha-subir {
+    from { transform: translateY(24px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+
+  /* --- Comparador ------------------------------------------------------------ */
+
+  .panel-container .comparador-tabla-caja {
+    max-height: none;
+  }
+
+  .panel-container .comparador-tabla {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .panel-container .comparador-tabla:has(thead th:nth-child(4)) {
+    width: 560px;
+  }
+
+  .panel-container .comparador-tabla .comparador-col-fila {
+    width: 104px;
+  }
+
+  .panel-container .comparador-tabla thead select {
+    width: 100%;
+    padding-left: 6px;
+    padding-right: 2px;
+    font-size: 12px !important;
+  }
+
+  .panel-container .comparador-tabla th,
+  .panel-container .comparador-tabla td {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  /* Encabezado de cada rookee: foto arriba del nombre, sin partir las palabras. */
+  .panel-container .comparador-rookee {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .panel-container .comparador-tabla thead th {
+    overflow-wrap: normal;
+  }
+
+  .panel-container .comparador-tabla tbody th[scope='row'],
+  .panel-container .comparador-tabla thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+  }
+
+  .panel-container .comparador-tabla thead th:first-child {
+    z-index: 3;
+  }
+
+  /* --- Notas privadas: hoja desde abajo --------------------------------------- */
+
+  .panel-container .candidato-notas-layout.con-panel .notas-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    max-height: 62dvh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 16px var(--movil-gutter) calc(16px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--neutral-300);
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    background: var(--neutral-0);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* --- Modales: hoja desde abajo, al alcance del pulgar ------------------------- */
+
+  /* Al cerrarse, la hoja baja (salidaModales.js). */
+  .modal-saliendo > * {
+    animation-name: t-hoja-bajar !important;
+  }
+
+  @keyframes t-hoja-bajar {
+    to { transform: translateY(40px); opacity: 0; }
+  }
+
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal-overlay > * {
+    width: 100%;
+    max-width: none;
+    max-height: 92dvh;
+    margin: 0;
+    box-sizing: border-box;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+
+  /* Aplicar / No me interesa (CartelRespuesta.js): el margen del teléfono va
+     en el pie, que queda fijo abajo; los botones ocupan todo el ancho. */
+  .modal-overlay > .cartel-respuesta {
+    padding-bottom: 0;
+  }
+
+  .cr-cabecera {
+    padding: 16px 16px 14px;
+  }
+
+  .cr-progreso {
+    padding: 12px 16px 0;
+  }
+
+  .cr-cuerpo {
+    padding: 16px;
+  }
+
+  .cr-pie {
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cr-pie > :first-child {
+    flex: 1;
+  }
+
+  .cr-pie > :last-child {
+    flex: 2;
+  }
+
+  .modal-descarte-acciones,
+  .modal-confirmacion-acciones {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .modal-descarte-acciones > *,
+  .modal-confirmacion-acciones > * {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  /* --- Mi CV: primero la hoja; plantillas y letras se deslizan de costado -------- */
+
+  .micv .micv-preview {
+    order: -1;
+    padding: 12px;
+  }
+
+  .micv .micv-hoja-area {
+    max-height: 56dvh;
+  }
+
+  .micv .micv-panel {
+    padding: 12px;
+  }
+
+  .micv .micv-plantillas,
+  .micv .micv-fuentes {
+    display: flex;
+    gap: 10px;
+    margin: 0 -12px;
+    padding: 2px 12px 10px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .micv .micv-plantilla {
+    flex: 0 0 62%;
+    scroll-snap-align: center;
+  }
+
+  .micv .micv-fuente {
+    flex: 0 0 42%;
+    scroll-snap-align: center;
+  }
+
+  /* Barra de la vista previa: guardar a mano, sin ocupar media pantalla. */
+  .micv .micv-preview-barra {
+    gap: 8px;
+  }
+
+  .micv .micv-acciones {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .micv .micv-acciones > .btn-secundario-outline {
+    flex: 1 1 0;
+    white-space: nowrap;
+  }
+
+  .micv .micv-acciones > .btn-primario {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .micv .micv-preview-controles {
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .micv .micv-zoom {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .micv .micv-zoom button {
+    white-space: nowrap;
+    font-size: 12px;
+  }
+
+  .micv .micv-cv-icono {
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  .micv .micv-cabecera {
+    gap: 10px;
+  }
+
+  .micv .micv-cabecera > .btn-primario {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* --- Formularios ------------------------------------------------------------- */
+
+  .registro-box .btn-chico {
+    min-height: 40px;
+  }
+}
+
+/* Solo teléfonos: el botón de menú ocupa el lugar a la izquierda del logo. */
+@media (max-width: 600px) {
+  .panel-container .sidebar-boton-movil {
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    left: 8px;
+    width: 40px;
+    height: 40px;
+  }
+
+  body .panel-container.panel-marca .app-topbar {
+    padding-left: 58px;
+    padding-right: 10px;
+  }
+
+  /* Puntito en el menú: los mensajes sin leer quedaban escondidos adentro. */
+  .panel-container .sidebar-boton-movil:has(~ .sidebar .sidebar-badge)::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--neutral-100);
+    border-radius: 50%;
+    background: #d92d20;
+  }
+
+  /* Los cinco botones de "Búsquedas" en una sola fila que se desliza de
+     costado (2026-11-12; antes iban en dos filas y la primera tarjeta
+     arrancaba a mitad de pantalla). Llega hasta el borde para que se note
+     que sigue. */
+  .busquedas-listas.selector-pastillas {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    width: auto;
+    margin-right: -16px;
+    padding: 0 16px 2px 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .busquedas-listas.selector-pastillas::-webkit-scrollbar {
+    display: none;
+  }
+
+  .busquedas-listas.selector-pastillas button {
+    flex: none;
+    border: 1px solid var(--neutral-300);
+    background: var(--neutral-0);
+  }
+
+  .busquedas-listas.selector-pastillas button.activo {
+    border-color: var(--marca-700);
+    background: var(--marca-700);
+  }
+
+  /* El navegador se queda con el scroll vertical; el deslizamiento de costado
+     de la tarjeta lo maneja swipeTarjeta.js. */
+  .oferta-card-fila {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  /* En el menú abierto, las sub-secciones siempre a la vista: un toque menos
+     para llegar a ellas. */
+  .panel-container .sidebar-flotante .sidebar-subitems-popover {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .panel-container .sidebar-flotante .sidebar-chevron {
+    display: none;
+  }
+
+  /* Métricas: en dos columnas, sin dejar una suelta con un hueco al lado. */
+  .admin-metricas > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* Cabeceras con texto + botón. */
+  .panel-container .section-header {
+    flex-wrap: wrap;
+  }
+}
+
+/* Inicio del rookee y modo match. */
+@media (max-width: 768px) {
+  .rk-inicio,
+  .rk-modo {
+    padding-top: 16px;
+  }
+
+  .rk-hero {
+    padding-block: 0;
+  }
+
+  .rk-bajada {
+    font-size: 16px;
+  }
+
+  .rk-acciones,
+  .rk-acciones .btn-grande {
+    width: 100%;
+  }
+
+  .rk-tarjeta {
+    padding: 32px 18px 18px;
+  }
+
+  .rk-escena {
+    padding-inline: 0;
+  }
+
+  /* Fijos abajo (2026-11-23): la tarjeta suele ser más alta que la pantalla
+     y responder obligaba a scrollear hasta el final. */
+  .rk-decidir {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    margin-inline: -16px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--neutral-100);
+    border-top: 1px solid var(--neutral-200);
+  }
+
+  .rk-decidir .btn-grande {
+    flex: 1 1 40%;
+  }
+
+  .rk-decidir .rk-despues {
+    order: 3;
+    flex: 1 1 100%;
+  }
+
+  .rk-ayuda-teclado {
+    display: none;
+  }
+
+  .rk-fila {
+    flex-wrap: wrap;
+  }
+
+  .rk-fila-texto {
+    flex-basis: calc(100% - 50px);
+  }
+
+  .rk-fila > .btn-grande {
+    margin-left: 50px;
+  }
+}
+
+/* Explorar empresas con mapa (ExplorarEmpresas.js, Ronda 82): el mapa ocupa
+   casi toda la pantalla, los filtros se abren encima del mapa y la lista va
+   abajo. */
+@media (max-width: 768px) {
+  .xp {
+    grid-template-columns: 1fr;
+    /* El mapa toma los gestos de un dedo (lo arrastran), así que no puede
+       ocupar casi toda la pantalla: la lista tiene que asomar debajo para
+       poder bajar deslizando sobre ella. */
+    grid-template-rows: 46vh auto;
+    grid-template-rows: 46svh auto;
+    height: auto;
+    min-height: 0;
+  }
+
+  /* La lista sigue el scroll de la página (sin scroll propio adentro). */
+  .xp-lista-col {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .xp-lista {
+    overflow: visible;
+  }
+
+  /* Los filtros, como hoja desde abajo de todo el ancho (igual que la ficha
+     del chat), con el resto oscurecido; tocar el fondo la cierra. */
+  .xp-filtros-fondo {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(14, 47, 82, 0.45);
+  }
+
+  .panel-container .xp-filtros {
+    position: fixed;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 61;
+    width: auto;
+    max-height: 85dvh;
+    border-left: none;
+    border-radius: 20px 20px 0 0;
+    background: var(--neutral-0);
+    box-shadow: 0 -8px 30px rgba(10, 24, 41, 0.18);
+    transform: none;
+    transition: transform var(--t-modal) var(--t-curva), visibility 0s linear 0s;
+  }
+
+  .panel-container .xp-filtros.cerrado {
+    width: auto;
+    transform: translateY(100%);
+    visibility: hidden;
+    box-shadow: none;
+    transition: transform var(--t-modal) var(--t-curva), visibility 0s linear var(--t-modal);
+  }
+
+  .xp-filtros-interior {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    max-height: 85dvh;
+  }
+
+  .xp-filtros-cuerpo {
+    overscroll-behavior: contain;
+  }
+
+  /* El panel tapa el botón de filtros: se cierra desde adentro. */
+  .xp-filtros-cab {
+    gap: 8px;
+  }
+
+  .xp-filtros-cerrar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-right: -8px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--neutral-700);
+    cursor: pointer;
+  }
+
+  .xp-filtros-cerrar svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .xp-filtros-pie {
+    display: block;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--neutral-200);
+  }
+
+  .xp-filtros-pie .btn-primario {
+    width: 100%;
+  }
+
+  .xp-ayuda {
+    display: none;
+  }
+
+  .xp-lista-buscar input {
+    font-size: 16px;
+  }
+}
+
+/* Detalle de una búsqueda del rookee (DetalleBusqueda.js, 2026-11-12): en el
+   celular es una hoja de pantalla completa, con "← Volver a …" arriba (el
+   botón atrás del teléfono también la cierra, porque vive en ?detalle=). */
+@media (max-width: 768px) {
+  .panel-container .detalle-busqueda {
+    top: 0 !important; /* DetalleBusqueda.js le pone un top en línea para la computadora */
+    bottom: 0;
+    right: 0;
+    left: 0;
+    z-index: 80;
+    width: auto;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    animation-name: detalle-busqueda-sube;
+  }
+
+  .detalle-busqueda-volver {
+    display: flex;
+    align-items: center;
+    height: var(--movil-topbar);
+    flex: none;
+    padding: 0 8px;
+    border-bottom: 1px solid var(--neutral-200);
+  }
+
+  .detalle-busqueda-volver-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 10px;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--blue-900);
+    cursor: pointer;
+  }
+
+  .detalle-busqueda-cerrar {
+    display: none;
+  }
+
+  .detalle-busqueda-cab {
+    padding: 16px 16px 14px;
+  }
+
+  /* En la computadora no van (ya están en la tarjeta, que acá queda tapada). */
+  .detalle-busqueda-datos-movil {
+    display: block;
+  }
+
+  .panel-container .detalle-busqueda-pie {
+    display: flex;
+  }
+
+  .detalle-busqueda-titulos h2 {
+    font-size: 19px;
+  }
+
+  .detalle-busqueda-cuerpo {
+    padding: 18px 16px 24px;
+  }
+
+  .detalle-busqueda-pie {
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .detalle-busqueda-pie > * {
+    flex: 1 1 0;
+    min-height: 44px;
+  }
+}
+
+@keyframes detalle-busqueda-sube {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Lista de rookees de una búsqueda (2026-11-19): en el celular,
+   si no entra, "Contactar preseleccionados" baja debajo del título del
+   bloque. El aire de abajo va en la fila (no como margen del botón), así
+   en una sola línea el botón queda centrado con el título. */
+@media (max-width: 768px) {
+  .lista-bloque-cabecera-fila:has(.lista-bloque-boton) {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-bottom: 8px;
+    /* Con los dos botones mide casi 100px: fija taparía media pantalla. */
+    position: static;
+  }
+
+  /* El título ocupa su propia línea: con flex: 1 y min-width: 0 se achicaba
+     y el botón le quedaba encima (2026-11-23). */
+  .lista-bloque-cabecera-fila:has(.lista-bloque-boton) .lista-bloque-cabecera {
+    flex-basis: 100%;
+  }
+
+  /* Los dos botones reparten la línea; si no entran, cada uno ocupa una
+     entera. Con la sangría de 30px del primero quedaban escalonados a
+     360px (2026-11-24). */
+  .lista-bloque-cabecera-fila:has(.lista-bloque-boton) { column-gap: 8px; }
+
+  .lista-bloque-boton {
+    flex: 1 1 auto;
+    justify-content: center;
+    margin: 0 0 4px;
+  }
+}
+
+/* Nueva búsqueda, elegir cómo publicar (2026-11-19): la tabla Gratis | Paga
+   entra entera a 360px; los botones de las columnas pueden partirse en dos
+   líneas y las líneas de packs y programa apilan sus acciones a todo el ancho. */
+@media (max-width: 600px) {
+  .pb-tabla { font-size: 13px; }
+  .pb-tabla th, .pb-tabla td { padding: 10px 8px; }
+  .pb-tabla thead th { padding: 12px 8px; }
+  .pb-tabla tfoot td { padding: 10px 8px 12px; }
+  .pb-tabla thead th:first-child { width: 26%; }
+  .pb-tabla .pb-precio { font-size: 20px; }
+  .pb-tabla tfoot .btn-primario,
+  .pb-tabla tfoot .btn-secundario-outline { width: 100%; border-radius: 14px; white-space: normal; height: auto; min-height: 44px; padding: 6px 10px; line-height: 1.2; justify-content: center; text-align: center; }
+  .pb-linea-acciones { width: 100%; }
+  .pb-linea-acciones > .btn-primario,
+  .pb-linea-acciones > .btn-secundario-outline { flex: 1 1 100%; justify-content: center; }
+}
+
+/* Detalle de una búsqueda (2026-11-23): en el celular Filtros, Ordenar y
+   Comparar bajan debajo de las pestañas, y la línea queda pegada a ellas. */
+@media (max-width: 768px) {
+  .detalle-pestanas-fila { border-bottom: none; }
+  .detalle-pestanas-fila > .pestanas-internas {
+    flex-basis: 100%;
+    border-bottom: 1px solid var(--neutral-200);
+  }
+}
+
+/* Perfil de una empresa que ve el rookee (2026-11-23): con el logo al lado,
+   la línea de datos quedaba en una columna angosta ("51- / 200 / personas").
+   Logo y enlaces arriba, nombre y datos debajo a todo el ancho. */
+@media (max-width: 600px) {
+  .pe-encabezado-cuerpo {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 20px;
+  }
+  .pe-logo {
+    width: 64px;
+    height: 64px;
+  }
+  .pe-con-portada .pe-logo {
+    width: 80px;
+    height: 80px;
+    margin-top: -40px;
+  }
+  .pe-logo span { font-size: 24px; }
+  .pe-enlaces { margin-left: auto; }
+  .pe-identidad {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .pe-con-portada .pe-identidad { padding-top: 0; }
+  .pe-nombre { font-size: 24px; }
+}
+
+/* Panel de empresa en el celular (2026-11-23, revisión):
+   - el menú ⋮ de cada fila de Búsquedas va a la izquierda de la fila, así que
+     su lista se abre hacia la derecha (abría hacia afuera de la pantalla);
+   - las pestañas internas bajan de renglón en vez de cortarse ("Bú…"). */
+@media (max-width: 768px) {
+  .filas-busquedas .menu-puntos-lista {
+    left: 0;
+    right: auto;
+  }
+  .pestanas-internas {
+    flex-wrap: wrap;
+    overflow: visible;
+    row-gap: 4px;
+  }
+}
+
+/* Encabezado del detalle de una búsqueda en el celular (2026-11-24, revisión):
+   el ⋮ quedaba medio afuera de la tarjeta y los números se partían
+   ("preseleccionado/s") o dejaban uno solo abajo.
+   - Chip, Editar y ⋮ en una fila; la próxima acción (Revisión rápida o
+     Reanudar) debajo, a todo el ancho.
+   - Los números, siempre en una fila, con el texto más chico. */
+@media (max-width: 768px) {
+  .oferta-detalle-encabezado .oferta-card-header-badges {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    min-width: 0;
+  }
+  .oferta-detalle-encabezado .oferta-card-header-badges > .menu-puntos {
+    margin-left: auto;
+  }
+  .oferta-detalle-encabezado .oferta-card-header-badges > .btn-primario {
+    order: 10;
+    flex: 1 1 100%;
+    justify-content: center;
+    text-align: center;
+  }
+  .oferta-detalle-encabezado .detalle-contadores {
+    display: flex;
+  }
+  .oferta-detalle-encabezado .detalle-contador {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px 6px;
+  }
+  .oferta-detalle-encabezado .detalle-contador-valor {
+    font-size: 19px;
+  }
+  .oferta-detalle-encabezado .detalle-contador-texto {
+    font-size: 11.5px;
+    line-height: 1.25;
+    overflow-wrap: normal;
+    hyphens: auto;
+  }
+}
+
+/* Inicio de la empresa en el celular (2026-11-24): la acción principal
+   ("Revisar aplicaciones") sube arriba de los botones con borde y sale de la
+   credencial, que queda debajo del primer pantallazo. */
+@media (max-width: 768px) {
+  .rk-acciones .rk-accion-movil { display: inline-flex; }
+  .rk-hero:has(.rk-accion-movil) .rk-cred-accion { display: none; }
+}
+
+/* Filas de Búsquedas en el celular (2026-11-24): "N sin revisar" (o "Elegiste
+   a …" en Cerradas) ocupaba una columna a la derecha y dejaba el título en
+   cuatro o cinco renglones. Baja a una línea propia, debajo de los datos. */
+@media (max-width: 768px) {
+  .fila-busqueda .fila-busqueda-revisar {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 6px;
+    text-align: left;
+  }
+  .fila-busqueda .fila-busqueda-numero { font-size: 17px; }
+  .fila-busqueda .fila-busqueda-extra { font-size: 13px; }
+  .fila-busqueda .tarjeta-resultado { margin: 0; }
+}
+
+/* Tabla Gratis | Paga en el celular (2026-11-24): con la columna de rótulos
+   las dos opciones quedaban apretadas y "Pedir búsqueda paga" en tres
+   renglones. Cada rótulo pasa a ser un subtítulo arriba de su fila y Gratis y
+   Paga van a mitad de ancho cada una. */
+@media (max-width: 600px) {
+  .pb-tabla, .pb-tabla thead, .pb-tabla tbody, .pb-tabla tfoot { display: block; }
+  .pb-tabla tr { display: grid; grid-template-columns: 1fr 1fr; }
+  .pb-tabla th, .pb-tabla td { display: block; }
+  .pb-tabla thead th:first-child,
+  .pb-tabla tfoot td:first-child { display: none; }
+  .pb-tabla tbody th {
+    grid-column: 1 / -1;
+    padding: 10px 12px 2px;
+    font-size: 12px;
+    color: var(--neutral-600);
+  }
+  .pb-tabla tbody td { border-top: 0; padding: 4px 12px 10px; font-size: 14px; }
+  .pb-tabla thead th { padding: 14px 12px 12px; }
+  .pb-tabla tfoot td { padding: 12px; }
+  .pb-tabla tfoot .btn-primario,
+  .pb-tabla tfoot .btn-secundario-outline { border-radius: 999px; white-space: nowrap; height: 44px; padding: 0 8px; }
+}
+
+/* Nueva búsqueda en el celular (2026-11-24):
+   - la barra de pasos no se parte (el último bajaba solo a otra línea): las
+     rayas se achican y solo el paso actual muestra su nombre;
+   - "Dirigida a" tiene opciones largas y quedaba como una pastilla deforme de
+     dos renglones: va una debajo de la otra. */
+@media (max-width: 600px) {
+  .cnb-pasos { flex-wrap: nowrap; gap: 6px; }
+  .cnb-pasos .cnb-raya { flex: 1 1 6px; min-width: 4px; }
+  .cnb-pasos .cnb-paso.activo { min-width: 0; }
+  .cnb-pasos .cnb-paso.activo .cnb-paso-texto { overflow: hidden; text-overflow: ellipsis; }
+  .selector-pastillas.selector-pastillas-apilable {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    border-radius: 22px;
+  }
+  .selector-pastillas.selector-pastillas-apilable button { text-align: left; }
+}
+
+/* "N preseleccionados" del embudo de cada fila de Búsquedas medía 17px de
+   alto: se agranda la zona que se toca sin mover nada (2026-11-24). */
+@media (max-width: 768px) {
+  .tarjeta-embudo-link {
+    display: inline-block;
+    padding: 12px 4px;
+    margin: -12px -4px;
+  }
+}
+
+/* Panel del rookee en el celular (2026-11-24, revisión):
+   - la ruedita del interés automático medía 22px de ancho (la regla de arriba
+     les pone width: auto a los controles de la fila y no tiene relleno);
+   - sin matcheabilidad, la columna del match mostraba una raya sola, que sin
+     el encabezado de la tabla parecía un error;
+   - en Notificaciones, los desplegables y los interruptores eran chicos para
+     el dedo. */
+@media (max-width: 768px) {
+  .panel-container.panel-marca .busquedas-controles .busquedas-controles-acciones > .busquedas-config-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .fila-rk-sin-match { display: none; }
+  .ajustes-avisos-desplegable-btn { height: 40px; }
+  .ajustes-avisos-switch { position: relative; }
+  .ajustes-avisos-switch::before {
+    content: '';
+    position: absolute;
+    inset: -8px -2px;
+  }
+}
+
+/* Listas de la facultad en el celular (2026-11-24): con una fila rotulada por
+   columna, cada rookee ocupaba ~240px y una lista de 32 medía 6.700px.
+   .admin-tabla-compacta arma la tarjeta en pocas líneas: el nombre arriba y el
+   resto seguido, sin rótulos. En las celdas:
+   - .compacta-linea ocupa una línea propia;
+   - .compacta-rotulo conserva su rótulo delante (un número o una fecha solos
+     no se entienden);
+   - .compacta-tenue va en gris;
+   - .compacta-ocultar no se muestra (está en el perfil). */
+@media (max-width: 768px) {
+  .admin-tabla.admin-tabla-compacta tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+  }
+  .admin-tabla.admin-tabla-compacta tbody td {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    width: auto;
+    padding: 0;
+    text-align: left;
+    font-size: 14px;
+  }
+  .admin-tabla.admin-tabla-compacta tbody td::before { display: none; }
+  .admin-tabla.admin-tabla-compacta tbody td:first-child {
+    display: block;
+    flex-basis: 100%;
+    margin: 0;
+    padding: 0 0 2px;
+    border-bottom: none;
+  }
+  .admin-tabla.admin-tabla-compacta tbody td.compacta-linea { display: block; flex-basis: 100%; }
+  .admin-tabla.admin-tabla-compacta tbody td.compacta-tenue { color: var(--neutral-600); font-size: 13px; }
+  .admin-tabla.admin-tabla-compacta tbody td.compacta-ocultar { display: none; }
+  .admin-tabla.admin-tabla-compacta tbody td.compacta-rotulo::before {
+    display: inline;
+    float: none;
+    max-width: none;
+    margin-right: 4px;
+    content: attr(data-label) ':';
+  }
+  .admin-tabla.admin-tabla-compacta tbody td.compacta-rotulo > div { display: inline; }
+  .admin-tabla.admin-tabla-compacta tbody td:not(:first-child) > .admin-celda-secundaria { display: inline; }
+  .admin-tabla.admin-tabla-compacta tbody td.compacta-linea > .admin-celda-secundaria { display: block; }
+  .admin-tabla.admin-tabla-compacta .facultad-progreso { width: 96px; }
+  .admin-tabla.admin-tabla-compacta tbody td.admin-acciones {
+    display: flex;
+    flex-basis: 100%;
+    justify-content: flex-end;
+    padding-top: 6px;
+  }
+  .admin-tabla.admin-tabla-compacta tbody td.admin-acciones:empty { display: none; }
+  .admin-tabla.admin-tabla-compacta tbody td[colspan] { display: block; flex-basis: 100%; text-align: center; }
+}
+
+/* Postulaciones de la facultad en el celular (2026-11-24): el ajuste de
+   revisión previa ocupaba el primer pantallazo y la casilla medía 13px. */
+@media (max-width: 768px) {
+  .facultad-mediacion-config { padding: 10px 12px; margin-bottom: 12px; }
+  .facultad-mediacion-config .facultad-switch { align-items: flex-start; font-size: 14px; margin-bottom: 4px; }
+  .facultad-mediacion-config .facultad-switch input { flex: none; width: 22px; height: 22px; margin: 0; }
+  .facultad-mediacion-config p { margin: 0; font-size: 12.5px; line-height: 1.4; }
+}
+
+/* Facultad en el celular (2026-11-24): selectores de Estadísticas de 40px
+   (medían 30) y la etiqueta del modo revisión sin partirse en dos renglones. */
+@media (max-width: 768px) {
+  .facultad-perfil-selector button { min-height: 40px; }
+  .rk-etiqueta { white-space: nowrap; }
+}
+
+/* Acceso y registros (2026-11-24): el ojito de la contraseña y "¿Olvidaste
+   tu contraseña?" quedaban de 28 y 17 px de alto, chicos para el dedo. */
+@media (max-width: 768px) {
+  .password-field input { padding-right: 48px; }
+  .toggle-password-btn {
+    right: 2px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .login-olvide {
+    display: inline-block;
+    padding: 12px 0;
+    margin: -12px 0;
+  }
+  .registro-foto-placeholder-texto { font-size: 12px; }
+}

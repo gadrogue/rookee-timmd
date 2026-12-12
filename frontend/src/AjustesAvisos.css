@@ -1,0 +1,195 @@
+/* Página "Notificaciones" (AjustesAvisos.js, Ronda 70). Tarjetas de borde
+   fino (sin sombra, criterio del rediseño), filas con el control a la derecha:
+   interruptor si el aviso es sí/no, desplegable sin color si tiene más
+   opciones (2026-11-19; antes eran pastillas). Todo con tokens. */
+.ajustes-avisos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.ajustes-avisos-tarjeta {
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-xl, 14px);
+  background: var(--neutral-0);
+  padding: 18px 20px;
+}
+
+.ajustes-avisos-grupo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--neutral-900);
+}
+
+.ajustes-avisos-grupo-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: rgba(var(--blue-500-rgb), 0.12);
+  color: var(--blue-900);
+}
+
+.ajustes-avisos-grupo-icono .campana-icono {
+  width: 15px;
+  height: 15px;
+}
+
+.ajustes-avisos-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+}
+
+.ajustes-avisos-fila + .ajustes-avisos-fila {
+  border-top: 1px solid var(--neutral-200);
+}
+
+label.ajustes-avisos-fila {
+  cursor: pointer;
+}
+
+.ajustes-avisos-fila-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ajustes-avisos-fila-titulo {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--neutral-900);
+}
+
+.ajustes-avisos-fila-detalle {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--neutral-600);
+}
+
+/* Desplegable de frecuencia (2026-11-19): sin color, el valor en texto con
+   flechita y borde fino solo al pasar el mouse, para que pese como un dato y
+   no como una acción. La lista es la de "Ordenar" (.orden-lista), alineada a
+   la derecha porque el control va pegado al borde. */
+.ajustes-avisos-desplegable {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ajustes-avisos-desplegable-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--neutral-700);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--t-estado), color var(--t-estado);
+}
+
+.ajustes-avisos-desplegable-btn:hover,
+.ajustes-avisos-desplegable-btn[aria-expanded="true"] {
+  border-color: var(--neutral-300);
+  color: var(--neutral-900);
+}
+
+.ajustes-avisos-desplegable-flecha {
+  font-size: 11px;
+  color: var(--neutral-500);
+}
+
+.ajustes-avisos-lista {
+  left: auto;
+  right: 0;
+  min-width: 180px;
+}
+
+.ajustes-avisos-fija {
+  flex-shrink: 0;
+  padding: 0 10px;
+  color: var(--neutral-600);
+  font-size: 13px;
+}
+
+/* Interruptor (ajustes de la empresa). */
+.ajustes-avisos-switch {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--neutral-300);
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background var(--t-estado);
+}
+
+.ajustes-avisos-switch.activo {
+  background: var(--marca-700);
+}
+
+/* Ajuste de la empresa que solo cambia un administrador (Ronda 98). */
+.ajustes-avisos-switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ajustes-avisos-switch-bolita {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform var(--t-estado);
+}
+
+.ajustes-avisos-switch.activo .ajustes-avisos-switch-bolita {
+  transform: translateX(18px);
+}
+
+@media (max-width: 768px) {
+  .ajustes-avisos-fila {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  label.ajustes-avisos-fila {
+    flex-direction: row;
+    align-items: center;
+  }
+  .ajustes-avisos-desplegable-btn,
+  .ajustes-avisos-fija {
+    margin-left: -10px;
+  }
+  .ajustes-avisos-lista {
+    left: 0;
+    right: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ajustes-avisos-switch,
+  .ajustes-avisos-switch-bolita {
+    transition: none;
+  }
+}

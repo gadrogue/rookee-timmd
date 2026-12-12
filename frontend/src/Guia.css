@@ -1,0 +1,254 @@
+/* Guías de primera vez (Guia.js) y botón "?" (BotonAyuda.js), 2026-11-15. */
+:root {
+  --guia-velo: rgba(14, 31, 52, 0.55);
+}
+:root[data-tema="oscuro"] {
+  --guia-velo: rgba(2, 8, 16, 0.68);
+}
+
+/* ── La ventanita ── */
+.guia-capa {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+}
+
+.guia-foco {
+  position: fixed;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 0 0 9999px var(--guia-velo), 0 0 0 3px var(--blue-500);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--t-estado);
+}
+.guia-capa.visible .guia-foco { opacity: 1; }
+.guia-capa.moviendo .guia-foco {
+  transition: opacity var(--t-estado), top var(--t-entrada) var(--t-curva), left var(--t-entrada) var(--t-curva),
+    width var(--t-entrada) var(--t-curva), height var(--t-entrada) var(--t-curva);
+}
+
+.guia-burbuja {
+  position: fixed;
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+  border-radius: 14px;
+  box-shadow: var(--shadow-xl);
+  padding: 18px 18px 14px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--t-estado), transform var(--t-entrada) var(--t-curva);
+}
+.guia-capa.visible .guia-burbuja { opacity: 1; transform: none; }
+.guia-capa.moviendo .guia-burbuja {
+  transition: opacity var(--t-estado), transform var(--t-entrada) var(--t-curva),
+    top var(--t-entrada) var(--t-curva), left var(--t-entrada) var(--t-curva);
+}
+
+.guia-flecha {
+  position: absolute;
+  top: -6px;
+  width: 14px;
+  height: 14px;
+  background: var(--neutral-0);
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+.guia-burbuja.arriba .guia-flecha { top: auto; bottom: -6px; }
+
+.guia-cerrar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--neutral-500);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--t-estado), color var(--t-estado);
+}
+.guia-cerrar:hover { background: var(--neutral-100); color: var(--neutral-900); }
+
+.guia-paso {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--blue-700);
+}
+
+.guia-burbuja .guia-titulo {
+  margin: 6px 28px 6px 0;
+  font-family: 'Red Hat Display', 'Red Hat Text', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--blue-900);
+  text-wrap: balance;
+}
+
+.guia-texto {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--neutral-700);
+}
+
+.guia-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.guia-puntos { display: flex; gap: 5px; }
+.guia-puntos i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--neutral-300);
+  transition: width var(--t-estado), background var(--t-estado);
+}
+.guia-puntos i.activo { width: 16px; border-radius: 3px; background: var(--blue-700); }
+
+.guia-botones { display: flex; align-items: center; gap: 6px; }
+.guia-botones .link-btn {
+  padding: 6px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neutral-600);
+  text-decoration: none;
+}
+.guia-botones .link-btn:hover { color: var(--blue-700); }
+
+/* Celular: hoja desde abajo, sin flecha */
+@media (max-width: 768px) {
+  .guia-burbuja {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-width: none;
+    border-radius: 20px 20px 0 0;
+    padding: 24px 20px calc(18px + env(safe-area-inset-bottom, 0px));
+    transform: translateY(24px);
+  }
+  .guia-burbuja::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    margin-left: -18px;
+    border-radius: 2px;
+    background: var(--neutral-300);
+  }
+  .guia-flecha { display: none; }
+  .guia-botones .btn-primario { height: 44px; padding: 0 22px; }
+}
+
+/* ── Botón "?" (mismo formato que la campanita) ── */
+.ayuda { position: relative; }
+
+.ayuda-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--neutral-300);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--neutral-700);
+  font-family: 'Red Hat Display', 'Red Hat Text', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background var(--t-estado), border-color var(--t-estado), color var(--t-estado);
+}
+.ayuda-btn:hover,
+.ayuda-btn[aria-expanded="true"] {
+  border-color: var(--blue-500);
+  background: rgba(var(--blue-500-rgb), 0.1);
+  color: var(--blue-900);
+}
+.ayuda-btn.latido { animation: ayuda-latido 1.2s var(--t-curva) 2; }
+@keyframes ayuda-latido {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(var(--blue-500-rgb), 0.6); }
+  50% { box-shadow: 0 0 0 10px rgba(var(--blue-500-rgb), 0); }
+}
+
+.ayuda-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1100;
+  width: 280px;
+  padding: 6px;
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+.ayuda-menu button {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--neutral-900);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--t-estado);
+}
+.ayuda-menu button:hover:not(:disabled) { background: var(--blue-50); }
+.ayuda-menu button:disabled { color: var(--neutral-500); cursor: default; }
+.ayuda-menu small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--neutral-500);
+}
+
+.ayuda-aviso {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 1100;
+  width: max-content;
+  max-width: 240px;
+  padding: 10px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--neutral-900);
+  color: var(--neutral-0);
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: var(--shadow-md);
+  animation: ayuda-aviso-entra var(--t-entrada) var(--t-curva);
+}
+@keyframes ayuda-aviso-entra { from { opacity: 0; transform: translateY(-4px); } }
+
+@media (max-width: 768px) {
+  .ayuda-menu { position: fixed; top: 64px; left: 12px; right: 12px; width: auto; max-width: none; }
+  /* El aviso, chico y pegado al botón: a todo el ancho tapaba el encabezado
+     del chat y quedaba encima del menú abierto (2026-11-24). */
+  .ayuda-aviso { position: fixed; top: 64px; left: auto; right: 12px; max-width: 220px; pointer-events: none; }
+  body:has(.sidebar-flotante) .ayuda-aviso { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guia-foco, .guia-burbuja, .guia-capa.moviendo .guia-foco, .guia-capa.moviendo .guia-burbuja { transition: none; }
+  .ayuda-btn.latido, .ayuda-aviso { animation: none; }
+}

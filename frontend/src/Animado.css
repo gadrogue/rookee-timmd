@@ -1,0 +1,52 @@
+/* Plegable y Flotante de Animado.js (2026-11-23). */
+
+.plegable {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--t-desplegar) var(--t-curva),
+    opacity var(--t-desplegar) var(--t-curva);
+}
+
+.plegable.abierto {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.plegable > .plegable-interior {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.plegable.asentado > .plegable-interior {
+  overflow: visible;
+}
+
+/* El plegable ya hace el fundido: lo de adentro no repite el suyo (si no,
+   las dos opacidades se multiplican y tarda el doble en verse). */
+.plegable-interior > *,
+.plegable-interior .candidato-preview-card,
+.plegable-interior .oferta-card {
+  animation: none;
+}
+
+@keyframes t-desaparecer {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(-3px); }
+}
+
+.flotante-saliendo {
+  pointer-events: none;
+  animation: t-desaparecer var(--t-cerrar) ease-in forwards !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plegable,
+  .plegable.abierto {
+    transition: none;
+  }
+  .flotante-saliendo {
+    animation: none !important;
+    opacity: 0;
+  }
+}

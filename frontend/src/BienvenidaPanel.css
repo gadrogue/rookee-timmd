@@ -1,0 +1,163 @@
+/* Franja de bienvenida (2026-11-03, BienvenidaPanel.js). Fondo con los azules
+   del logo; el isotipo (la credencial) queda de marca de agua a la derecha. */
+.bienvenida-panel {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin: 0 0 24px;
+  padding: 22px 26px;
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at 85% -20%, rgba(91, 155, 213, 0.55), transparent 55%),
+    linear-gradient(120deg, var(--marca-950) 0%, var(--marca-900) 55%, var(--marca-700) 100%);
+  color: #fff;
+  animation: bienvenida-entrar 0.45s ease-out backwards;
+}
+
+.bienvenida-deco {
+  position: absolute;
+  right: 28px;
+  top: 50%;
+  height: 150%;
+  opacity: 0.12;
+  transform: translateY(-50%) rotate(12deg);
+  pointer-events: none;
+  animation: bienvenida-deco 0.9s ease-out backwards;
+}
+
+.bienvenida-texto {
+  position: relative;
+  min-width: 0;
+}
+
+.bienvenida-fecha {
+  margin: 0 0 2px;
+  font-size: 13px;
+  color: #BFDCF2;
+}
+
+.bienvenida-saludo {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+}
+
+/* En el panel del rookee la franja vive dentro de .main-content, cuyo h2 es
+   el título sticky de la sección (fondo claro, márgenes negativos, rayita y
+   línea divisoria — PanelAlumno.css y marca.css). El saludo no es ese
+   título: se le sacan todas esas reglas (4 clases para ganarles). */
+.panel-container .main-content .bienvenida-panel h2.bienvenida-saludo {
+  position: static;
+  z-index: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: #fff;
+  font-size: 26px;
+}
+
+.panel-container .main-content .bienvenida-panel h2.bienvenida-saludo::before,
+.panel-container .main-content .bienvenida-panel h2.bienvenida-saludo::after {
+  content: none;
+}
+
+.bienvenida-mensaje {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.bienvenida-items {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bienvenida-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 13px;
+  font-family: inherit;
+  text-align: left;
+  animation: bienvenida-item 0.4s ease-out backwards;
+}
+
+.bienvenida-item strong {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+button.bienvenida-item {
+  cursor: pointer;
+  transition: background var(--t-estado), transform var(--t-estado);
+}
+
+button.bienvenida-item:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.bienvenida-item-destacado {
+  background: #fff;
+  border-color: #fff;
+  color: var(--marca-900);
+}
+
+button.bienvenida-item-destacado:hover {
+  background: #F1F7FC;
+}
+
+.bienvenida-item:nth-child(2) { animation-delay: 0.08s; }
+.bienvenida-item:nth-child(3) { animation-delay: 0.16s; }
+.bienvenida-item:nth-child(4) { animation-delay: 0.24s; }
+
+@keyframes bienvenida-entrar {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes bienvenida-deco {
+  from { opacity: 0; transform: translateY(-40%) rotate(4deg); }
+  to { opacity: 0.12; transform: translateY(-50%) rotate(12deg); }
+}
+
+@keyframes bienvenida-item {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 600px) {
+  .bienvenida-panel {
+    padding: 18px;
+  }
+
+  .bienvenida-saludo,
+  .panel-container .main-content .bienvenida-panel h2.bienvenida-saludo {
+    font-size: 21px;
+  }
+
+  .bienvenida-deco {
+    right: -10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bienvenida-panel,
+  .bienvenida-deco,
+  .bienvenida-item {
+    animation: none;
+  }
+}

@@ -1,0 +1,6 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Disallow: /panel-
+Disallow: /preseleccion/
+
+Sitemap: https://rookee.ar/sitemap.xml

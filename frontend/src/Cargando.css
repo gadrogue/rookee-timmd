@@ -1,0 +1,144 @@
+/* Estados de carga (Cargando.js). Colores de la paleta de index.css. */
+
+.carga-pantalla {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 42%, var(--blue-50) 0, rgba(241, 247, 252, 0) 55%),
+    var(--neutral-100);
+  animation: carga-aparecer 0.25s ease-out 0.1s backwards;
+}
+
+.carga-pantalla-centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.carga-credencial {
+  position: relative;
+  width: 80px;
+  height: 104px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.carga-credencial-img {
+  position: relative;
+  width: 64px;
+  height: auto;
+  transform-origin: 50% 0;
+  animation: carga-hamaca 2.4s ease-in-out infinite;
+}
+
+.carga-credencial-halo {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 80px;
+  height: 80px;
+  margin-left: -40px;
+  border-radius: 50%;
+  background: rgba(var(--blue-500-rgb), 0.18);
+  animation: carga-halo 2.4s ease-out infinite;
+}
+
+.carga-barra {
+  position: relative;
+  width: 160px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--blue-100);
+  overflow: hidden;
+}
+
+.carga-barra span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--blue-500), var(--marca-900));
+  animation: carga-barra 1.3s ease-in-out infinite;
+}
+
+.carga-texto {
+  margin: 0;
+  /* Centrado y con aire: en el celular el texto largo ocupa dos renglones y
+     quedaba pegado al borde izquierdo (2026-11-24). */
+  max-width: 320px;
+  padding: 0 24px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--neutral-600);
+}
+
+/* Versión chica, dentro del contenido */
+.carga-bloque {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 4px;
+}
+
+.carga-bloque-img {
+  width: 22px;
+  height: auto;
+  animation: carga-latido 1.4s ease-in-out infinite;
+}
+
+.carga-puntos span {
+  animation: carga-punto 1.2s ease-in-out infinite;
+}
+
+.carga-puntos span:nth-child(2) { animation-delay: 0.2s; }
+.carga-puntos span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes carga-aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* La credencial cuelga de su cinta y se hamaca apenas */
+@keyframes carga-hamaca {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes carga-halo {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes carga-barra {
+  0% { left: -40%; }
+  100% { left: 100%; }
+}
+
+@keyframes carga-latido {
+  0%, 100% { opacity: 0.45; transform: scale(0.94); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes carga-punto {
+  0%, 60%, 100% { opacity: 0.2; }
+  30% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carga-pantalla,
+  .carga-credencial-img,
+  .carga-credencial-halo,
+  .carga-bloque-img,
+  .carga-puntos span {
+    animation: none;
+  }
+  .carga-credencial-halo { opacity: 0.5; }
+  .carga-barra span { animation: none; left: 30%; }
+}

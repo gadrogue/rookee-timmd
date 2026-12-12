@@ -1,0 +1,614 @@
+/* "Perfil de la empresa" del panel de empresa (PerfilEmpresaPanel.js,
+   reorganizado 2026-11-15). Clases con prefijo pf-. */
+
+.pf {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pf-tarjeta {
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: 16px;
+}
+
+/* --- Encabezado ---------------------------------------------------------- */
+.pf-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px;
+}
+
+.pf-logo-caja {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pf-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid var(--neutral-200);
+  object-fit: contain;
+  background: #fff;
+}
+
+.pf-logo-vacio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Red Hat Display', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--blue-900);
+  background: var(--blue-50);
+}
+
+.pf-identidad {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pf-nombre {
+  margin: 0;
+  font-family: 'Red Hat Display', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--neutral-900);
+  line-height: 1.2;
+}
+
+.pf-meta {
+  margin: 0;
+  font-size: 14px;
+  color: var(--neutral-600);
+}
+
+.pf-meta-plan {
+  color: var(--blue-900);
+  font-weight: 600;
+}
+
+.pf-meta-alerta {
+  color: var(--error-700);
+  font-weight: 600;
+}
+
+.pf-acciones {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.pf-aviso {
+  margin: 0;
+  font-size: 14px;
+  color: var(--neutral-700);
+}
+
+/* --- Lo que falta ------------------------------------------------------- */
+.pf-faltan {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 14px;
+}
+
+.pf-faltan b {
+  color: var(--blue-900);
+  margin-right: 4px;
+}
+
+.pf-faltan-punto {
+  color: var(--neutral-500);
+}
+
+/* --- Grupos y secciones -------------------------------------------------- */
+.pf-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pf-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 8px;
+}
+
+.pf-grupo-titulo {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--neutral-600);
+}
+
+.pf-grupo-bajada {
+  font-size: 14px;
+  color: var(--neutral-600);
+}
+
+.pf-secciones {
+  padding: 4px 28px;
+}
+
+.pf-fila {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  padding: 22px 0;
+}
+
+.pf-fila + .pf-fila {
+  border-top: 1px solid var(--neutral-200);
+}
+
+.pf-fila-titulo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pf-fila-titulo h3 {
+  margin: 0;
+  font-family: 'Red Hat Display', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--neutral-900);
+}
+
+.pf-fila-nota {
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.pf-fila-contenido {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pf-datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 16px 20px;
+}
+
+.pf-datos-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pf-dato {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pf-dato-ancho {
+  grid-column: 1 / -1;
+}
+
+.pf-dato-etiqueta {
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.pf-dato-valor {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--neutral-900);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.pf-dato-valor > input,
+.pf-dato-valor > .perfil-contacto-campos {
+  width: 100%;
+}
+
+.pf-agregar {
+  font-weight: 600;
+}
+
+.pf-gris {
+  color: var(--neutral-600);
+}
+
+.pf-momentos {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pf-sedes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pf-redes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pf-red {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pf-link-plan {
+  font-size: 14px;
+}
+
+/* --- Formulario (hereda .perfil-form) ----------------------------------- */
+.perfil-form.pf-form {
+  gap: 16px;
+}
+
+.perfil-form.pf-form label {
+  font-size: 14px;
+}
+
+.perfil-form.pf-form .pf-sublabel {
+  font-size: 13px;
+  color: var(--neutral-700);
+}
+
+.perfil-form.pf-form input,
+.perfil-form.pf-form select,
+.perfil-form.pf-form textarea {
+  font-size: 15px;
+  padding: 10px 12px;
+}
+
+/* Estos textareas no se autoajustan: se deja ver lo que no entra. */
+.perfil-form.pf-form textarea {
+  overflow: auto !important;
+  resize: vertical !important;
+  line-height: 1.5;
+}
+
+.pf-fila-contenido > .form-group,
+.pf-fila-contenido > .form-row {
+  margin: 0;
+}
+
+.pf-pie-campo {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pf-ayuda {
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.pf-contador {
+  font-size: 12px;
+  color: var(--neutral-600);
+  white-space: nowrap;
+  align-self: flex-end;
+}
+
+.pf-contador-pasado {
+  color: var(--error-700);
+  font-weight: 600;
+}
+
+.pf-momentos-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.pf-momento-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pf-agregar-red {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+/* --- Imagen (premium) ---------------------------------------------------- */
+.pf-premium {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--neutral-50);
+  border: 1px dashed var(--neutral-300);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.pf-premium p {
+  margin: 0;
+  flex: 1;
+  min-width: 220px;
+  font-size: 14px;
+  color: var(--neutral-700);
+}
+
+.pf-premium-candado {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--neutral-600);
+  stroke-width: 1.8;
+  flex-shrink: 0;
+}
+
+.pf-colores {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pf-color {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: var(--pf-color);
+  cursor: pointer;
+  transition: box-shadow var(--t-estado) var(--t-curva);
+}
+
+.pf-color-elegido {
+  box-shadow: 0 0 0 3px var(--neutral-0), 0 0 0 5px var(--pf-color);
+}
+
+.pf-color-lectura {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pf-color-lectura span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+
+.pf-portada {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.pf-portada img {
+  width: 100%;
+  max-width: 560px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.pf-portada-vacia {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  width: 100%;
+  max-width: 560px;
+  box-sizing: border-box;
+  border: 1px dashed var(--neutral-300);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: var(--neutral-700);
+  background: var(--neutral-50);
+  white-space: normal;
+}
+
+.pf-fila-botones {
+  display: flex;
+  gap: 8px;
+}
+
+.pf-subir {
+  cursor: pointer;
+}
+
+.pf-subir.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.pf-fotos {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pf-foto {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--neutral-100);
+}
+
+.pf-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pf-foto-quitar {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pf-foto-quitar svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+}
+
+.pf-foto-agregar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--neutral-300);
+  background: var(--neutral-50);
+  font-size: 26px;
+  color: var(--neutral-600);
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.pf-foto-agregar.disabled {
+  cursor: not-allowed;
+}
+
+/* --- Barra de guardar (fija abajo mientras se edita) --------------------- */
+.pf-barra-guardar {
+  position: sticky;
+  bottom: 16px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: 14px;
+  padding: 12px 16px;
+  box-shadow: 0 6px 20px rgba(14, 47, 82, 0.12);
+}
+
+.pf-barra-guardar .pf-ayuda {
+  margin-right: auto;
+}
+
+/* Vista previa: las tarjetas del perfil van sobre el lienzo. */
+.vista-previa-cuerpo > .pe {
+  background: var(--neutral-100);
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.pf-ofertas-ejemplo {
+  color: var(--neutral-600);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .pf-fila {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .pf-datos-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pf-momentos-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .pf-encabezado {
+    flex-wrap: wrap;
+    padding: 20px;
+  }
+  .pf-acciones {
+    width: 100%;
+    justify-content: stretch;
+  }
+  .pf-acciones > * {
+    flex: 1;
+  }
+  .pf-secciones {
+    padding: 4px 20px;
+  }
+  .pf-datos-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pf-barra-guardar {
+    flex-wrap: wrap;
+  }
+  .pf-barra-guardar .pf-ayuda {
+    width: 100%;
+  }
+}
+
+/* Sección Equipo (2026-11-22): tarjeta aparte, debajo de "Tu cuenta" (fuera del
+   <form> del perfil). */
+.pf-equipo {
+  margin-top: 16px;
+  scroll-margin-top: 90px;
+}
+
+/* Cartel de "¿Quitar esta foto?" (2026-11-23): miniatura al lado del texto. */
+.pf-quitar-imagen {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.pf-quitar-imagen img {
+  width: 96px;
+  height: 64px;
+  flex: none;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--neutral-200);
+}
+
+.pf-quitar-imagen p {
+  margin: 0;
+}

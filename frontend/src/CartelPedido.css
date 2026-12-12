@@ -1,0 +1,35 @@
+/* Pasos que siguen a un pedido de búsqueda paga (CartelPedido.js). */
+.cartel-pedido-pasos {
+  list-style: none;
+  counter-reset: paso;
+  margin: 12px 0 0;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: var(--radius-xl);
+  background: var(--blue-50);
+}
+
+.cartel-pedido-pasos li {
+  counter-increment: paso;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--neutral-900);
+}
+
+.cartel-pedido-pasos li::before {
+  content: counter(paso);
+  flex: none;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background: var(--marca-700);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}

@@ -1,0 +1,127 @@
+/* Avisos flotantes (avisosFlotantes.js): abajo al centro, encima de todo,
+   carteles incluidos. Éxito sobre --marca-950 (no se invierte en modo oscuro,
+   lleva texto blanco); error sobre la superficie con borde rojo claro. */
+.avisos-flotantes {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  pointer-events: none;
+}
+
+.aviso-flotante {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 300px;
+  max-width: 480px;
+  box-sizing: border-box;
+  padding: 10px 8px 10px 16px;
+  border-radius: var(--radius-xl);
+  font-size: 14px;
+  line-height: 1.4;
+  box-shadow: var(--shadow-xl);
+  pointer-events: auto;
+  animation: aviso-flotante-entrar var(--t-entrada) var(--t-curva);
+}
+
+.aviso-flotante-ok {
+  background: var(--marca-950);
+  color: #fff;
+}
+
+.aviso-flotante-error {
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+  border: 1px solid var(--error-200);
+}
+
+.aviso-flotante-punto {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: var(--radius-pill);
+  background: var(--error-700);
+}
+
+.aviso-flotante-texto {
+  flex: 1;
+}
+
+.aviso-flotante-accion {
+  flex: none;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.aviso-flotante-error .aviso-flotante-accion {
+  background: none;
+  border: 1px solid var(--neutral-300);
+  color: var(--neutral-900);
+}
+
+.aviso-flotante-cerrar {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.aviso-flotante-cerrar:hover {
+  opacity: 1;
+}
+
+.aviso-flotante-cerrar svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+@keyframes aviso-flotante-entrar {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aviso-flotante { animation: none; }
+}
+
+@media (max-width: 600px) {
+  .avisos-flotantes {
+    bottom: 16px;
+    width: calc(100vw - 32px);
+  }
+
+  .aviso-flotante {
+    min-width: 0;
+    width: 100%;
+  }
+}

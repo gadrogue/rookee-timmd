@@ -1,0 +1,32 @@
+/* Programa de pasantías (Ronda 89): perfiles del programa en el detalle de
+   un perfil y el cartel para sumar uno. Clases pp-*. */
+.pp-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 4px 0 14px; }
+.pp-rotulo { font-size: 13px; font-weight: 600; color: var(--neutral-600); }
+.pp-perfiles { display: flex; flex-wrap: wrap; gap: 8px; }
+.pp-perfil {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 999px;
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--t-estado) var(--t-curva), background var(--t-estado) var(--t-curva);
+}
+.pp-perfil:hover { border-color: var(--blue-500); }
+.pp-perfil.activo { background: var(--marca-700); border-color: var(--marca-700); color: #fff; cursor: default; }
+.pp-num { font-size: 12px; opacity: 0.8; }
+.pp-estado { font-size: 12px; font-weight: 400; opacity: 0.8; }
+.pp-ayuda { flex-basis: 100%; font-size: 12px; color: var(--neutral-600); }
+
+.pp-modal { max-width: 520px; }
+.pp-campos { display: flex; flex-direction: column; gap: 12px; }
+.pp-campos label,
+.pp-campo { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: var(--neutral-900); }
+.pp-campos input[type="number"] { width: 100px; }

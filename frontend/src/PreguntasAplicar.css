@@ -1,0 +1,47 @@
+/* Preguntas propias al aplicar (Ronda 94). Clases pa-*. */
+.pa-editor { display: flex; flex-direction: column; gap: 12px; }
+.pa-pregunta {
+  border: 1px solid var(--neutral-200);
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--neutral-0);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pa-pregunta-cab { display: flex; gap: 8px; align-items: center; }
+.pa-pregunta-texto { flex: 1; min-width: 0; }
+.pa-sacar {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--neutral-200);
+  background: var(--neutral-0);
+  color: var(--neutral-600);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--t-estado) var(--t-curva), color var(--t-estado) var(--t-curva);
+}
+.pa-sacar:hover { background: var(--neutral-100); color: var(--neutral-900); }
+.pa-pregunta-opciones { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+.pa-esperada { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pa-esperada-rotulo { font-size: 13px; color: var(--neutral-600); }
+.pa-agregar { align-self: flex-start; }
+
+.pa-responder { border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.pa-responder legend { font-weight: 600; color: var(--neutral-900); margin-bottom: 8px; padding: 0; }
+.pa-responder-item { display: flex; flex-direction: column; gap: 6px; }
+.pa-responder-texto { margin: 0; color: var(--neutral-900); }
+.pa-responder textarea { width: 100%; box-sizing: border-box; }
+
+.pa-respuestas { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.pa-respuesta dt { font-size: 13px; color: var(--neutral-600); margin: 0; }
+.pa-respuesta dd { margin: 2px 0 0; color: var(--neutral-900); white-space: pre-wrap; }
+.pa-sin-respuesta { color: var(--neutral-500); font-style: italic; }
+.pa-no-cumple dd { color: var(--error-700); }
+.pa-marca { font-size: 13px; }
+
+/* En el modo match, el título va como los otros de la tarjeta. */
+.rk-pregunta .pa-responder legend { font-size: 15px; font-weight: 700; }

@@ -1,0 +1,1194 @@
+/* Panel de administración (2026-09-25). El esqueleto (topbar, sidebar,
+   section-header, botones) viene de PanelEmpresa.css; acá solo van las clases
+   propias, todas con prefijo `admin-`. Sin tarjetas con sombra: borde fino de
+   1px sobre fondo blanco, como el resto de la plataforma. */
+.admin-subtitulo {
+  margin: 28px 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--blue-900);
+}
+
+.admin-subtitulo-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 28px 0 12px;
+}
+
+.admin-subtitulo-fila .admin-subtitulo {
+  margin: 0;
+}
+
+.admin-metricas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.admin-metrica {
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.admin-metrica-valor {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--blue-900);
+  line-height: 1.1;
+}
+
+.admin-metrica-rotulo {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+
+.admin-pendientes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-pendiente {
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-size: 14px;
+  color: var(--neutral-900);
+  cursor: pointer;
+  transition: all var(--t-estado);
+}
+
+.admin-pendiente strong {
+  color: var(--blue-700);
+  font-size: 18px;
+  margin-right: 4px;
+}
+
+.admin-pendiente:hover {
+  background: var(--blue-50);
+  border-color: var(--blue-500);
+}
+
+.admin-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.admin-input {
+  padding: 9px 12px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-sm);
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+  font-size: 14px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.admin-input:focus {
+  outline: none;
+  border-color: var(--blue-500);
+  box-shadow: var(--shadow-focus-ring);
+}
+
+.admin-input:disabled {
+  background: var(--neutral-100);
+  color: var(--neutral-600);
+}
+
+.admin-buscador {
+  flex: 1;
+  min-width: 240px;
+  max-width: 460px;
+}
+
+.admin-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--neutral-900);
+}
+
+.admin-tabla-wrap {
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+}
+
+.admin-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  color: var(--neutral-900);
+}
+
+.admin-tabla th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--neutral-600);
+  background: var(--neutral-50);
+  border-bottom: 1px solid var(--neutral-200);
+  white-space: nowrap;
+}
+
+.admin-tabla td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--neutral-200);
+  /* Centrado (2026-11-19): con `top` los textos quedaban arriba y los botones
+     más abajo, y las filas se veían desalineadas. */
+  vertical-align: middle;
+}
+
+.admin-tabla tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-fila-suspendida td {
+  background: var(--neutral-50);
+}
+
+.admin-celda-principal {
+  font-weight: 600;
+}
+
+.admin-celda-secundaria {
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+
+.admin-recorte {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+td.admin-acciones {
+  display: table-cell;
+  white-space: nowrap;
+}
+
+td.admin-acciones > * {
+  margin-right: 6px;
+}
+
+.admin-chip {
+  display: inline-block;
+  margin: 0 6px 4px 0;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--neutral-300);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--neutral-700);
+  white-space: nowrap;
+}
+
+.admin-chip-azul {
+  background: var(--blue-50);
+  border-color: var(--blue-500);
+  color: var(--blue-700);
+}
+
+.admin-chip-rojo {
+  background: var(--error-50);
+  border-color: var(--error-200);
+  color: var(--error-700);
+}
+
+/* Seguimiento de aplicaciones de la facultad (2026-11-19): "Qué pasó". Lo
+   que avanzó (le escribieron, contacto, elegida) va relleno; lo que terminó
+   sin avanzar, apagado. */
+.admin-chip.facultad-chip-relleno {
+  background: var(--marca-700);
+  border-color: var(--marca-700);
+  color: #fff;
+}
+
+.admin-chip.facultad-chip-gris {
+  background: var(--neutral-100);
+  border-color: var(--neutral-200);
+  color: var(--neutral-600);
+}
+
+.facultad-recorrido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+  margin: 4px 0 20px;
+  padding: 14px 18px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 10px;
+  background: var(--neutral-50);
+  font-size: 14px;
+  color: var(--neutral-900);
+}
+
+.facultad-recorrido strong {
+  font-size: 18px;
+  color: var(--blue-900);
+}
+
+.facultad-recorrido-titulo {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--neutral-700);
+}
+
+.facultad-recorrido-flecha {
+  color: var(--neutral-500);
+}
+
+.facultad-recorrido-cero strong {
+  color: var(--neutral-500);
+}
+
+.facultad-recorrido-nota {
+  flex-basis: 100%;
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.facultad-lista-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.facultad-aplicaciones-resumen {
+  font-size: 14px;
+  color: var(--neutral-700);
+}
+
+.facultad-plegable {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 14px 18px;
+  border: 1px dashed var(--neutral-300);
+  border-radius: 10px;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  color: var(--neutral-700);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--t-estado) var(--t-curva);
+}
+
+.facultad-plegable:hover {
+  background: var(--neutral-50);
+}
+
+.facultad-plegable + .admin-tabla-wrap {
+  margin-top: 10px;
+}
+
+.facultad-plegable-accion {
+  flex-shrink: 0;
+  font-weight: 600;
+  color: var(--blue-700);
+}
+
+.facultad-no-interesa {
+  margin-top: 20px;
+}
+
+.facultad-no-interesa-fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 12px 18px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 10px;
+  background: var(--neutral-50);
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.admin-vacio {
+  padding: 18px 14px;
+  text-align: center;
+  color: var(--neutral-600);
+  font-size: 13px;
+}
+
+.admin-aviso {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-aviso-error {
+  background: var(--error-50);
+  border: 1px solid var(--error-200);
+  color: var(--error-700);
+}
+
+.admin-aviso-ok {
+  background: var(--blue-50);
+  border: 1px solid var(--blue-500);
+  color: var(--blue-900);
+}
+
+.admin-paginacion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.admin-paginacion-botones {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-paginacion-botones .admin-paginacion-numero {
+  min-width: 32px;
+}
+
+.admin-paginacion-salto {
+  padding: 0 2px;
+}
+
+/* En computadora dicen "Anterior" / "Siguiente"; en el celular, flechas (movil.css). */
+.admin-paginacion-flecha {
+  display: none;
+}
+
+/* Facultades: "Invitar facultad" a la derecha de los filtros (2026-11-21). */
+.admin-invitar-btn {
+  margin-left: auto;
+}
+
+/* "Mostrar las N fuentes inactivas" debajo de la tabla de Plantillas del CV. */
+.admin-ver-inactivas {
+  margin-top: 10px;
+}
+
+.admin-reporte {
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.admin-reporte-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.admin-reporte-detalle {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--neutral-900);
+}
+
+.admin-reporte-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--neutral-200);
+}
+
+.admin-nota {
+  flex: 1;
+  min-width: 200px;
+}
+
+.admin-mensajes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--neutral-50);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-sm);
+}
+
+.admin-mensaje {
+  max-width: 75%;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  font-size: 13px;
+  color: var(--neutral-900);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.admin-mensaje-empresa {
+  align-self: flex-end;
+  background: var(--blue-50);
+  border-color: var(--blue-100);
+}
+
+.admin-mensaje-meta {
+  font-size: 11px;
+  color: var(--neutral-600);
+}
+
+/* Textos anteriores de un mensaje editado (Ronda 85). */
+.admin-mensaje-versiones {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--neutral-300);
+}
+
+.admin-mensaje-version {
+  color: var(--neutral-700);
+  font-style: italic;
+}
+
+.admin-editor {
+  max-width: 900px;
+}
+
+.admin-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px 16px;
+  margin-bottom: 12px;
+}
+
+.admin-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.admin-editor-grid .admin-campo {
+  margin-bottom: 0;
+}
+
+.admin-campo > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--neutral-600);
+}
+
+.admin-html {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 12px;
+  resize: vertical;
+}
+
+@media (max-width: 768px) {
+  .admin-reporte-cabecera {
+    flex-direction: column;
+  }
+  .admin-mensaje {
+    max-width: 100%;
+  }
+}
+
+/* Perfil de la facultad (PanelFacultad.js, 2026-09-28): carreras que cubre
+   como chips en modo lectura (mismo look que .resumen-habilidad-chip del
+   perfil del estudiante) y el estado AFIP del CUIT en gris. */
+.facultad-carreras-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.facultad-carrera-chip {
+  font-size: 12.5px;
+  color: var(--neutral-900);
+  background: var(--neutral-100);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-2xl);
+  padding: 4px 10px;
+}
+
+.facultad-cuit-estado {
+  color: var(--neutral-500);
+  font-weight: 400;
+}
+
+/* "+ Agregar …" del perfil de la facultad (en lugar de "—"). */
+.facultad-agregar {
+  font-weight: 600;
+  text-align: left;
+}
+
+.facultad-mi-cuenta .perfil-encabezado-acciones {
+  align-items: center;
+}
+
+/* .link-btn trae align-self: flex-start: al lado de "Editar perfil" va centrado. */
+.facultad-mi-cuenta .perfil-encabezado-acciones .facultad-agregar {
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
+  margin: 0;
+}
+
+label.facultad-agregar {
+  cursor: pointer;
+}
+
+label.facultad-agregar.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* --- Panel de facultades: mediación (2026-10-28) ------------------------ */
+.facultad-mediacion-estado {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--neutral-600);
+}
+
+.facultad-carta {
+  margin: 6px 0 0;
+  max-width: 360px;
+  white-space: pre-wrap;
+  color: var(--neutral-900);
+}
+
+/* --- Panel de facultades: perfiles y detalle de oferta (2026-10-29) ------ */
+/* Nombres de estudiantes/empresas/ofertas en las tablas: links a su vista. */
+.facultad-enlace {
+  color: inherit;
+  text-decoration: none;
+}
+
+.facultad-enlace:hover {
+  color: var(--blue-700);
+  text-decoration: underline;
+}
+
+.facultad-detalle-identidad {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.facultad-detalle-subtitulo {
+  font-size: 14px;
+  color: var(--neutral-500);
+}
+
+.facultad-detalle-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.facultad-detalle-subtitulo-tabla {
+  margin: 16px 0 4px;
+  font-size: 15px;
+  color: var(--neutral-900);
+}
+
+.facultad-detalle-nota {
+  margin: 0 0 10px;
+}
+
+.facultad-texto-libre {
+  white-space: pre-wrap;
+}
+
+@media (max-width: 700px) {
+  .perfil-empresa-header:has(.facultad-detalle-chips) {
+    flex-wrap: wrap;
+  }
+
+  .facultad-detalle-chips {
+    justify-content: flex-start;
+  }
+}
+
+/* Motivo de la pre-revisión con IA de una constancia/título (Ronda 65). */
+.admin-detalle-ia {
+  white-space: pre-line;
+  max-width: 420px;
+}
+
+/* Filtro de perfil del panel de facultad (2026-11-03): control segmentado
+   Todos / Estudiantes / Jóvenes profesionales, y barra de reparto del Resumen. */
+.facultad-perfil-selector {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 999px;
+  background: var(--neutral-0);
+}
+
+.facultad-perfil-selector button {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--neutral-600);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background var(--t-estado), color var(--t-estado);
+}
+
+.facultad-perfil-selector button:hover {
+  color: var(--blue-900);
+}
+
+.facultad-perfil-selector button.activo {
+  background: var(--marca-700);
+  color: #fff;
+}
+
+/* Estadísticas de la facultad (rediseño 2026-11-20): una tarjeta por
+   pregunta. Las barras usan la rampa de azules de la marca (sin otros tonos):
+   en curso celeste, contacto azul, elegida el más oscuro, sin avanzar gris. */
+.facultad-est-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 24px 28px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 12px;
+  background: var(--neutral-0);
+}
+
+.facultad-est-pregunta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--blue-900);
+}
+
+.facultad-est-pregunta::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--blue-500);
+}
+
+.facultad-est-titulo-chico {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--neutral-700);
+}
+
+.facultad-est-nota {
+  margin: 0;
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.facultad-est-vacio {
+  margin: 0;
+  font-size: 14px;
+  color: var(--neutral-600);
+}
+
+.facultad-est-numeros {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.facultad-est-numero {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 18px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 10px;
+}
+
+.facultad-est-numero strong {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--blue-900);
+}
+
+.facultad-est-numero span {
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.facultad-est-numero.destacado {
+  border-color: var(--marca-700);
+  background: var(--blue-50);
+}
+
+.facultad-est-numero.destacado span {
+  color: var(--neutral-700);
+}
+
+.facultad-est-dos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 28px;
+}
+
+.facultad-est-bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.facultad-est-paso {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 90px;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--neutral-900);
+}
+
+.facultad-est-paso-barra {
+  height: 28px;
+  border-radius: 6px;
+  background: var(--blue-50);
+  overflow: hidden;
+}
+
+.facultad-est-paso-barra span {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+}
+
+.facultad-est-paso-barra .tono-curso { background: var(--blue-100); }
+.facultad-est-paso-barra .tono-contacto { background: var(--marca-700); }
+.facultad-est-paso-barra .tono-elegido { background: var(--marca-950); }
+.facultad-est-paso-barra .tono-cerro { background: var(--neutral-300); }
+
+.facultad-est-meses {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 150px;
+  padding: 0 6px;
+  border-bottom: 1px solid var(--neutral-300);
+}
+
+.facultad-est-mes,
+.facultad-est-meses-rotulos span {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.facultad-est-mes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.facultad-est-mes-valor {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neutral-900);
+}
+
+.facultad-est-mes-barra {
+  width: 100%;
+  max-width: 64px;
+  border-radius: 4px 4px 0 0;
+  background: var(--marca-700);
+}
+
+.facultad-est-mes-barra.en-curso {
+  background: var(--blue-100);
+}
+
+.facultad-est-meses-rotulos {
+  display: flex;
+  gap: 12px;
+  padding: 0 6px;
+  font-size: 12px;
+  color: var(--neutral-600);
+  text-align: center;
+}
+
+.facultad-est-elegido {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--neutral-900);
+}
+
+.facultad-est-tarjeta .admin-tabla-wrap {
+  margin: 0;
+}
+
+.facultad-est-tarjeta .admin-tabla .num {
+  text-align: right;
+}
+
+.facultad-est-tarjeta td:first-child > .facultad-enlace,
+.facultad-est-elegido span:first-child > .facultad-enlace {
+  font-weight: 600;
+}
+
+.facultad-est-verificados {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.facultad-est-verificados .facultad-progreso-barra {
+  min-width: 0;
+  width: 80px;
+}
+
+.facultad-est-tipos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.facultad-est-verificacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  font-size: 15px;
+  color: var(--neutral-900);
+}
+
+.facultad-est-verificacion strong {
+  font-size: 22px;
+  color: var(--blue-900);
+}
+
+.facultad-est-verificacion .link-btn {
+  font-size: 14px;
+}
+
+.facultad-est-barra-verif {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--neutral-200);
+  overflow: hidden;
+}
+
+.facultad-est-barra-verif span {
+  background: var(--marca-700);
+}
+
+/* Ícono opcional de una métrica (Metrica de panelComun.js, prop `icono`). */
+.admin-metrica-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--blue-50);
+  color: var(--blue-700);
+}
+
+.admin-metrica-icono .icon-inline {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Verificados por carrera: barra de proporción + número. */
+.facultad-progreso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+/* "Acceso a tus rookees" del perfil de una empresa (2026-11-19): el estado
+   a la izquierda y el botón a la derecha; abajo del texto si no entra. */
+.facultad-acceso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.facultad-acceso > p {
+  flex: 1 1 360px;
+  margin: 0;
+}
+
+/* `min-width` además del flex (2026-11-19): la barra está vacía, y sin él
+   la tabla calculaba la columna sin sus 90px y el "67%" quedaba encima de la
+   columna de al lado. En el celular lo pisa movil.css (min-width: 0). */
+.facultad-progreso-barra {
+  flex: 0 0 90px;
+  min-width: 90px;
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--neutral-200);
+}
+
+.facultad-progreso-barra > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--blue-500);
+}
+
+/* Perfil de una cuenta (PerfilCuentaAdmin.js) */
+.admin-perfil .perfil-empresa-header {
+  margin-top: 12px;
+}
+
+.admin-perfil-editor {
+  max-width: none;
+  margin-top: 16px;
+}
+
+.admin-perfil-ancho {
+  grid-column: 1 / -1;
+}
+
+.admin-perfil-largo {
+  height: auto;
+  border-radius: 12px;
+  padding: 10px 14px;
+  resize: vertical;
+}
+
+.admin-perfil-check {
+  align-self: end;
+  min-height: 38px;
+}
+
+.admin-perfil-botones {
+  justify-content: flex-start;
+}
+
+.admin-perfil-cambio {
+  overflow-wrap: anywhere;
+}
+
+/* Cartel de confirmación de las acciones del admin (ConfirmarAccion de
+   PanelAdmin.js, 2026-11-19): motivo y "escribí el nombre para confirmar". */
+.admin-confirmar-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+  text-align: left;
+}
+
+.admin-confirmar-campo > span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neutral-900);
+}
+
+.admin-confirmar-campo textarea {
+  resize: vertical;
+  border-radius: 12px;
+}
+
+.admin-confirmar-campo small {
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+
+.admin-confirmar-error {
+  margin: 12px 0 0;
+}
+
+/* Por qué una búsqueda no se puede reactivar, en la celda de acciones. */
+td.admin-acciones .admin-acciones-nota {
+  display: inline-block;
+  max-width: 220px;
+  white-space: normal;
+}
+
+/* Perfil de una cuenta con pestañas (PerfilCuentaAdmin.js, 2026-11-19). */
+.admin-perfil-inicial {
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  box-sizing: border-box;
+}
+
+.admin-perfil-chips {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.admin-perfil-chips:empty {
+  display: none;
+}
+
+.admin-perfil-resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0 0 16px;
+}
+
+.admin-perfil-resumen > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-perfil-resumen dt {
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+
+.admin-perfil-resumen dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--neutral-900);
+}
+
+.admin-perfil-plan-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-perfil-plan-cabecera .admin-perfil-resumen {
+  margin: 0;
+}
+
+.admin-perfil-verificacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  background: var(--neutral-0);
+  font-size: 13px;
+  color: var(--neutral-900);
+}
+
+.admin-perfil-verificacion .admin-chip {
+  margin: 0;
+}
+
+.admin-nota-seccion {
+  margin: 12px 0 0;
+}
+
+.admin-celda-fecha {
+  white-space: nowrap;
+}
+
+.admin-confirmar-numero {
+  max-width: 120px;
+}
+
+/* Tabla de ofertas de la facultad (2026-11-21): 4 columnas, lo que espera
+   revisión debajo de la cantidad de aplicaciones. */
+.facultad-tabla-ofertas td:first-child {
+  min-width: 240px;
+}
+
+.facultad-oferta-revisar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 4px;
+}
+
+/* Perfil de una empresa en el panel de facultad (2026-11-21): el mismo de los
+   rookees (PerfilEmpresaRookee) con la tarjeta "Con tus rookees" al costado. */
+.facultad-pe-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.facultad-pe-acceso-texto {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--neutral-900);
+}
+
+.facultad-pe-acceso .pe-nota {
+  margin: 0 0 10px;
+}

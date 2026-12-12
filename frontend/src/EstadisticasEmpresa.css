@@ -1,0 +1,520 @@
+/* Estadísticas de la empresa (2026-11-14), ver EstadisticasEmpresa.js.
+   Reusa el esqueleto de tarjetas de "Inicio" (.inicio-card, .inicio-grid,
+   .inicio-seccion de PanelEmpresa.css); acá va solo lo propio. */
+
+.est {
+  display: flex;
+  flex-direction: column;
+}
+
+.est > .est-seccion:first-of-type,
+.est > .est-filtro + .est-seccion {
+  margin-top: 8px;
+}
+
+.est-seccion-bajada {
+  margin: -8px 0 14px;
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.est-grid {
+  margin-bottom: 20px;
+}
+
+.est-seccion > .est-tarjeta:last-child,
+.est-seccion > .est-grid:last-child {
+  margin-bottom: 0;
+}
+
+/* --- Selector de búsqueda ---
+   Mismo desplegable que "Ordenar" (.orden-dropdown/.orden-lista de
+   PanelAlumno.css y marca.css) y la misma flechita que los filtros. */
+.est-filtro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.est-selector-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  max-width: min(420px, 100%);
+  padding: 0 14px 0 16px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 999px;
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--t-estado) var(--t-curva);
+}
+
+.est-selector-btn:hover,
+.est-selector-btn.abierto,
+.est-selector-btn:focus-visible {
+  border-color: var(--marca-700);
+}
+
+.est-selector-texto {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.est-selector-flecha {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--neutral-600);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--t-desplegar) var(--t-curva);
+}
+
+.est-selector-btn.abierto .est-selector-flecha {
+  transform: rotate(180deg);
+}
+
+.est-selector-lista {
+  width: max-content;
+  min-width: 100%;
+  max-width: min(440px, calc(100vw - 32px));
+  max-height: 360px;
+  overflow-y: auto;
+  box-sizing: border-box;
+  margin: 6px 0 0;
+}
+
+.est-selector-todas {
+  margin-bottom: 4px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--neutral-200);
+}
+
+.est-selector-opcion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.est-selector-estado {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--neutral-600);
+}
+
+/* --- Datos sueltos (fila de números) --- */
+.est-datos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.est-datos-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 0;
+}
+
+.est-dato {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px;
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-xl);
+}
+
+.est-dato-alerta {
+  border-color: var(--error-200);
+}
+
+.est-dato-titulo {
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.est-dato-valor {
+  font-family: 'Red Hat Display', 'Red Hat Text', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--blue-900);
+}
+
+.est-dato-alerta .est-dato-valor {
+  color: var(--error-700);
+}
+
+.est-dato-detalle {
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.est-dato-detalle .link-btn {
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.est-dato-comparacion {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--neutral-200);
+  font-size: 12px;
+  color: var(--neutral-700);
+}
+
+/* --- Filas de barras horizontales --- */
+.est-filas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.est-fila {
+  display: grid;
+  grid-template-columns: minmax(96px, 128px) minmax(0, 1fr) 92px;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.est-recorrido .est-fila {
+  grid-template-columns: minmax(96px, 124px) minmax(0, 1fr) 36px 128px;
+}
+
+.est-fila-etiqueta {
+  color: var(--neutral-900);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.est-fila-barra {
+  display: flex;
+  gap: 2px;
+  height: 16px;
+  background: var(--neutral-100);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.est-fila-valor {
+  color: var(--neutral-600);
+  white-space: nowrap;
+}
+
+.est-fila-valor strong {
+  color: var(--neutral-900);
+}
+
+.est-fila-numero {
+  font-family: 'Red Hat Display', 'Red Hat Text', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--neutral-900);
+  text-align: right;
+}
+
+.est-fila-paso {
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+
+.est-fila-sin-respuesta .est-fila-etiqueta,
+.est-fila-sin-respuesta .est-fila-valor {
+  color: var(--neutral-500);
+}
+
+.est-fila-sin-respuesta .est-barra-simple {
+  background: var(--neutral-300);
+}
+
+.est-barra-simple,
+.est-barra-aplico,
+.est-barra-resto {
+  display: block;
+  height: 100%;
+  transition: width var(--t-entrada) var(--t-curva);
+}
+
+.est-barra-simple { background: var(--blue-700); border-radius: 0 4px 4px 0; }
+.est-barra-clave { background: var(--blue-500); }
+.est-barra-aplico { background: var(--blue-900); }
+.est-barra-resto { background: var(--blue-100); }
+
+/* --- Leyenda --- */
+.est-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+
+.est-leyenda > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.est-muestra {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.est-muestra-aplico { background: var(--blue-900); }
+.est-muestra-resto { background: var(--blue-100); }
+
+/* --- Columnas verticales --- */
+.est-columnas-caja {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+}
+
+.est-columnas {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-height: 170px;
+  border-bottom: 1px solid var(--neutral-300);
+}
+
+.est-columna {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.est-columna-numero {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--neutral-700);
+  min-height: 16px;
+}
+
+.est-columna-barra,
+.est-columna-pila {
+  width: 100%;
+  max-width: 44px;
+  border-radius: 4px 4px 0 0;
+  transition: height var(--t-entrada) var(--t-curva);
+}
+
+.est-columna-barra {
+  background: var(--blue-900);
+}
+
+.est-columna-pila {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.est-columna-pila > span {
+  flex-basis: 0;
+  min-height: 2px;
+}
+
+.est-columnas-ejes {
+  display: flex;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.est-columnas-ejes span {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--neutral-600);
+  white-space: nowrap;
+}
+
+.est-nota {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+/* --- Aviso del recorrido --- */
+.est-aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--error-200);
+  border-radius: 10px;
+  background: var(--error-50);
+  font-size: 13px;
+  color: var(--neutral-900);
+}
+
+.est-aviso-icono {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  stroke: var(--error-700);
+  fill: none;
+  stroke-width: 2;
+}
+
+.est-aviso-texto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.est-aviso .link-btn {
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* --- Tabla por búsqueda --- */
+.est-tabla-caja {
+  overflow-x: auto;
+}
+
+.est-tabla td {
+  vertical-align: middle;
+}
+
+.est-tabla .est-num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.est-tabla-titulo {
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.est-tabla-estado {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--neutral-100);
+  font-size: 11px;
+  color: var(--neutral-600);
+  white-space: nowrap;
+}
+
+.est-tabla-pct {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.est-tabla-pct-barra {
+  width: 96px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--neutral-200);
+  overflow: hidden;
+}
+
+.est-tabla-pct-barra > span {
+  display: block;
+  height: 100%;
+  background: var(--blue-700);
+}
+
+.est-chip-alerta {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--error-50);
+  color: var(--error-700);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.est-al-dia {
+  color: var(--neutral-600);
+}
+
+@media (max-width: 1100px) {
+  .est-datos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .est-datos-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  /* En el teléfono la tabla pasa a tarjetas (movil.css): solo lo que hace
+     actuar. El resto se ve eligiendo la búsqueda en el selector. */
+  .admin-tabla.est-tabla td:nth-child(3),
+  .admin-tabla.est-tabla td:nth-child(5),
+  .admin-tabla.est-tabla td:nth-child(6) {
+    display: none;
+  }
+  .est-dato {
+    padding: 14px 16px;
+  }
+  .est-dato-valor {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .est-datos-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .est-recorrido .est-fila {
+    grid-template-columns: minmax(84px, 108px) minmax(0, 1fr) 32px;
+  }
+  .est-fila-paso {
+    display: none;
+  }
+  .est-fila {
+    grid-template-columns: minmax(80px, 100px) minmax(0, 1fr) 76px;
+  }
+  .est-columnas-ejes span:nth-child(even) {
+    visibility: hidden;
+  }
+  .est-selector,
+  .est-selector-btn {
+    width: 100%;
+    max-width: none;
+  }
+  .est-selector-btn {
+    justify-content: space-between;
+  }
+}

@@ -1,0 +1,21 @@
+/* Compartir la preselección (Ronda 96; simplificado el 2026-11-22). Clases cmp-*. */
+.modal-confirmacion.cmp-modal { position: relative; max-width: 520px; }
+.cmp-modal h3 { padding-right: 32px; }
+.cmp-cerrar {
+  position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; border: none; background: transparent;
+  color: var(--neutral-600); cursor: pointer; transition: background var(--t-estado) var(--t-curva);
+}
+.cmp-cerrar:hover { background: var(--neutral-100); color: var(--neutral-900); }
+.cmp-ayuda { margin: 0 0 16px; color: var(--neutral-700); font-size: 14px; line-height: 1.5; }
+.cmp-notas { margin-bottom: 20px; font-size: 14px; }
+.cmp-error { margin: -8px 0 16px; word-break: break-all; }
+.cmp-acciones { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+.cmp-copiado { min-height: 18px; margin: 8px 0 0; text-align: right; font-size: 13px; color: var(--blue-700); }
+
+@media (max-width: 600px) {
+  .cmp-acciones { flex-direction: column-reverse; }
+  .cmp-acciones button { width: 100%; }
+  .cmp-copiado { text-align: center; }
+}
+.cmp-responsabilidad { margin-top: -8px; font-size: 13px; color: var(--neutral-600); }

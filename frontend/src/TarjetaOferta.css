@@ -1,0 +1,466 @@
+/* Tarjetas de oferta de los dos lados (2026-11-06, boceto aprobado
+   https://claude.ai/artifact/QgE8iYKFG6ujnydCxw7K86). Conservan .oferta-card
+   porque el detalle desplegado y el modo "Seleccionar" dependen de esa clase;
+   el selector doble es para ganarle a las reglas de .oferta-card y
+   .ofertas-list .oferta-card de PanelAlumno.css y PanelEmpresa.css. */
+.oferta-card.tarjeta-oferta,
+.ofertas-list .oferta-card.tarjeta-oferta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+  /* Al llegar desde una notificación, que no quede debajo del título fijo. */
+  scroll-margin-top: 88px;
+}
+
+.oferta-card.tarjeta-oferta:hover {
+  border-color: var(--blue-500);
+}
+
+.oferta-card.tarjeta-oferta.tarjeta-clickeable {
+  cursor: pointer;
+}
+
+/* La tarjeta con el detalle abierto en el panel lateral (2026-11-12). */
+.oferta-card.tarjeta-oferta.tarjeta-seleccionada,
+.ofertas-list .oferta-card.tarjeta-oferta.tarjeta-seleccionada {
+  border-color: var(--marca-700);
+  box-shadow: inset 0 0 0 1px var(--marca-700);
+}
+
+/* Con el detalle de una búsqueda abierto, las demás tarjetas pierden peso
+   para que la elegida resalte; al pasar el mouse recuperan casi todo
+   (2026-11-12). En el celular el detalle tapa la lista, así que no aplica. */
+@media (min-width: 769px) {
+  .oferta-card.tarjeta-oferta {
+    transition: opacity var(--t-estado) var(--t-curva), filter var(--t-estado) var(--t-curva), border-color var(--t-estado) var(--t-curva);
+  }
+
+  .panel-container:has(.detalle-busqueda) .ofertas-list .oferta-card.tarjeta-oferta:not(.tarjeta-seleccionada) {
+    opacity: 0.5;
+    filter: grayscale(1);
+  }
+
+  .panel-container:has(.detalle-busqueda) .ofertas-list .oferta-card.tarjeta-oferta:not(.tarjeta-seleccionada):hover,
+  .panel-container:has(.detalle-busqueda) .ofertas-list .oferta-card.tarjeta-oferta:not(.tarjeta-seleccionada):focus-within {
+    opacity: 0.85;
+    filter: none;
+  }
+}
+
+/* El chip de estado va en el pie, al lado de "Ver detalle" (2026-11-12). */
+.tarjeta-pie-chip {
+  margin-left: 4px;
+}
+
+.tarjeta-cab {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tarjeta-oferta .tarjeta-cab > .oferta-empresa-logo,
+.tarjeta-oferta .tarjeta-cab > .oferta-empresa-logo-placeholder {
+  flex: none;
+  width: 42px;
+  height: 42px;
+}
+
+.tarjeta-titulos {
+  flex: 1;
+  min-width: 0;
+}
+
+.oferta-card.tarjeta-oferta .tarjeta-titulo {
+  display: block;
+  min-height: 0;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--blue-900);
+}
+
+.tarjeta-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+/* El separador va al final de cada dato: si la línea se corta, no queda un
+   punto suelto al principio de la línea siguiente. */
+.tarjeta-sub > *:not(:last-child)::after {
+  content: "·";
+  margin: 0 6px;
+  color: var(--neutral-500);
+}
+
+.tarjeta-sub .oferta-fecha-publicacion {
+  font-size: 13px;
+}
+
+.tarjeta-empresa {
+  appearance: none;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--blue-700);
+  cursor: pointer;
+}
+
+.tarjeta-empresa:hover {
+  text-decoration: underline;
+}
+
+.tarjeta-empresa:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+.tarjeta-cab > .match-gauge {
+  flex: none;
+}
+
+/* El color del número viene en línea desde MatchGauge; acá prima que se lea bien. */
+.tarjeta-cab .match-gauge-value {
+  font-size: 14px;
+  color: var(--blue-900) !important;
+}
+
+.oferta-card .tarjeta-datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  margin: 0;
+  font-size: 14px;
+  color: var(--neutral-600);
+}
+
+.tarjeta-datos > span:not(:last-child)::after {
+  content: "·";
+  margin: 0 7px;
+  font-weight: 400;
+  color: var(--neutral-500);
+}
+
+.tarjeta-datos strong {
+  font-weight: 700;
+  color: var(--neutral-900);
+}
+
+/* La descripción se corta a 2 líneas en la lista y se ve entera con el detalle
+   abierto (el detalle no la repite). */
+.oferta-card.tarjeta-oferta .tarjeta-descripcion {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+  font-size: 14px;
+  color: var(--neutral-900);
+}
+
+.oferta-card.tarjeta-oferta .tarjeta-descripcion-completa {
+  display: block;
+  overflow: visible;
+  white-space: pre-line;
+}
+
+.oferta-card.tarjeta-oferta .dias-archivado-aviso,
+.oferta-card.tarjeta-oferta .candidato-motivo-descarte-chip {
+  margin: 0;
+}
+
+/* Lápiz pegado al chip "No te interesa · motivo" para editar el motivo
+   (2026-11-12). */
+.oferta-card.tarjeta-oferta .tarjeta-chip-editar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-left: -4px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--neutral-600);
+  cursor: pointer;
+  transition: background var(--t-estado) var(--t-curva), color var(--t-estado) var(--t-curva);
+}
+
+.oferta-card.tarjeta-oferta .tarjeta-chip-editar:hover {
+  background: var(--blue-50);
+  color: var(--blue-700);
+}
+
+.oferta-card.tarjeta-oferta .tarjeta-chip-editar svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tarjeta-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.oferta-card.tarjeta-oferta .tarjeta-titulo-btn {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.oferta-card.tarjeta-oferta .tarjeta-titulo-btn:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.tarjeta-pie-espacio {
+  flex: 1;
+}
+
+.tarjeta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--blue-50);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--blue-900);
+}
+
+.tarjeta-chip-tenue {
+  background: var(--neutral-100);
+  color: var(--neutral-600);
+}
+
+/* Lista de búsquedas de la empresa (2026-11-23, boceto
+   https://claude.ai/artifact/Q9mW1reapfqCs8ggqcze9y; TarjetaBusquedaEmpresa.js y
+   PanelEmpresa.js): una tabla liviana con columnas fijas en vez de tarjetas, y
+   arriba una franja con lo que espera en todas las búsquedas. */
+.busquedas-franja {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-bottom: 16px;
+  padding: 14px 18px;
+  border: 1px solid var(--blue-100);
+  border-radius: var(--radius-md, 12px);
+  background: var(--blue-50);
+}
+.busquedas-franja p {
+  flex: 1;
+  min-width: 240px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.busquedas-franja strong {
+  font-size: 17px;
+  color: var(--blue-900);
+}
+.busquedas-franja span {
+  font-size: 14px;
+  color: var(--neutral-600);
+}
+
+.filas-busquedas {
+  margin-top: 16px;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md, 12px);
+  background: var(--neutral-0);
+  overflow: hidden;
+}
+.fila-busqueda {
+  display: grid;
+  /* Cada fila es su propia grilla: todas las columnas tienen que medir lo
+     mismo en todas (con `auto` la de acciones cambiaba según los botones y
+     desalineaba los títulos de las columnas). */
+  grid-template-columns: minmax(0, 1.6fr) 140px minmax(0, 1.4fr) 210px;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 18px;
+  border-top: 1px solid var(--neutral-200);
+  cursor: pointer;
+  transition: background-color var(--t-estado) var(--t-curva);
+}
+.fila-busqueda:first-child { border-top: 0; }
+.fila-busqueda:hover:not(.fila-busqueda-cabecera) { background: var(--neutral-50); }
+.fila-busqueda-cabecera {
+  padding-top: 9px;
+  padding-bottom: 9px;
+  background: var(--neutral-50);
+  cursor: default;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--neutral-500);
+}
+.fila-busqueda-titulos {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.fila-busqueda-titulos p { margin: 0; }
+.fila-busqueda-titulo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--blue-900);
+}
+.fila-busqueda-historica .fila-busqueda-titulo { color: var(--neutral-700); }
+.fila-busqueda-revisar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+.fila-busqueda-numero {
+  font-size: 22px;
+  line-height: 1.1;
+  color: var(--blue-900);
+  font-variant-numeric: tabular-nums;
+}
+.fila-busqueda-extra {
+  font-size: 12.5px;
+  color: var(--neutral-600);
+}
+.fila-busqueda-tenue {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--neutral-500);
+}
+.fila-busqueda-acciones {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tarjeta-vencimiento {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--neutral-600);
+}
+
+.tarjeta-vencimiento-urgente {
+  color: var(--error-700);
+}
+
+.tarjeta-vencimiento svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tarjeta-busqueda-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tarjeta-busqueda-link:hover {
+  color: var(--blue-700);
+}
+
+.tarjeta-resultado {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--neutral-900);
+}
+
+.tarjeta-embudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.tarjeta-embudo strong {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--neutral-700);
+}
+
+.tarjeta-embudo-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tarjeta-embudo-link:hover {
+  color: var(--blue-700);
+  text-decoration-color: currentColor;
+}
+
+.tarjeta-embudo-link:hover strong {
+  color: inherit;
+}
+
+/* Pantalla "Búsquedas" de la empresa (2026-11-14): "Nueva búsqueda" al lado
+   del título (es la única entrada a crear una búsqueda desde el panel). */
+.section-header > .busquedas-nueva-btn {
+  /* Centrado con el título sin hacer más alta la barra fija. */
+  margin: -5px 0;
+}
+
+@media (max-width: 640px) {
+  .tarjeta-pie-espacio {
+    flex-basis: 100%;
+    height: 0;
+  }
+
+}
+
+/* En pantallas angostas la fila se apila: título y "para revisar" arriba, el
+   recorrido y la acción debajo; sin encabezado de columnas. */
+@media (max-width: 900px) {
+  .fila-busqueda { grid-template-columns: minmax(0, 1fr) auto; }
+  .fila-busqueda-cabecera { display: none; }
+  .fila-busqueda-titulos { grid-column: 1; }
+  .fila-busqueda-revisar { grid-column: 2; grid-row: 1; align-items: flex-end; text-align: right; }
+  .fila-busqueda-embudo { grid-column: 1 / -1; }
+  .fila-busqueda-acciones { grid-column: 1 / -1; justify-content: flex-start; }
+}
+

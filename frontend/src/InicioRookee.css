@@ -1,0 +1,963 @@
+/* Inicio del rookee y modo match (2026-11-09). InicioRookee.js y ModoMatch.js.
+   El ajuste para celular está en movil.css. */
+
+.rk-inicio,
+.rk-modo {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 3vh, 28px);
+  max-width: 1800px;
+  margin-inline: auto;
+  width: 100%;
+  padding-top: 16px;
+  scroll-margin-top: 90px;
+}
+
+.rk-titular {
+  margin: 0;
+  font-family: 'Red Hat Display', 'Red Hat Text', sans-serif;
+  /* También limitado por el alto: la portada tiene que entrar sin scroll. */
+  font-size: clamp(32px, min(4.4vw, 7.6vh), 76px);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--blue-950);
+  text-wrap: balance;
+}
+
+.rk-titular em {
+  font-style: normal;
+  color: var(--blue-700);
+}
+
+.rk-saludo {
+  margin: 0;
+  font-size: clamp(15px, 1.15vw, 19px);
+  font-weight: 500;
+  color: var(--neutral-600);
+}
+
+.rk-bajada {
+  margin: 0;
+  font-size: clamp(16px, min(1.4vw, 2.6vh), 23px);
+  line-height: 1.5;
+  max-width: 44ch;
+  color: var(--neutral-700);
+}
+
+.rk-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 6px;
+}
+
+/* El match logrado */
+.rk-match-aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  width: 100%;
+  padding: 16px 20px;
+  border: none;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(120deg, var(--marca-950), var(--marca-700));
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rk-match-aviso > span:first-child {
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+}
+
+.rk-match-aviso strong {
+  font-family: 'Red Hat Display', 'Red Hat Text', sans-serif;
+  font-size: 18px;
+}
+
+/* Mismo tamaño que .btn-grande: es texto dentro de la franja, que ya es un botón. */
+.rk-match-aviso-accion {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--marca-900);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Portada: texto y credencial */
+.rk-hero {
+  padding-block: clamp(0px, calc(12vh - 60px), 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 24px clamp(24px, 5vw, 110px);
+}
+
+.rk-hero-texto {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.rk-pila {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding-top: 58px;
+  min-width: 0;
+}
+
+.rk-tira {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 4;
+  width: 96px;
+  height: 66px;
+  margin-left: -48px;
+  color: var(--marca-700);
+  pointer-events: none;
+}
+
+.rk-credencial,
+.rk-credencial-vacia {
+  grid-area: 1 / 1;
+  width: min(100%, clamp(370px, 33vw, 600px));
+  border-radius: 16px;
+}
+
+.rk-credencial {
+  border: 1px solid var(--neutral-200);
+  background: var(--neutral-0);
+  transform-origin: 50% -40px;
+}
+
+.rk-credencial-atras1 {
+  border-color: transparent;
+  background: var(--blue-100);
+  transform: rotate(5.5deg);
+}
+
+.rk-credencial-atras2 {
+  border-color: transparent;
+  background: var(--blue-500);
+  transform: rotate(-4.5deg);
+}
+
+.rk-credencial-frente {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: clamp(10px, min(1.1vw, 2vh), 20px);
+  padding: clamp(26px, min(2.5vw, 4.4vh), 46px) clamp(22px, 2vw, 38px) clamp(18px, min(2vw, 3.4vh), 34px);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 18px 40px -22px rgba(14, 47, 82, 0.45);
+  animation: rk-hamaca calc(var(--t-entrada) * 4) ease-in-out var(--t-estado) 1 both;
+  transition: transform var(--t-desplegar) var(--t-curva);
+}
+
+.rk-credencial-frente:hover {
+  transform: rotate(-1.2deg);
+}
+
+@keyframes rk-hamaca {
+  0% { transform: rotate(3deg); }
+  35% { transform: rotate(-2deg); }
+  65% { transform: rotate(0.9deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.rk-credencial-vacia {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  min-height: clamp(220px, min(21vw, 40vh), 380px);
+  font-size: clamp(15px, 1.15vw, 19px);
+  padding: 24px;
+  border: 2px dashed var(--neutral-300);
+  background: var(--neutral-100);
+  color: var(--neutral-600);
+  text-align: center;
+}
+
+.rk-ranura {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 44px;
+  height: 8px;
+  margin-left: -22px;
+  border-radius: 4px;
+  background: var(--neutral-200);
+}
+
+.rk-cred-cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rk-empresa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--neutral-700);
+}
+
+.rk-oferta-titulo {
+  margin: 0;
+  font-family: 'Red Hat Display', 'Red Hat Text', sans-serif;
+  font-size: 21px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--neutral-900);
+  text-wrap: balance;
+}
+
+.rk-oferta-titulo-grande {
+  font-size: clamp(23px, 2.2vw, 29px);
+}
+
+.rk-credencial-frente .rk-oferta-titulo {
+  font-size: clamp(21px, 1.9vw, 32px);
+}
+
+.rk-credencial-frente .rk-empresa,
+.rk-credencial-frente .rk-encaja {
+  font-size: clamp(14px, 1.05vw, 17px);
+}
+
+.rk-credencial-frente .tarjeta-datos,
+.rk-tarjeta .tarjeta-datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  margin: 0;
+  font-size: 14px;
+  color: var(--neutral-600);
+}
+
+.rk-credencial-frente .tarjeta-datos {
+  font-size: clamp(14px, 1.05vw, 17px);
+}
+
+.rk-encaja {
+  display: grid;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--neutral-200);
+  font-size: 14px;
+  color: var(--neutral-700);
+}
+
+.rk-encaja p {
+  margin: 0;
+}
+
+/* Mientras llegan las búsquedas, en el medio del espacio del contenido. */
+.rk-carga-busquedas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+}
+
+/* Sin un criterio a favor, la credencial muestra el comienzo de la
+   descripción en el mismo lugar. */
+.rk-cred-descripcion {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.rk-encaja strong {
+  color: var(--neutral-900);
+}
+
+/* Filas de apoyo */
+.rk-filas {
+  border-top: 1px solid var(--neutral-200);
+}
+
+.rk-fila {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(8px, 1.6vh, 14px) 2px;
+  border-bottom: 1px solid var(--neutral-200);
+}
+
+.rk-fila-icono {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--blue-50);
+  color: var(--blue-700);
+}
+
+.rk-fila-icono .icon-inline {
+  margin: 0;
+}
+
+.rk-fila-texto {
+  flex: 1 1 auto;
+  display: grid;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--neutral-600);
+}
+
+.rk-fila-texto strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--neutral-900);
+}
+
+/* Modo match */
+.rk-modo {
+  gap: 18px;
+  max-width: 760px;
+}
+
+.rk-modo-cab {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.rk-progreso {
+  flex: 1 1 auto;
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neutral-700);
+}
+
+.rk-barra {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--neutral-200);
+  overflow: hidden;
+}
+
+.rk-barra i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--marca-700);
+  transition: width var(--t-desplegar) var(--t-curva);
+}
+
+.rk-escena {
+  display: grid;
+  justify-items: center;
+  overflow-x: clip;
+  padding: 6px 12px 24px;
+}
+
+.rk-tarjeta {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  width: min(100%, 620px);
+  min-width: 0;
+  padding: 34px 26px 24px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 18px;
+  background: var(--neutral-0);
+  box-shadow: 0 18px 40px -22px rgba(14, 47, 82, 0.45);
+  touch-action: pan-y;
+  user-select: none;
+  transition: transform var(--t-estado) var(--t-curva);
+  animation: rk-llega var(--t-entrada) var(--t-curva) backwards;
+}
+
+.rk-tarjeta:focus {
+  outline: none;
+}
+
+.rk-tarjeta-preguntas {
+  user-select: auto;
+}
+
+@keyframes rk-llega {
+  from { transform: scale(0.96); opacity: 0.2; }
+}
+
+.rk-sale-derecha,
+.rk-sale-izquierda,
+.rk-sale-abajo {
+  animation: var(--t-entrada) ease-in both;
+  pointer-events: none;
+}
+
+.rk-sale-derecha {
+  animation-name: rk-sale-derecha;
+  box-shadow: 0 0 0 2px rgba(var(--halo-exito-rgb), 0.55), 0 0 28px rgba(var(--halo-exito-rgb), 0.35);
+}
+
+.rk-sale-izquierda {
+  animation-name: rk-sale-izquierda;
+  box-shadow: 0 0 0 2px rgba(var(--halo-error-rgb), 0.55), 0 0 28px rgba(var(--halo-error-rgb), 0.35);
+}
+
+.rk-sale-abajo {
+  animation-name: rk-sale-abajo;
+}
+
+@keyframes rk-sale-derecha { to { transform: translateX(70%) rotate(7deg); opacity: 0; } }
+@keyframes rk-sale-izquierda { to { transform: translateX(-70%) rotate(-7deg); opacity: 0; } }
+@keyframes rk-sale-abajo { to { transform: translateY(26px); opacity: 0; } }
+
+.rk-sello {
+  position: absolute;
+  top: 18px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rk-sello-si {
+  right: 18px;
+  background: var(--marca-700);
+  color: #fff;
+}
+
+.rk-sello-no {
+  left: 18px;
+  background: var(--neutral-200);
+  color: var(--neutral-700);
+}
+
+.rk-descripcion {
+  margin: 0;
+  color: var(--neutral-700);
+  white-space: pre-line;
+}
+
+.rk-preguntas {
+  display: grid;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--neutral-200);
+}
+
+.rk-pregunta {
+  display: grid;
+  gap: 8px;
+}
+
+.rk-pregunta h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--neutral-900);
+}
+
+.rk-pregunta textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-lg);
+  background: var(--neutral-50);
+  color: var(--neutral-900);
+  font: inherit;
+  resize: vertical;
+}
+
+.rk-opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rk-nota {
+  margin: 0;
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.rk-preguntas-pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.rk-decidir {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+}
+
+.rk-ayuda-teclado {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.rk-modo-fin {
+  align-items: flex-start;
+  gap: 14px;
+  padding-block: 56px;
+}
+
+.rk-resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  color: var(--neutral-700);
+}
+
+.rk-resumen b {
+  margin-right: 4px;
+  font-family: 'Red Hat Display', 'Red Hat Text', sans-serif;
+  font-size: 26px;
+  color: var(--blue-900);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Empresa: datos propios de su Inicio (InicioEmpresa.js) */
+.rk-cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--neutral-200);
+}
+
+.rk-cifras div {
+  display: grid;
+  gap: 2px;
+  font-size: clamp(13px, 0.95vw, 15px);
+  color: var(--neutral-600);
+}
+
+.rk-cifras strong {
+  font-family: 'Red Hat Display', 'Red Hat Text', sans-serif;
+  font-size: clamp(28px, 2.4vw, 40px);
+  line-height: 1;
+  color: var(--neutral-900);
+}
+
+.rk-cifras .rk-cifra-cero strong {
+  color: var(--neutral-500);
+}
+
+/* La credencial de la empresa no es un botón: lleva el suyo adentro. */
+.rk-credencial-fija {
+  cursor: default;
+}
+
+.rk-credencial-fija:hover {
+  transform: none;
+}
+
+.rk-cred-accion {
+  justify-self: start;
+}
+
+.rk-btn-busqueda {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Modo revisión de la empresa (ModoRevision.js) */
+.rk-modo-revision {
+  max-width: 900px;
+}
+
+.rk-modo-revision .rk-tarjeta {
+  width: min(100%, 820px);
+}
+
+.rk-etiqueta-suelta {
+  justify-self: start;
+}
+
+.rk-bloque {
+  display: grid;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--neutral-200);
+}
+
+.rk-bloque h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--neutral-900);
+}
+
+.rk-recortada {
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rk-tarjeta-preguntas .rk-recortada {
+  display: block;
+}
+
+.rk-perfil {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+.rk-perfil > .detalle-seccion {
+  width: 100%;
+}
+
+.rk-avatar {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.rk-avatar-inicial {
+  display: grid;
+  place-items: center;
+  background: var(--blue-50);
+  color: var(--blue-900);
+  font-weight: 700;
+}
+
+.rk-bajada b {
+  color: var(--neutral-900);
+}
+
+.rk-camino {
+  width: 100%;
+  max-width: 480px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(15px, 1.15vw, 19px);
+  color: var(--neutral-700);
+}
+
+.rk-camino li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--neutral-200);
+}
+
+.rk-marca-paso {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--neutral-300);
+  border-radius: 50%;
+}
+
+.rk-marca-paso svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rk-paso-hecho .rk-marca-paso {
+  border-color: var(--marca-700);
+  background: var(--marca-700);
+  color: #fff;
+}
+
+.rk-paso-actual {
+  font-weight: 600;
+  color: var(--neutral-900);
+}
+
+.rk-paso-actual .rk-marca-paso {
+  border-color: var(--blue-500);
+}
+
+.rk-etiqueta {
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--blue-50);
+  color: var(--blue-700);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Primera vez */
+.rk-antetitulo {
+  margin: 0;
+  font-size: clamp(14px, 1.05vw, 18px);
+  font-weight: 700;
+  color: var(--blue-700);
+}
+
+.rk-bajada b {
+  color: var(--neutral-900);
+}
+
+/* Link de registro a la vista (InicioFacultad.js, primera vez): se puede
+   seleccionar y copiar a mano si el navegador no deja copiar. */
+.rk-link-registro {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  height: 38px;
+  margin-top: 14px;
+  padding: 0 14px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-pill);
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+  font: inherit;
+  font-size: 14px;
+}
+
+.rk-link-registro:focus {
+  outline: none;
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px var(--blue-100);
+}
+
+.rk-pasos {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rk-paso;
+  color: var(--neutral-700);
+  font-size: clamp(15px, 1.15vw, 19px);
+}
+
+.rk-pasos li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 10px;
+  counter-increment: rk-paso;
+}
+
+.rk-pasos li::before {
+  content: counter(rk-paso);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--blue-50);
+  color: var(--blue-700);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.rk-busca {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 480px;
+  padding-block: 14px;
+  border-block: 1px solid var(--neutral-200);
+}
+
+.rk-busca p {
+  margin: 0;
+  font-weight: 700;
+  color: var(--neutral-900);
+}
+
+.rk-busca-filas {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.rk-busca-fila {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.rk-busca-fila dt {
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.rk-busca-fila dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 0;
+}
+
+.rk-busca-chip {
+  padding: 3px 12px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  color: var(--neutral-700);
+}
+
+.rk-busca-o,
+.rk-busca-aclaracion {
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+
+.rk-globo {
+  position: relative;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-xl);
+  background: var(--marca-900);
+  color: #fff;
+  font-size: 14px;
+}
+
+.rk-globo::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--marca-900);
+  transform: rotate(45deg);
+}
+
+.rk-globo-gauge::after {
+  top: -5px;
+  right: 30px;
+}
+
+.rk-globo-aplicar {
+  align-self: center;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.rk-globo-aplicar::after {
+  bottom: -5px;
+  right: 40px;
+}
+
+/* Modo revisión de la facultad (ModoRevisionFacultad.js): en documentos la
+   tarjeta es más ancha, con los datos a la izquierda y el documento a la derecha. */
+.rkf-modo-documentos {
+  max-width: 1280px;
+}
+
+.rkf-modo-documentos .rk-tarjeta {
+  width: min(100%, 1200px);
+}
+
+.rkf-documento {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.rkf-visor {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.rkf-visor iframe,
+.rkf-visor img {
+  width: 100%;
+  height: clamp(420px, 62vh, 760px);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-lg);
+  background: #fff;
+}
+
+.rkf-visor img {
+  object-fit: contain;
+}
+
+.rkf-visor-vacio {
+  place-items: center;
+  justify-items: center;
+  min-height: 240px;
+  border: 2px dashed var(--neutral-300);
+  border-radius: var(--radius-lg);
+  color: var(--neutral-600);
+  text-align: center;
+  padding: 16px;
+}
+
+@media (max-width: 1000px) {
+  .rkf-documento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rkf-visor iframe,
+  .rkf-visor img {
+    height: 70vh;
+  }
+}
+
+@media (max-width: 1000px) {
+  .rk-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rk-credencial-frente,
+  .rk-tarjeta,
+  .rk-sale-derecha,
+  .rk-sale-izquierda,
+  .rk-sale-abajo {
+    animation: none;
+  }
+}
+
+/* Acción de la credencial repetida arriba, solo en el celular (movil.css). */
+.rk-accion-movil { display: none; }

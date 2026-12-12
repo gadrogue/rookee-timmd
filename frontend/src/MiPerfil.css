@@ -1,0 +1,432 @@
+/* Mi Perfil del rookee (rediseño 2026-11-12, boceto aprobado
+   https://claude.ai/artifact/Ubu5XecDfWbPieka2XZYzo). Encabezado como lo ve
+   la empresa, franja "Completá tu perfil" y secciones que se editan en el
+   lugar. Clases con prefijo mp- para no chocar con PanelEmpresa.css. El
+   celular está en movil.css. */
+
+.mi-perfil {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Encabezado ---------- */
+.mp-encabezado {
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: 16px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mp-identidad {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.mp-foto {
+  appearance: none;
+  flex-shrink: 0;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--neutral-200);
+  background: var(--neutral-50);
+  transition: box-shadow var(--t-estado) var(--t-curva), border-color var(--t-estado) var(--t-curva);
+}
+.mp-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mp-foto:hover,
+.mp-foto:focus-visible {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px var(--blue-50);
+}
+.mp-foto-vacia {
+  border: 1px dashed var(--blue-500);
+  background: var(--blue-50);
+  color: var(--blue-700);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.mp-foto-vacia svg {
+  width: 22px;
+  height: 22px;
+}
+
+.mp-identidad-texto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mp-nombre-fila {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.panel-main-area .mi-perfil h3.mp-nombre {
+  font-family: 'Red Hat Display', 'Red Hat Text', sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--neutral-900);
+}
+.mp-nombre-fila .badge {
+  margin: 0;
+}
+
+.mp-subtitulo {
+  margin: 0;
+  font-size: 15px;
+  color: var(--neutral-700);
+}
+
+.mp-verificacion {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mp-verificacion p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+.mp-verificacion-acciones {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.mp-verificacion .link-btn {
+  margin: 0;
+  padding: 2px 0;
+  font-size: 13px;
+}
+
+.mp-identidad .perfil-encabezado-acciones {
+  flex-shrink: 0;
+}
+
+/* Fila liviana: ¿Estás buscando? | Tu CV */
+.mp-fila-estado {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--neutral-200);
+}
+.mp-fila-rotulo {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neutral-700);
+}
+.mp-fila-divisor {
+  width: 1px;
+  height: 24px;
+  background: var(--neutral-200);
+}
+.mp-estado-busqueda,
+.mp-cv {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-width: 0;
+}
+.mp-cv .perfil-link-archivo {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mp-cv .link-btn {
+  margin: 0;
+  padding: 2px 0;
+}
+.mp-cv-vacio {
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+.mp-encabezado > .campo-ayuda {
+  margin: -6px 0 0;
+}
+
+.mp-aviso-cv {
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+.mp-aviso-cv p {
+  margin: 0;
+  flex: 1 1 320px;
+  font-size: 14px;
+  color: var(--neutral-900);
+}
+.mp-aviso-cv-acciones {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---------- "+ Agregar …" ---------- */
+.mp-agregar {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px dashed var(--blue-500);
+  background: var(--blue-50);
+  color: var(--blue-700);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--t-estado) var(--t-curva), border-color var(--t-estado) var(--t-curva);
+}
+.mp-agregar:hover,
+.mp-agregar:focus-visible {
+  border-style: solid;
+}
+.mp-agregar:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.mp-agregar-claro {
+  background: var(--neutral-0);
+}
+.mp-agregar-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Completá tu perfil ---------- */
+.mp-faltan {
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  border-radius: 16px;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.mp-faltan-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 220px;
+}
+.mp-faltan-titulo {
+  font-family: 'Red Hat Display', 'Red Hat Text', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--blue-900);
+}
+.mp-faltan-bajada {
+  font-size: 13px;
+  color: var(--neutral-700);
+}
+.mp-faltan .mp-agregar-fila {
+  flex: 1;
+}
+
+/* ---------- Secciones ---------- */
+.panel-main-area form.mp-secciones {
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: 16px;
+  padding: 4px 28px;
+  margin: 0;
+  max-width: none;
+}
+
+.mp-seccion {
+  padding: 22px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  scroll-margin-top: 96px;
+  transition: opacity var(--t-estado) var(--t-curva);
+}
+.mp-seccion + .mp-seccion {
+  border-top: 1px solid var(--neutral-200);
+}
+.mp-seccion .perfil-grid {
+  margin: 0;
+}
+
+.mp-seccion-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.panel-main-area .mi-perfil h3.mp-seccion-titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--blue-900);
+}
+.panel-main-area .mi-perfil h3.mp-seccion-titulo::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--blue-500);
+  flex-shrink: 0;
+}
+.mi-perfil .link-btn.mp-editar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.mp-editando {
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+/* Sección abierta en edición: un marco azul; las demás quedan quietas. */
+.mp-seccion-editando {
+  margin: 12px -16px;
+  padding: 22px 16px;
+  border: 1px solid var(--blue-500);
+  border-radius: 12px;
+  box-shadow: 0 0 0 4px var(--blue-50);
+}
+.mp-seccion-editando + .mp-seccion,
+.mp-seccion + .mp-seccion-editando {
+  border-top-color: transparent;
+}
+.mp-secciones-editando .mp-seccion-editando {
+  border-top: 1px solid var(--blue-500);
+}
+.mp-seccion-apagada {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.mp-seccion-editando .form-group {
+  margin-bottom: 0;
+}
+
+/* En edición, los campos cortos van de a dos; listas, textos largos,
+   opciones y botones ocupan todo el ancho. */
+.mp-seccion.mp-seccion-editando {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+  row-gap: 18px;
+}
+.mp-seccion-editando > .mp-seccion-cabecera,
+.mp-seccion-editando > .mp-acciones,
+.mp-seccion-editando > .error-message,
+.mp-seccion-editando > .entradas-seccion,
+.mp-seccion-editando > .form-group:has(textarea),
+.mp-seccion-editando > .form-group:has(.checkbox-group),
+.mp-seccion-editando > .form-group[data-campo="tipos_puesto_preferidos"] {
+  grid-column: 1 / -1;
+}
+
+.mp-acciones,
+.mp-acciones-todas .mp-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--neutral-200);
+}
+.mp-acciones-todas {
+  padding: 8px 0 22px;
+}
+.mp-secciones .error-message {
+  margin: 0;
+}
+
+.mp-solo-vos {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--neutral-600);
+}
+
+/* Barrita de materias aprobadas. Sin prefijo mp- porque también la usa
+   PerfilEstudianteSecciones.js (lo que ven empresa, facultad y admin). */
+.perfil-avance {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  white-space: nowrap; /* "66 %" se partía en dos renglones en el celular */
+}
+.perfil-avance-barra {
+  width: 120px;
+  min-width: 40px;
+  flex: 0 1 auto;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--neutral-200);
+  overflow: hidden;
+  display: block;
+}
+.perfil-avance-barra span {
+  display: block;
+  height: 100%;
+  background: var(--marca-700);
+  border-radius: 3px;
+}
+
+/* Certificados: la lista y un link para sumar uno. */
+.mp-seccion .perfil-certificados {
+  margin-top: 8px;
+}
+.mp-agregar-certificado {
+  text-align: left; /* en el celular quedaba centrado en dos renglones */
+  margin: 4px 0 0;
+  padding: 2px 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.mp-seccion .certificado-upload-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.mp-seccion .certificado-upload-row .link-btn {
+  margin: 0;
+}
+

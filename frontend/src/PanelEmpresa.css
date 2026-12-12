@@ -1,0 +1,4367 @@
+.panel-container {
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--neutral-100);
+}
+
+/* .panel-header-simple (cabecera minimalista de las páginas standalone de
+   detalle, sin sidebar) se sacó en la ronda del 2026-08-26 (pedido de
+   Gonzalo, punto 4): esas páginas ahora usan el mismo .panel-body/.sidebar
+   completo que PanelEmpresa.js (ver SidebarEmpresa.js), así que ya no hace
+   falta este header propio. */
+
+.icon-inline {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+  margin-right: 6px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.icon-inline-standalone {
+  margin-right: 0;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-circle);
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
+.status-dot-green { background: var(--blue-900); }
+.status-dot-red { background: var(--neutral-500); }
+.status-dot-gray { background: var(--neutral-500); }
+
+/* Layout general (ronda 2026-08-28, "izq sangrado + topbar" — ver
+   claude/ronda-layout-topbar-sticky.md): franja superior de ancho completo
+   fija (.app-topbar) + fila sidebar/contenido debajo, los dos ocupando el
+   resto del alto de la ventana. .app-shell fija el alto a 100vh una sola
+   vez arriba de todo; adentro, .panel-main-area es el que realmente
+   scrollea (así el título de cada sección puede quedar sticky dentro de
+   él) — reemplaza el esquema anterior de "toda la página scrollea, sidebar
+   con position: sticky". Mismas reglas que PanelAlumno.css (no hay
+   componente de layout compartido todavía, ver nota de deuda técnica en el
+   doc de diseño). */
+.app-shell {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.app-topbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: linear-gradient(90deg, var(--marca-900), var(--marca-950));
+}
+
+.app-topbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-topbar-avatar,
+.app-topbar-avatar-img {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-circle);
+  flex-shrink: 0;
+}
+
+.app-topbar-avatar {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--neutral-0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.app-topbar-avatar-img {
+  object-fit: cover;
+}
+
+/* Foto/logo + nombre de la empresa en el topbar, clickeable — lleva a
+   "Perfil de empresa" (ronda 2026-09-15, pedido de Gonzalo: "un botón
+   equivalente al del panel del alumno"). Mismo reset de <button> + hover
+   sutil que .app-topbar-user-btn en PanelAlumno.css. */
+.app-topbar-user-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  padding: 4px 6px;
+  margin: -4px -6px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--t-estado);
+}
+
+.app-topbar-user-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.panel-body {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  /* Ronda de fix 2026-08-28 (Gonzalo, "hay un espacio entre el sidebar y el
+     margen izquierdo de la pantalla"): este padding envolvía a la fila
+     completa (sidebar + panel-main-area), así que el sidebar quedaba
+     "flotando" separado del borde real de la ventana en vez de a sangre
+     completa. El padding que daba aire al contenido se movió a
+     .panel-main-area (ver abajo), que es sólo el lado del contenido. */
+  flex: 1;
+  min-height: 0;
+}
+
+.panel-main-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  /* Ronda de fix 2026-08-28 (Gonzalo, "arriba de la barra del título se ve
+     la parte de atrás" + footer cortado): un padding acá (en el elemento
+     que scrollea) rompe dos cosas: el "top: 0" del título sticky pasa a
+     ser relativo al borde del PADDING (no del borde real), así que queda
+     un hueco fijo del alto del padding-top que nunca se puede tapar; y el
+     padding-bottom de un contenedor con overflow no siempre se respeta al
+     llegar al final del scroll en todos los navegadores (recorta el
+     footer). El aire que este padding le daba al contenido se maneja en
+     cambio con margin/padding propios de .panel-content (ver abajo), que
+     al ser un hijo normal (no el propio contenedor con scroll) no tiene
+     ninguno de estos dos problemas. */
+}
+
+/* Sidebar a sangre completa (sin tarjeta: sin radio, sin sombra), en un
+   azul un tono más claro que el de la barra superior — comparado en el
+   canvas de diseño antes de aplicarse acá. El logo y el pie (antes acá)
+   se mudaron a .app-topbar / AppTopbarEmpresa.js. */
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, var(--marca-700), var(--marca-900));
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+
+.sidebar-logo-text {
+  font-family: 'Red Hat Display', sans-serif;
+  font-weight: 700;
+  color: var(--neutral-0);
+  font-size: 16px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.sidebar-item,
+.sidebar-subitem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.82);
+  text-align: left;
+  transition: background var(--t-estado), color var(--t-estado);
+}
+
+.sidebar-item:hover,
+.sidebar-subitem:hover {
+  background: var(--blue-50);
+  color: var(--blue-900);
+}
+
+.sidebar-item.active,
+.sidebar-subitem.active {
+  color: var(--blue-900);
+  background: var(--blue-50);
+}
+
+.sidebar-icon-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-circle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--neutral-0);
+  transition: background var(--t-estado), color var(--t-estado);
+}
+
+.sidebar-icon-circle .icon-inline {
+  margin-right: 0;
+}
+
+.sidebar-item.active .sidebar-icon-circle,
+.sidebar-subitem.active .sidebar-icon-circle {
+  background: linear-gradient(135deg, var(--blue-500), var(--marca-900));
+  color: white;
+}
+
+/* Ronda de fix 2026-08-28 (Gonzalo, "el símbolo no se puede ver porque se
+   pone del mismo color que el botón"): con el fondo del sidebar ahora más
+   claro, el ícono (color heredado por currentColor) perdía contraste
+   contra el círculo del ícono al pasar el mouse. Mismo tratamiento que
+   .active (círculo con degradado + ícono blanco) para que el hover se vea
+   como una previsualización de la sección activa, con contraste
+   garantizado sin importar el tono de fondo del sidebar. */
+.sidebar-item:hover .sidebar-icon-circle,
+.sidebar-subitem:hover .sidebar-icon-circle {
+  background: linear-gradient(135deg, var(--blue-500), var(--marca-900));
+  color: white;
+}
+
+.sidebar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+
+.sidebar-group-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.55);
+  padding: 10px 10px 2px;
+}
+
+.sidebar-group .sidebar-subitem {
+  padding-left: 18px;
+}
+
+/* Acordeón "Mis Ofertas" (ronda 2026-09-15, pedido de Gonzalo: "Históricas
+   y Carpetas dentro de un desplegable, equivalente al de Ofertas
+   disponibles del panel del alumno") — mismas reglas que
+   PanelAlumno.css. */
+.sidebar-item-acordeon {
+  /* Fix 2026-09-15 (Gonzalo: "las flechitas están bastante lejos del
+     texto de su botón, quiero que las acerques"): space-between empujaba
+     el chevron hasta el borde derecho del botón (que ocupa el ancho
+     completo del sidebar en desktop, ver .sidebar-item width:100%),
+     dejando un hueco grande entre el texto corto ("Mis Ofertas") y la
+     flecha. flex-start + gap chico lo pega al texto en cambio. */
+  justify-content: flex-start;
+  gap: 2px;
+}
+
+.sidebar-item-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sidebar-chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sm);
+  margin-right: -4px;
+}
+
+.sidebar-chevron:hover {
+  background: var(--blue-100);
+}
+
+.sidebar-chevron-icon {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--t-desplegar) var(--t-curva);
+  /* Fix 2026-09-15 (Gonzalo: "quiero que sean del mismo color del texto
+     del botón: blanco inicialmente y azul si se selecciona"): a
+     diferencia del resto de los íconos del sidebar (clase .icon-inline,
+     que sí trae stroke:currentColor), este <svg> usa .icon-inline-standalone
+     (solo tamaño/margen, sin color) — sin esto el <path> del chevron caía
+     al default de SVG (fill:black, stroke:none) en vez de heredar el
+     color de texto del botón (blanco/azul según .sidebar-item.active). */
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sidebar-chevron-icon.abierto {
+  transform: rotate(180deg);
+}
+
+.sidebar-user {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-logout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--neutral-0);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.sidebar-logout:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--neutral-0);
+}
+
+.panel-content {
+  margin: 24px 0;
+  padding: 0 24px;
+}
+
+/* Mensajes llena el alto de la pantalla; el margin-bottom de 24px de
+   .panel-content queda como aire abajo (desde 2026-11-12 no hay pie). */
+.panel-content {
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  /* Pedido de Gonzalo (2026-08-26, "en todas las pantallas pasa"): sin
+     flex-grow acá, .panel-main-area (flex column, con su propio
+     overflow-y: auto — ver claude/ronda-layout-topbar-sticky.md) no tenía
+     forma de empujar el footer hasta abajo cuando el contenido era más
+     bajo que el viewport — el footer quedaba pegado justo debajo del
+     contenido en vez de al fondo real de la ventana, dejando un hueco gris.
+     Ronda de fix 2026-08-28 (Gonzalo, footer "cruzado en el medio de la
+     pantalla"): "flex: 1" solo (grow + shrink) dejaba que este bloque se
+     achicara por debajo de la altura real de su contenido cuando el
+     contenido era más alto que el espacio disponible — el contenido se
+     seguía dibujando más abajo (desbordando su propia caja), pero el
+     footer (hermano siguiente) arrancaba donde terminaba la caja achicada,
+     quedando visualmente montado encima del contenido. "flex: 1 0 auto"
+     (grow: 1, shrink: 0, basis: auto) sigue empujando el footer al fondo
+     cuando el contenido es corto, pero nunca deja que este bloque se
+     achique por debajo de su alto real, así el footer siempre arranca
+     después del final verdadero del contenido. */
+  flex: 1 0 auto;
+}
+
+/* Ronda 10 (Gonzalo — coherencia con "la tarjeta que se ve después en Mis
+   Ofertas"): esta caja todavía tenía el look "tarjeta con sombra" de antes
+   de la ronda 4 (donde se sacó la sombra + acento de color de
+   .oferta-card/.candidato-card/.carpeta-card a pedido de Gonzalo, "no me
+   gustan las tarjetas"). Mismo criterio acá: borde fino en vez de sombra. */
+/* Ronda de fix 2026-08-28 (Gonzalo, "los títulos... no están en la misma
+   posición"): antes .form-section/.perfil-section tenían acá su propio
+   padding de "tarjeta blanca" (32px) alrededor de TODO su contenido,
+   título incluido — el título quedaba metido adentro de esa tarjeta en
+   vez de pegar de punta a punta como en las demás secciones (que no
+   tienen esta tarjeta), de ahí la inconsistencia de posición/estilo entre
+   pestañas. Ahora son wrappers sin padding propio — la tarjeta blanca
+   pasó a .form-card, un div interno nuevo que envuelve sólo el contenido,
+   DESPUÉS del título (ver .section-header más abajo). */
+.form-section,
+.perfil-section {
+  width: 100%;
+}
+
+.form-card {
+  background: var(--neutral-0);
+  padding: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--neutral-200);
+  box-sizing: border-box;
+}
+
+/* "Mis Ofertas"/"Históricas" (pedido de Gonzalo): sin la tarjeta blanca de
+   fondo — las tarjetas de oferta individuales ya tienen su propio fondo
+   (.oferta-card), no hace falta la tarjeta contenedora blanca alrededor
+   de toda la lista. */
+.ofertas-section {
+  /* El padding-top que tenía acá (8px) sumaba, para esta sección
+     puntual, un offset extra por encima de .section-header que las
+     demás pestañas no tenían — ver el fix de .section-header más abajo
+     (Gonzalo, 2026-08-28: "el título salta de posición al scrollear un
+     toque, no es que se pierda del todo, pero cambia"). Se saca de acá
+     para que las 6 secciones queden con exactamente el mismo offset. */
+  padding: 0 0 32px;
+}
+
+/* Título de sección fijo (sticky) al scrollear, con más contraste que el
+   resto del contenido — comparado en el canvas de diseño antes de aplicarse
+   acá. El margin horizontal negativo cancela el padding de .panel-content
+   para que el fondo tiña de punta a punta; el padding propio mantiene el
+   contenido alineado con el resto de abajo. position: sticky es relativo
+   al ancestro con scroll más cercano —acá .panel-main-area, que es el que
+   tiene overflow-y: auto.
+   Ronda de fix 2026-08-28 (Gonzalo, "los títulos... no están en la misma
+   posición... quiero que el efecto visual sea que unicamente cambio el
+   texto, no el lugar de este"): antes esto era un selector por h2 de cada
+   sección (.form-section h2, .ofertas-section h2, etc), cada una con su
+   propia estructura alrededor. Ahora es un único elemento, .section-header,
+   con la MISMA estructura (flex, para poder llevar además un botón o el
+   logo de la empresa al lado del título) en las 6 secciones — garantiza
+   posición y estilo idénticos sin importar la pestaña. Reemplaza también
+   al viejo .carpetas-header-row (que tenía esta misma idea pero sólo para
+   "Carpetas"). */
+.section-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  /* flex-start (no center): en "Perfil de la Empresa" el logo+botón
+     "Cambiar" son más altos que el texto solo, así que con align-items
+     center la fila entera se estiraba y el título quedaba centrado en esa
+     fila más alta — visualmente más abajo que en las demás pestañas (bug
+     visto por Gonzalo, 2026-08-28). Con flex-start el título siempre
+     arranca en la misma posición (la determina el padding-top del header,
+     no el contenido más alto que tenga al lado) sin importar si hay un
+     logo, un botón, o nada. */
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  /* Ronda de fix 2026-08-28 (Gonzalo, con capturas de scroll: "el título
+     salta de posición, no queda realmente fijo"): el sticky en sí
+     funcionaba bien (se confirmó scrolleando en el browser real), pero
+     .panel-content tiene margin-top: 24px que queda POR ENCIMA de este
+     elemento cuando el scroll está en 0 — apenas se scrollea un poco ese
+     margen desaparece de la vista y el título "salta" 24px hacia arriba
+     hasta quedar pegado (ahí se queda quieto, es solo ese primer salto).
+     margin-top: -24px cancela ese margen del padre (mismo truco que ya
+     usaba el margin horizontal para cancelar el padding), y el padding-top
+     propio sube de 20 a 44 (20 + los 24 cancelados) para que el texto
+     quede exactamente en la misma posición que antes — el título ahora
+     arranca ya "pegado" desde el primer frame, sin salto. */
+  margin: -24px -24px 24px;
+  /* Pedido de Gonzalo (2026-08-28, tras el fix del salto): "quiero que
+     todos los títulos estén más arriba, no me gusta que haya tanto margen
+     arriba de ellos" — el padding-top que compensaba el margin-top
+     cancelado (24) se había ido a 44px (20 originales + 24) dejando un
+     aire grande arriba del texto. Bajó primero a 36 (12 + 24), después a
+     24 (2026-09-16, segunda vuelta: "el espacio de arriba sigue siendo
+     mucho más grande que el de la izquierda, entre el sidebar y el
+     título" — mismo valor que el padding horizontal de acá abajo, para
+     que los dos aires se vean iguales). El -24px de arriba sigue
+     cancelando el margin-top del padre en cualquier caso, es
+     independiente de este valor. */
+  padding: 24px 24px 20px;
+  background: var(--blue-50);
+}
+
+/* La línea divisoria de abajo, angosta como las tarjetas de preview de
+   abajo (pedido de Gonzalo, 2026-09-16: "un poquito más larga" que las
+   tarjetas — con pantalla no maximizada daba la sensación de ocupar todo
+   el ancho disponible) — antes era un border-bottom del propio
+   .section-header, que al tener el margin horizontal negativo (bleed de
+   punta a punta, para el fondo celeste) terminaba siendo más ancha que
+   .ofertas-list/.oferta-card (que sí respetan el padding de 24px de
+   .panel-content). Con un ::after inset 24px de cada lado (el mismo valor
+   que ese padding) la línea queda exactamente del ancho de las tarjetas,
+   sin tocar el bleed del fondo. Mismo fix en espejo en .main-content h2
+   de PanelAlumno.css. */
+.section-header::after {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 0;
+  border-bottom: 1px solid var(--blue-100);
+}
+
+.section-header h2 {
+  margin: 0;
+  color: var(--blue-900);
+  font-size: 22px;
+}
+
+/* Logo + nombre comercial arriba de todo de la tarjeta de "Perfil de la
+   Empresa" (pedido de Gonzalo 2026-09-18 — antes vivía al lado del título
+   de la pestaña, ver comentario en el JSX). space-between para que el chip
+   de verificación (o "Cambiar logo" mientras se edita) quede arriba a la
+   derecha, en el mismo lugar. */
+.perfil-empresa-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.perfil-empresa-logo-img,
+.perfil-empresa-logo-placeholder {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.perfil-empresa-logo-placeholder {
+  background: var(--blue-50);
+  color: var(--blue-900);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.perfil-empresa-nombre {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--blue-900);
+  flex: 1;
+  min-width: 0;
+}
+
+.perfil-empresa-cambiar-logo,
+.perfil-empresa-badge-header {
+  margin-top: 0;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.cv-upload-btn-sm {
+  margin-top: 0;
+  min-height: 32px;
+  padding: 6px 14px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--radius-2xl);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.badge-verificada {
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  color: var(--blue-900);
+}
+
+/* Excepción deliberada al criterio general de "solo azul/neutro, sin
+   verde/rojo" del resto de la app (pedido explícito de Gonzalo 2026-09-18:
+   "lo pongas en rojito", tanto acá como en el badge de email sin verificar
+   del alumno). */
+.badge-pendiente {
+  background: #FEE2E2;
+  border: 1px solid #FCA5A5;
+  color: #B91C1C;
+}
+
+.perfil-verificacion-motivo {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--neutral-500);
+}
+
+/* Fila de acciones al pie del modo lectura: "Editar perfil" + "Verificar"
+   (pedido de Gonzalo 2026-09-18, segunda vuelta: antes "Editar perfil"
+   quedaba pegado a la descripción de arriba, y "Verificar" vivía separado
+   arriba de la tarjeta — ahora los dos comparten esta fila, con gap entre
+   sí). "Verificar" desaparece del todo una vez que la cuenta está
+   verificada (ver JSX). */
+.perfil-empresa-acciones-lectura {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* "Redes" en modo lectura: lista (no chips, pedido de Gonzalo 2026-09-18)
+   con el logo en una columna angosta fija a la izquierda y el nombre (con
+   el link a la URL cargada) a la derecha. */
+.perfil-empresa-redes-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.perfil-empresa-red-fila-lectura {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.perfil-empresa-red-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--neutral-600);
+}
+
+.perfil-empresa-red-logo svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Logos oficiales (ver los symbol id="i-brand-..."), en azul en vez del
+   gris de .perfil-empresa-red-logo — pedido de Gonzalo 2026-09-18. */
+.perfil-empresa-red-logo-relleno {
+  color: var(--blue-700);
+}
+
+.perfil-empresa-red-fila-lectura a {
+  font-size: 15px;
+  color: var(--neutral-900);
+  text-decoration: none;
+}
+
+.perfil-empresa-red-fila-lectura a:hover {
+  text-decoration: underline;
+}
+
+/* Una entrada de "Redes" del form de edición (pedido de Gonzalo
+   2026-09-18): dropdown de red social arriba, y abajo el campo que
+   corresponde (usuario para las conocidas, nombre+URL para "otra") + un
+   botón de tacho chico al lado de ese campo — no del dropdown, que no
+   necesita borrarse por separado. */
+.perfil-empresa-red-entrada {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.perfil-empresa-red-fila {
+  display: flex;
+  /* stretch (no center): el tachito toma la misma altura que el campo de al
+     lado sea cual sea su padding, en vez de depender de que los dos calcen
+     "a ojo" (pedido de Gonzalo 2026-09-18: "la misma altura que el campo de
+     nombre de usuario"). */
+  align-items: stretch;
+  gap: 8px;
+}
+
+.perfil-empresa-red-fila input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Selector de 2 clases a propósito: ".btn-secundario-outline { align-self:
+   flex-start }" está definida más abajo en este archivo y, a igual
+   especificidad, le ganaba por orden de aparición al ".perfil-empresa-red-
+   borrar { align-self: stretch }" de acá (pedido de Gonzalo 2026-09-18: "el
+   tachito sigue siendo más chico que el campo de al lado" — el stretch de
+   ".perfil-empresa-red-fila" nunca llegaba a aplicarse). */
+.btn-secundario-outline.perfil-empresa-red-borrar {
+  align-self: stretch;
+  flex-shrink: 0;
+  padding: 0 9px;
+}
+
+/* "Dónde encontrarnos" (pedido de Gonzalo 2026-09-18): ubicación + sitio
+   web en una columna, redes en la otra — a diferencia de .perfil-grid (2
+   columnas parejas, orden de lectura fila por fila), acá cada columna es
+   su propio bloque vertical independiente. */
+.perfil-empresa-columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.perfil-empresa-columna {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Email/Teléfono editables dentro de "Datos de la cuenta" (pedido de
+   Gonzalo 2026-09-18) — el resto de esa sección sigue siendo texto plano
+   (.perfil-value), así que estos dos inputs viven sueltos dentro de
+   .perfil-item (no .form-group) para no heredar su gap/gramática propia;
+   mismo tamaño de fuente que .perfil-value (15px) para que el campo no
+   "salte" de tamaño al pasar de lectura a edición. */
+.perfil-item input {
+  padding: 8px 10px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--neutral-900);
+  background: var(--neutral-0);
+}
+
+.perfil-item input:focus {
+  outline: none;
+  border-color: var(--blue-500);
+  box-shadow: var(--shadow-focus-ring);
+}
+
+/* Espaciado del formulario de "Editar perfil" (pedido de Gonzalo
+   2026-09-18: "hay campos pegoteados y otros muy separados"). Dentro de
+   cada .detalle-seccion los campos no tenían NINGÚN gap propio (quedaban
+   pegados); entre secciones distintas, el margin-top de .detalle-seccion
+   (28px) se sumaba al gap del .perfil-form padre (16px) más el padding-top
+   (20px) = ~64px, demasiado. Acá adentro de .perfil-form: gap propio de
+   16px entre campos DENTRO de cada sección, y el margin-top entre
+   secciones se cede del todo al gap del padre (no se suma). */
+.perfil-form .detalle-seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 0;
+}
+
+.perfil-form .detalle-seccion-titulo {
+  margin-bottom: 0;
+}
+
+/* Labels de campo en el form de edición con el mismo formato que los
+   campos no editables (pedido de Gonzalo 2026-09-18: "que mantengan el
+   mismo formato que cuando no se está editando") — mismos valores que
+   .perfil-label, en vez del label bold negro 13px que trae ".form-group
+   label" (regla genérica del resto de los formularios del panel, que se
+   deja sin tocar — mismo criterio de scoping que ".oferta-form .form-group
+   > label" más abajo en este archivo). */
+.perfil-form .form-group > label:not(.checkbox-option) {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--neutral-900);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.perfil-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.perfil-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.perfil-label {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--neutral-900);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.perfil-value {
+  font-size: 15px;
+  color: var(--neutral-900);
+}
+
+.perfil-value a {
+  color: var(--blue-900);
+}
+
+.perfil-descripcion .perfil-value {
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.oferta-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  /* Numeración de secciones (pedido de Gonzalo 2026-09-15: "1. Datos
+     básicos", "2. Requisitos del candidato", etc. — ver el ::before de
+     .form-seccion-titulo más abajo). Contador CSS en vez de hardcodear el
+     número en el texto de cada <h3> (ver camposOferta en PanelEmpresa.js):
+     si algún día se agrega/reordena una sección no hay que retocar los 4
+     textos a mano. */
+  counter-reset: form-seccion;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--neutral-900);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  padding: 10px 12px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: inherit;
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--blue-500);
+  box-shadow: var(--shadow-focus-ring);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* .error-message vive en index.css (2026-11-07). */
+
+.ofertas-list {
+  display: grid;
+  gap: 16px;
+}
+
+.oferta-card {
+  background: var(--neutral-0);
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--neutral-200);
+}
+
+.oferta-card h4 {
+  margin-bottom: 8px;
+  color: var(--blue-900);
+}
+
+.oferta-card p {
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: var(--neutral-600);
+}
+
+.oferta-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+  /* Con .oferta-card-header-badges pudiendo llevar hasta 3 elementos
+     (interesados, alcance, estado), sin wrap el título se aplastaba a un
+     ancho mínimo en tarjetas angostas y el texto quedaba partido en
+     varias líneas (bug visto por Gonzalo en el detalle de oferta). Con
+     wrap, si no entran los dos en la misma fila, el grupo de badges baja
+     a su propia fila en vez de comprimir el título. */
+  flex-wrap: wrap;
+}
+
+/* Pedido de Gonzalo (2026-08-28): agrupa los chips de interesados/alcance
+   con el badge de estado, arriba a la derecha de la tarjeta. */
+.oferta-card-header-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.oferta-card-header h4 {
+  margin-bottom: 0;
+  font-size: 22px;
+  flex: 1 1 240px;
+}
+
+.badge-estado-oferta {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: var(--radius-2xl);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.badge-estado-oferta.estado-activa {
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  color: var(--blue-900);
+}
+
+.badge-estado-oferta.estado-pausada {
+  background: var(--blue-100);
+  border: 1px solid var(--blue-500);
+  color: var(--blue-700);
+}
+
+.badge-estado-oferta.estado-cerrada {
+  background: var(--neutral-100);
+  border: 1px solid var(--neutral-200);
+  color: var(--neutral-600);
+}
+
+.badge-estado-oferta.estado-cubierta {
+  background: var(--neutral-100);
+  border: 1px solid var(--neutral-300);
+  color: var(--neutral-600);
+}
+
+/* Fecha de publicación dentro del chip de estado (pedido de Gonzalo,
+   2026-09-16, mismo patrón que .badge-estado-fecha del lado alumno en
+   PanelAlumno.css) — solo la palabra de estado va en negrita (heredada
+   de .badge-estado-oferta), la fecha no. */
+.badge-estado-fecha {
+  font-weight: 400;
+  text-transform: none;
+}
+
+.nota-fija {
+  font-size: 12px;
+  color: var(--neutral-600);
+  background: var(--neutral-100);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  margin: -8px 0 0 0;
+}
+
+.oferta-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+
+.stat-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-2xl);
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  color: var(--blue-950);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Chip "vistas | interesados" del preview de "Mis Ofertas" (pedido de
+   Gonzalo, 2026-09-16, junto al chip de estado) — inline-flex en vez del
+   inline-block de .stat-chip base para poder centrar los dos íconos y el
+   separador contra el mismo eje vertical. */
+.stat-chip-vistas-interesados {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-chip-vistas-interesados .icon-inline {
+  margin-right: 0;
+}
+
+.stat-chip-separador {
+  color: var(--blue-100);
+  margin: 0 2px;
+}
+
+/* Achica un poco el hueco entre el título y el texto del preview en "Mis
+   Ofertas" (pedido de Gonzalo, 2026-09-16) — sin tocar
+   .oferta-detalle-pagina (la página de detalle standalone reusa el mismo
+   .oferta-card-header pero con sus propias acciones/espaciado debajo, ver
+   DetalleOfertaEmpresa.js). Desde 2026-11-03 abajo del título va la fecha
+   de publicación (antes, el chip de tipo de puesto), así que el aire pasa a
+   ser el de esa fecha a "Descripción". */
+.oferta-card-mis-ofertas .oferta-card-header {
+  margin-bottom: 10px;
+}
+
+.oferta-card-mis-ofertas .oferta-card-header h4 {
+  margin-bottom: 4px;
+}
+
+/* En pantallas angostas, si el título de la oferta no entra junto con el
+   chip de vistas/interesados en la misma fila, se esconde el texto de ese
+   chip y quedan solo los emojis + números (pedido de Gonzalo, 2026-09-16)
+   — el chip de estado no se toca, ya es corto de por sí. */
+@media (max-width: 900px) {
+  .stat-chip-texto {
+    display: none;
+  }
+}
+
+/* Botón "Ver detalle" al pie de la tarjeta, abajo a la izquierda (pedido
+   de Gonzalo, 2026-09-16) — reemplaza a .oferta-card-acciones-inline, que
+   lo dejaba en la misma fila que el chip de shortlist, arriba. Sin el
+   borde/padding-bottom de .oferta-card-acciones (pensado para separar
+   acciones de contenido que sigue debajo) porque acá es lo último de la
+   tarjeta. */
+.oferta-card-acciones-final {
+  display: flex;
+  gap: 8px;
+  /* Bajado de 14px a 10px, mismo valor que .oferta-acciones del lado
+     alumno (pedido de Gonzalo, 2026-09-16: hueco demasiado grande contra
+     el preview de arriba en los dos paneles — ver también el
+     margin-bottom de .perfil-grid-dinamico en PanelAlumno.css, que ahora
+     comparten los dos por reusar el mismo renderPreviewOferta). */
+  margin-top: 10px;
+}
+
+.perfil-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.perfil-form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.oferta-card-acciones {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--neutral-200);
+}
+
+.link-btn-peligro {
+  color: var(--neutral-700);
+}
+
+.link-btn-exito {
+  color: var(--blue-900);
+}
+
+.link-btn-pausa {
+  color: var(--blue-700);
+}
+
+.link-btn-cubierta {
+  color: var(--neutral-600);
+}
+
+.oferta-detalle {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-sm);
+}
+
+.oferta-detalle p {
+  margin-bottom: 6px;
+}
+
+.oferta-detalle p:last-child {
+  margin-bottom: 0;
+}
+
+.oferta-candidatos {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.candidato-avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--radius-circle);
+  background: var(--blue-50);
+  color: var(--blue-950);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  overflow: hidden;
+}
+
+.candidato-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.candidato-info-basica {
+  flex: 1;
+  min-width: 160px;
+}
+
+/* Gauge circular de matcheabilidad (reemplaza el stat-chip de texto plano
+   "Matcheabilidad: X%") — anillo SVG con el % en el centro, tipografía
+   Red Hat Mono (misma familia que el resto de los datos numéricos/código
+   de la app, ver index.css). Duplicado a propósito de PanelAlumno.css. */
+.match-gauge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 56px;
+  height: 56px;
+}
+
+.match-gauge svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.match-gauge-value {
+  font-family: 'Red Hat Mono', source-code-pro, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.candidato-filtros-incumplidos {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--blue-700);
+  background: var(--blue-100);
+  border: 1px solid var(--blue-500);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+}
+
+.candidatos-grupo {
+  margin-bottom: 16px;
+}
+
+.candidatos-grupo-titulo {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--neutral-600);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 8px;
+}
+
+.mostrar-no-aplican-check {
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+
+/* Estadísticas agregadas de motivos de descarte por oferta (2026-08-21,
+   pedido de Gonzalo — "sugerencias adicionales" del roadmap). Siempre
+   visible desde el 2026-09-17 (antes tenía un botón "Ver"/"Ocultar"). */
+.estadisticas-descarte-titulo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--neutral-700);
+}
+
+.estadisticas-descarte-vacio {
+  font-size: 13px;
+  color: var(--neutral-600);
+  margin-bottom: 14px;
+}
+
+.estadisticas-descarte-panel {
+  background: var(--neutral-100);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.estadisticas-descarte-total {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+/* "Estadísticas de la oferta": título de sección + cuatro tarjetas separadas
+   (2026-09-20, pedido de Gonzalo), cada una con su gráfico de torta. Mismo
+   look de tarjeta que .oferta-card (borde fino, fondo blanco, sin sombra).
+   Dos columnas de tarjetas (una sola en pantallas angostas); el gráfico de
+   cada una se adapta a su ancho (ver useTortaAdaptativa.js). */
+.estadisticas-oferta-seccion {
+  margin-bottom: 16px;
+}
+
+.estadisticas-oferta-seccion .estadisticas-descarte-titulo {
+  margin-bottom: 12px;
+}
+
+.estadisticas-oferta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .estadisticas-oferta-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.estadisticas-oferta-bloque {
+  min-width: 0;
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+}
+
+.estadisticas-oferta-bloque h5 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--neutral-700);
+}
+
+/* Gráfico + leyenda centrados respecto de su tarjeta (2026-09-20). */
+.estadisticas-oferta-bloque .donut-chart {
+  margin-left: 0;
+  justify-content: center;
+}
+
+/* Gráfico de torta (macizo, sin hueco al medio) — DonutChart en
+   DetalleOfertaEmpresa.js, usado para "Peso por criterio" y "Estadísticas
+   de descarte" (pedido de Gonzalo, 2026-09-17; reemplaza las listas de
+   barras que tenían acá). Rampa secuencial de un solo tono (azul, más
+   oscuro = más peso/cantidad — es magnitud, no identidad categórica). La
+   leyenda de texto sirve de "vista de tabla" accesible, y de relief para
+   los tonos más claros de la rampa que no llegan a 3:1 de contraste (ver
+   dataviz skill, color-formula.md). */
+.donut-chart {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  /* Sin wrap: si la leyenda no entra al costado, useTortaAdaptativa agrega
+     .donut-chart-apilado (leyenda debajo del gráfico) y, antes de eso,
+     achica o agranda el gráfico según el ancho disponible. */
+  flex-wrap: nowrap;
+  /* Separación del título ("Peso por criterio"/"Estadísticas de
+     descarte") — quedaba pegado (pedido de Gonzalo, 2026-09-17). */
+  margin-top: 10px;
+  /* Corre el círculo hacia adentro/la derecha, más lejos del margen de la
+     tarjeta (mismo pedido) — solo del lado izquierdo, la leyenda ya tiene
+     su propio gap de 20px con el círculo. */
+  margin-left: 12px;
+}
+
+.donut-chart svg {
+  flex-shrink: 0;
+}
+
+.donut-chart.donut-chart-apilado {
+  flex-direction: column;
+  align-items: center;
+  row-gap: 14px;
+}
+
+/* La leyenda ocupa su ancho natural; con muchas opciones son dos grupos
+   (columnas) lado a lado. */
+.donut-chart-leyenda {
+  display: flex;
+  align-items: flex-start;
+  column-gap: 28px;
+}
+
+.donut-chart-legend {
+  width: max-content;
+}
+
+/* Grid de 2 columnas (nombre | %) en vez de flex — cada <li> se aplana con
+   display:contents para que sus dos hijos directos (nombre, valor) caigan
+   cada uno en su columna del grid, así el % siempre queda alineado en una
+   columna derecha prolija sin importar cuánto mida el nombre más largo
+   (pedido de Gonzalo, 2026-09-17). */
+.donut-chart-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 16px;
+  row-gap: 6px;
+  /* Sin flex-grow/ancho forzado a propósito (pedido de Gonzalo,
+     2026-09-17: quedaba mucho espacio en blanco entre la etiqueta y el
+     peso) — la leyenda ocupa solo el ancho de su contenido. */
+  justify-content: start;
+}
+
+.donut-chart-legend li {
+  display: contents;
+  font-size: 13px;
+}
+
+.donut-chart-legend-nombre {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.donut-chart-legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-xs);
+  flex-shrink: 0;
+}
+
+/* Mismo tono que el resto de los campos de esta página (pedido de
+   Gonzalo, 2026-09-17: "el color de los textos de los otros campos, tipo
+   en habilidades"). Ojo: NO es var(--neutral-900) de .perfil-value — dentro
+   de .oferta-card, ".oferta-card p" (más arriba en este archivo) le gana
+   en especificidad a ".perfil-value" para cualquier valor que use <p>
+   (como "Habilidades deseadas"), así que lo que se ve ahí es en realidad
+   var(--neutral-600). Esta leyenda usa <span>, no <p>, así que no hereda
+   ese override sola — hay que igualarlo a mano acá. */
+.donut-chart-legend-etiqueta {
+  /* Negro y sin negrita (pedido de Gonzalo, 2026-09-20). */
+  color: var(--neutral-900);
+  font-weight: 400;
+}
+
+.donut-chart-legend-valor {
+  /* Negro y sin negrita, igual que las etiquetas (2026-09-20). */
+  font-weight: 400;
+  color: var(--neutral-900);
+  text-align: right;
+  font-family: 'Red Hat Mono', source-code-pro, Menlo, Monaco, Consolas, monospace;
+}
+
+.nota-filtro-duro {
+  font-size: 12px;
+  color: var(--neutral-600);
+  background: var(--neutral-100);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  margin: 0;
+}
+
+.filtro-duro-check {
+  margin-top: 4px;
+  font-size: 12px !important;
+  color: var(--neutral-600);
+}
+
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.checkbox-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--neutral-900);
+  cursor: pointer;
+}
+
+/* Checkbox/radio dibujados a mano — mismo fix que PanelAlumno.css (clase
+   compartida, mismo bug: el control nativo del navegador trae su propio
+   margin/padding interno, no controlable del todo por CSS, que se comía el
+   gap y además centraba mal contra etiquetas largas que envuelven a dos
+   líneas). Con appearance:none el gap del flex de arriba pasa a ser la
+   única fuente de espacio entre caja y texto. */
+.checkbox-option input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+  padding: 0;
+  border: 1.5px solid var(--neutral-300);
+  border-radius: 4px;
+  background: var(--neutral-0);
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+  transition: background var(--t-estado), border-color var(--t-estado);
+}
+
+.checkbox-option input[type="radio"] {
+  border-radius: 50%;
+}
+
+.checkbox-option input:checked {
+  background: var(--blue-500);
+  border-color: var(--blue-500);
+}
+
+.checkbox-option input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 4.5px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.checkbox-option input[type="radio"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--neutral-0);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.checkbox-option input:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+.edicion-form {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--neutral-300);
+}
+
+.edicion-acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.pesos-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--blue-50);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+
+.peso-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.peso-slider-row label {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--neutral-900);
+}
+
+.peso-slider-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.peso-slider-control input[type="range"] {
+  flex: 1;
+  accent-color: var(--blue-500);
+  cursor: pointer;
+}
+
+.peso-slider-valor {
+  min-width: 28px;
+  text-align: right;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--blue-900);
+}
+
+.pesos-restantes-mensaje {
+  margin: 2px 0 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.pesos-restantes-mensaje.ok {
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  color: var(--blue-900);
+}
+
+.pesos-restantes-mensaje.falta {
+  background: var(--blue-100);
+  border: 1px solid var(--blue-500);
+  color: var(--blue-700);
+}
+
+.pesos-restantes-mensaje.exceso {
+  background: var(--neutral-200);
+  border: 1px solid var(--neutral-300);
+  color: var(--neutral-700);
+}
+
+.candidato-excepcion-chip {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--blue-700);
+  background: var(--blue-100);
+  border: 1px solid var(--blue-500);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+}
+
+.link-btn-revocar-excepcion {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--neutral-700);
+}
+
+.candidato-con-checkbox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.rescate-check {
+  font-size: 12px;
+}
+
+.rescate-masivo-barra {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  border-radius: var(--radius-xl);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.rescate-masivo-contador {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue-900);
+}
+
+.rescate-masivo-barra select,
+.rescate-masivo-barra input[type="text"] {
+  /* Mismo alto y forma que los botones chicos de la barra (botones.css). */
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-pill);
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+  font-size: 12px;
+  font-family: inherit;
+}
+
+.modal-reporte select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.modal-reporte textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 8px 10px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+/* Hint debajo de un campo de formulario (ej. mensaje predeterminado del
+   chat, con el placeholder {nombre} — 2026-08-13, pedido de Gonzalo). */
+.form-hint {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+
+.form-hint code {
+  background: var(--neutral-100);
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+  font-size: 12px;
+}
+
+/* Modal genérico de overlay (2026-08-13, pedido de Gonzalo: perfil del
+   alumno/empresa al apretar su nombre en el chat). */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-perfil {
+  background: var(--neutral-0);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  max-width: 560px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-cerrar-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--neutral-600);
+  line-height: 1;
+}
+
+.modal-cerrar-btn:hover {
+  color: var(--neutral-900);
+}
+
+.modal-perfil-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.modal-perfil-header h3 {
+  margin: 0 0 4px;
+}
+
+.modal-perfil-header p {
+  margin: 0;
+  color: var(--neutral-600);
+  font-size: 14px;
+}
+
+.modal-perfil-foto {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-circle);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* "Ver perfil completo" (2026-08-15, pedido de Gonzalo): el perfil del
+   alumno dejó de ser un cartel/modal chico y pasó a ser una pantalla
+   propia dentro del panel (reusa .modal-perfil-header/.modal-perfil-foto/
+   .modal-perfil-links/.perfil-grid de arriba para el resto del contenido). */
+.perfil-completo-pagina {
+  background: var(--neutral-0);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  width: 100%;
+}
+
+/* Páginas de detalle propias del panel empresa (Ver detalle de oferta,
+   Ver detalle de candidato) — 2026-08-26, pedido de Gonzalo: NO reusar
+   .perfil-completo-pagina de arriba (esa es compartida con PanelAlumno,
+   "Ver perfil completo" dentro de PanelEmpresa, y DetalleOfertaAlumno,
+   tocarla rompería esas vistas). Sin fondo blanco propio ni bordes
+   redondeados: el contenido fluye directo sobre el fondo de
+   .panel-container y ocupa el 100% del ancho de .panel-content, en vez
+   de verse como una tarjeta blanca angosta flotando con márgenes. */
+.detalle-empresa-pagina-completa {
+  width: 100%;
+}
+
+.perfil-completo-ofertas {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--neutral-200);
+}
+
+.perfil-completo-ofertas h4 {
+  margin: 0 0 8px;
+}
+
+.perfil-completo-ofertas-lista {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.perfil-completo-ofertas-lista li {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 768px) {
+  /* Desde el 2026-11-05 la barra lateral queda a la izquierda también en
+     pantallas angostas (antes pasaba a ser una fila arriba del contenido):
+     sus reglas para este ancho viven en MenuLateral.css. */
+  .app-topbar {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 16px;
+  }
+
+  /* Ronda 2026-09-15 (Gonzalo, "el margen izquierdo queda pegado al borde
+     de la ventana, quiero el mismo aire que del lado derecho"): antes acá
+     se sacaba del todo el padding horizontal (quedaba a sangre completa,
+     pegado a los dos bordes — el de la derecha se notaba menos por el
+     ancho de la scrollbar). PanelAlumno.css nunca zocalizó ese padding en
+     mobile (.main-content mantiene "padding: 0 24px" en cualquier ancho),
+     así que acá se deja de tocar el horizontal y solo se ajusta el
+     margin-top (6px en vez de los 24px de desktop). */
+  .panel-content {
+    margin: 6px 0 24px;
+  }
+
+  /* Con el padding horizontal de .panel-content ya sin zocalizar (ver
+     arriba), el bleed de -24px/24px del título sticky (igual al de
+     desktop, y al de .main-content h2 en PanelAlumno.css) vuelve a ser el
+     correcto — ya no hace falta cancelarlo a mano acá. Solo el ajuste de
+     margin-top/padding-top por el margin-top más chico de .panel-content
+     en este breakpoint (6px en vez de 24px) sigue haciendo falta. */
+  .section-header {
+    margin-top: -6px;
+    padding-top: 18px;
+  }
+
+  .form-row,
+  .perfil-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Select desplegable con buscador arriba de la lista (BuscadorSelect.js,
+   2026-08-13) — reemplaza a los <select> nativos / inputs de texto libre en
+   los campos con listas largas: provincia, carrera, universidad,
+   nacionalidad, industria, área. Mismos colores que el resto de los
+   formularios de este proyecto. */
+.buscador-select {
+  position: relative;
+  width: 100%;
+}
+
+.buscador-select-boton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: inherit;
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+  cursor: pointer;
+  text-align: left;
+  box-sizing: border-box;
+  transition: all var(--t-estado) ease;
+}
+
+.buscador-select-boton:hover {
+  border-color: var(--blue-500);
+}
+
+.buscador-select-valor,
+.buscador-select-placeholder {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.buscador-select-placeholder {
+  color: var(--neutral-600);
+}
+
+.buscador-select-limpiar {
+  margin-left: 8px;
+  color: var(--neutral-600);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 4px;
+}
+
+.buscador-select-limpiar:hover {
+  color: var(--neutral-700);
+}
+
+.buscador-select-flecha {
+  margin-left: 8px;
+  font-size: 10px;
+  color: var(--neutral-600);
+}
+
+.buscador-select-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.buscador-select-buscador {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  font-size: 14px;
+  font-family: inherit;
+  box-sizing: border-box;
+  color: var(--neutral-900);
+}
+
+/* Separador input/lista — solo cuando la lista de opciones se muestra
+   debajo (ver BuscadorSelect.js/BuscadorMultiSelect.js, componentes
+   compartidos con PanelAlumno.js). Antes este border-bottom estaba puesto
+   sin condición acá Y en PanelAlumno.css con el mismo nombre de clase —
+   como CRA junta todo el CSS en un solo bundle sin scoping, esta versión
+   (por venir después en el bundle) le ganaba siempre a cualquier intento de
+   sacarlo del lado de PanelAlumno.css. Mismo fix aplicado en los dos
+   archivos a la vez para que no importe el orden (pedido de Gonzalo,
+   2026-09-13: en BuscadorMultiSelect, que deja el input siempre visible
+   aunque la lista esté cerrada, se veía como una barra que partía el
+   buscador en dos secciones vacías). */
+.buscador-select-buscador-con-lista {
+  border-bottom: 1px solid var(--neutral-100);
+}
+
+.buscador-select-buscador:focus {
+  outline: none;
+  background: var(--blue-50);
+}
+
+.buscador-select-lista {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.buscador-select-opcion {
+  padding: 9px 12px;
+  font-size: 14px;
+  color: var(--neutral-900);
+  cursor: pointer;
+}
+
+.buscador-select-opcion.activa {
+  background: var(--blue-50);
+}
+
+.buscador-select-opcion.seleccionada {
+  font-weight: 600;
+  color: var(--blue-900);
+}
+
+.buscador-select-sin-resultados {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--neutral-600);
+  font-style: italic;
+}
+
+/* Variante multi-selección de .buscador-select (BuscadorMultiSelect.js,
+   2026-08-14) — usada en "Carreras aceptadas"/"Universidades aceptadas" al
+   publicar/editar una oferta. Reusa los estilos de .buscador-select* de
+   arriba (mismo panel/lista) y suma los chips de arriba y el checkmark de
+   las opciones ya elegidas.
+
+   Actualización 2026-08-14 (feedback estético de Gonzalo sobre "Publicar
+   Oferta"): se sacó el botón colapsable ("N seleccionada(s) — agregar
+   más..."); ahora el buscador + la lista quedan siempre visibles debajo de
+   los chips, en el flujo normal del formulario — .buscador-select-panel-fijo
+   pisa el posicionamiento absolute/popover de .buscador-select-panel. */
+.buscador-select-panel-fijo {
+  position: static;
+  box-shadow: none;
+}
+
+.buscador-multi-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.buscador-multi-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px 4px 10px;
+  border-radius: var(--radius-xl);
+  background: var(--blue-50);
+  color: var(--blue-950);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.buscador-multi-chip-quitar {
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--blue-950);
+  line-height: 1;
+  padding: 2px;
+  border-radius: var(--radius-circle);
+}
+
+.buscador-multi-chip-quitar:hover {
+  background: var(--blue-100);
+}
+
+.buscador-multi-opcion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.buscador-multi-check {
+  display: inline-block;
+  width: 14px;
+  color: var(--blue-900);
+  font-weight: 700;
+}
+
+.buscador-multi-opcion.seleccionada {
+  background: var(--blue-50);
+  font-weight: 600;
+}
+
+/* Shortlist por oferta + carpetas de propósito general (2026-08-14, pedido
+   de Gonzalo — ver app/models/carpetas.py). */
+.link-btn-shortlist-activo {
+  color: var(--blue-700);
+}
+
+.carpetas-intro {
+  font-size: 13px;
+  color: var(--neutral-600);
+  margin: 6px 0 20px;
+  max-width: 780px;
+}
+
+.crear-carpeta-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.crear-carpeta-form input[type='text'] {
+  flex: 1;
+  min-width: 220px;
+  padding: 9px 12px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+
+.carpetas-list {
+  display: grid;
+  gap: 12px;
+}
+
+.carpeta-card {
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.carpeta-card-info p {
+  font-size: 13px;
+  color: var(--neutral-600);
+  margin: 0;
+}
+
+.carpeta-nombre {
+  margin-bottom: 4px !important;
+  font-size: 15px !important;
+  color: var(--neutral-900);
+}
+
+.carpeta-card-acciones {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.carpeta-edicion-nombre {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.carpeta-edicion-nombre input[type='text'] {
+  flex: 1;
+  min-width: 200px;
+  padding: 8px 10px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+
+.carpeta-detalle-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.carpeta-detalle-section h3 {
+  margin: 4px 0 0;
+}
+
+.carpeta-alumno-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modal-carpetas-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.modal-carpetas .crear-carpeta-form {
+  margin-bottom: 0;
+  border-top: 1px dashed var(--neutral-300);
+  padding-top: 14px;
+}
+
+/* Carpeta-shortlist autogenerada de una oferta (2026-08-14, segunda vuelta
+   del pedido de shortlist/carpetas) — badge y aclaración para distinguirla
+   de las carpetas comunes que arma la empresa a mano. */
+.badge-carpeta-shortlist {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--blue-100);
+  color: var(--blue-700);
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.carpeta-shortlist-oferta {
+  font-size: 13px !important;
+  color: var(--blue-700) !important;
+  font-style: italic;
+}
+
+/* Nombre de la oferta en la tarjeta de carpeta (auditoría 2026-08-27,
+   pendiente de la ronda 6): mismo formato que "N alumnos" (13px,
+   neutral-600, sin cursiva) pero en negrita — a propósito distinto de
+   .carpeta-shortlist-oferta de arriba, que sigue usándose tal cual en el
+   párrafo explicativo de "esta carpeta se arma sola...". */
+.carpeta-meta-oferta {
+  font-weight: 700;
+  color: var(--neutral-600);
+}
+
+/* Reordenar carpetas a mano + papelera con recuperación de 30 días
+   (2026-08-21, pedido de Gonzalo — ver app/models/carpetas.py). */
+.carpetas-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.carpetas-header-row h2 {
+  margin-bottom: 0;
+}
+
+.carpetas-reordenar-ayuda {
+  font-size: 12px;
+  color: var(--neutral-600);
+  margin: 0 0 4px;
+}
+
+.carpeta-drag-handle {
+  cursor: grab;
+  color: var(--neutral-300);
+  margin-right: 6px;
+  font-size: 15px;
+  user-select: none;
+}
+
+.carpeta-card {
+  cursor: default;
+}
+
+.carpeta-card.arrastrando {
+  opacity: 0.5;
+  border-left-color: var(--neutral-300);
+}
+
+.carpetas-papelera-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.carpeta-card-papelera {
+  border-left-color: var(--neutral-300);
+}
+
+.carpeta-papelera-dias {
+  font-size: 12px !important;
+  color: var(--neutral-600) !important;
+  font-style: italic;
+}
+
+/* ---------------------------------------------------------------------
+   Rediseño "Mis Ofertas" (2026-08-26, ver
+   claude/diseno-rediseno-visual-paneles.md, pedido de Gonzalo): preview
+   simplificado de oferta en "Mis Ofertas", página de detalle de oferta
+   standalone (DetalleOfertaEmpresa.js), filtros de candidatos y preview de
+   candidato (DetalleOfertaEmpresa.js) — reusan tokens/clases ya existentes
+   (--radius-*, --shadow-*, .stat-chip, .link-btn, .oferta-card,
+   .candidato-card) donde se pudo, y solo agregan lo que faltaba.
+   ------------------------------------------------------------------- */
+
+.oferta-preview-stats {
+  margin: 8px 0 10px;
+}
+
+/* Preview de oferta de la empresa (renderPreviewOferta en PanelEmpresa.js):
+   filas de 3 columnas iguales (2026-09-20). Se pisa el margin-bottom de la
+   regla base de .perfil-grid solo dentro de .oferta-card-preview, igual que
+   hace PanelAlumno.css con .perfil-grid-dinamico. En pantallas angostas
+   pasan a una sola columna. */
+.oferta-card-preview .perfil-grid.perfil-grid-fila3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 12px;
+}
+
+.oferta-card-preview .perfil-grid.perfil-grid-fila3:last-child {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 720px) {
+  .oferta-card-preview .perfil-grid.perfil-grid-fila3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Alineación "Ver detalle" con los chips de interesados/alcance
+   (2026-08-28, pedido de Gonzalo: que el botón quede en la misma fila que
+   la cantidad de interesados y de gente que vio la oferta, en vez de en
+   una fila propia debajo). */
+.oferta-preview-stats-con-accion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.oferta-stats-chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.oferta-card-acciones-inline {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  flex-shrink: 0;
+}
+
+.stat-chip-shortlist {
+  color: var(--blue-900);
+  font-weight: 600;
+}
+
+.stat-chip-alerta {
+  color: var(--neutral-600);
+}
+
+/* Antes tenían max-width: 860px, lo que dejaba estas tarjetas angostas
+   dentro de la página full-bleed nueva (feedback de Gonzalo: "todavía no
+   se adapta la tarjeta a la página completa") — ahora ocupan el ancho
+   completo disponible. */
+.oferta-detalle-pagina,
+.candidato-detalle-pagina {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Título fijo (sticky) al scrollear en la página de detalle de oferta
+   standalone (pedido de Gonzalo 2026-08-28) — esta página no compartía el
+   .section-header de las pestañas del panel, así que el título se perdía
+   al scrollear. Mismo criterio (sticky/tinte/bleed) que .section-header,
+   pero el bleed es -16px (no -24px) porque acá el padding a cancelar es
+   el de .oferta-card (16px), no el de .panel-content; el radio en las dos
+   esquinas de arriba evita que el tinte se salga del borde redondeado de
+   la tarjeta. */
+/* Envuelve el header (título/chips) y los botones de acción (Editar,
+   Pausar, etc.) en un solo bloque sticky (pedido de Gonzalo, 2026-09-17:
+   antes solo el título quedaba fijo al scrollear, los botones se perdían
+   scrolleando). El tinte/bleed/radio que antes tenía .oferta-card-header
+   directamente ahora va acá, para que cubra también los botones. */
+.oferta-detalle-pagina .oferta-detalle-header-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: -16px -16px 16px;
+  padding: 18px 16px 14px;
+  background: var(--blue-50);
+  border-bottom: 1px solid var(--blue-100);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.oferta-detalle-pagina .oferta-card-header {
+  /* Con 3 elementos en .oferta-card-header-badges (interesados, alcance,
+     estado) el grupo puede pesar más que el título en una tarjeta angosta
+     — sin flex-wrap el título se comprimía a un ancho mínimo y el texto
+     quedaba partido en 4-5 líneas (bug visto por Gonzalo). Con wrap, si no
+     entran los dos en la misma fila, el grupo de badges baja a una fila
+     propia en vez de aplastar el título. */
+  flex-wrap: wrap;
+  /* .oferta-card-header hereda align-items:flex-start, pero acá el título
+     es bastante más alto que los chips y quedaban corridos hacia arriba
+     (pedido de Gonzalo, 2026-09-17) — center los alinea con el título. */
+  align-items: center;
+}
+
+.oferta-detalle-pagina .oferta-card-header h4 {
+  color: var(--blue-900);
+  flex: 1 1 240px;
+}
+
+/* Dentro del bloque sticky, los botones ya no necesitan su propio margen/
+   línea divisoria (esa línea ahora la pone .oferta-detalle-header-sticky
+   en su propio borde inferior, una sola vez para todo el bloque). */
+.oferta-detalle-pagina .oferta-detalle-header-sticky .oferta-card-acciones {
+  margin-top: 14px;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+/* Prueba (2026-09-20): en el detalle de la oferta el encabezado completo deja
+   de ser sticky y, al salir de pantalla, lo reemplaza una barra fija con solo
+   el título y los botones Editar / Ver preselección a la derecha (donde
+   están los chips). El wrapper sticky mide 0 de alto y el contenido va
+   posicionado absoluto, así mostrarlo/ocultarlo no mueve nada del layout. */
+.oferta-detalle-pagina .oferta-detalle-header-sticky.oferta-detalle-header-estatico {
+  position: static;
+}
+
+/* Alto de la barra compacta: las franjas fijas de los bloques de rookees
+   (CandidatoPreview.css) se pegan debajo. Si cambia la barra, medirla y
+   ajustarlo (también en movil.css). */
+.detalle-empresa-pagina-completa {
+  --alto-barra-detalle: 53px;
+}
+
+.oferta-detalle-barra-compacta {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: 0;
+}
+
+.oferta-detalle-barra-compacta-contenido {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--blue-50);
+  border-bottom: 1px solid var(--blue-100);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  /* Entra/sale con un fundido y un pequeño deslizamiento desde arriba. La
+     visibilidad (para que oculta no sea clickeable ni enfocable) cambia al
+     final de la salida y al principio de la entrada. */
+  opacity: 0;
+  transform: translateY(-8px);
+  visibility: hidden;
+  transition: opacity var(--t-desplegar) ease, transform var(--t-desplegar) var(--t-curva), visibility 0s linear var(--t-desplegar);
+}
+
+.oferta-detalle-barra-compacta.visible .oferta-detalle-barra-compacta-contenido {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oferta-detalle-barra-compacta-contenido {
+    transition: none;
+  }
+}
+
+.oferta-detalle-barra-compacta-contenido h4 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--blue-900);
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oferta-detalle-barra-compacta-acciones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.oferta-candidatos-pagina {
+  margin-top: 24px;
+}
+
+.candidatos-pagina-titulo {
+  margin: 0 0 12px;
+}
+
+/* Limpiar filtros + Seleccionar, pegados a la derecha de la fila. */
+.filtro-acciones-derecha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.filtro-acciones-derecha .seleccion-modo-btn {
+  margin-left: 0;
+}
+
+/* "Seleccionar"/"Limpiar filtros"/"Seleccionar todos" usan el mismo botón
+   que "Ordenar" (2026-09-28, mismo tamaño en toda la fila). Estado activo
+   de "Cancelar selección", igual que .btn-activo. */
+.filtro-toggle-btn.filtro-toggle-btn-activo {
+  background: var(--blue-50);
+}
+
+/* Los filtros aplicados van en la misma fila, a la derecha del botón
+   "Filtros" (2026-09-20). */
+.filtro-chips.filtro-chips-en-fila {
+  flex: 1 1 0;
+  min-width: 0;
+  margin-top: 0;
+}
+
+/* "Ordenar" ahora está pegado a la derecha: su lista se abre hacia la
+   izquierda para no salirse de la pantalla. */
+.filtro-acciones-derecha .orden-lista {
+  left: auto;
+  right: 0;
+}
+
+.candidatos-preview-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.candidato-preview-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md, 8px);
+  box-shadow: var(--shadow-sm, none);
+  /* Más aire arriba del nombre y debajo de los chips (2026-09-20). */
+  padding: 18px 14px;
+  flex-wrap: wrap;
+}
+
+.candidato-preview-card.candidato-no-aplica {
+  border-left: 3px solid var(--neutral-300);
+  background: var(--neutral-50);
+}
+
+.candidato-preview-checkbox {
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+/* Entra y sale con transición (2026-11-05): fuera del modo selección mide 0
+   y el margen negativo anula el gap de la tarjeta, así no deja hueco. */
+.candidato-preview-card .candidato-preview-checkbox {
+  max-width: 0;
+  margin-right: -14px;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: max-width var(--t-entrada) var(--t-curva), margin-right var(--t-entrada) var(--t-curva),
+    opacity var(--t-entrada) ease;
+}
+
+.candidato-preview-card .candidato-preview-checkbox.visible {
+  max-width: 24px;
+  margin-right: 0;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .candidato-preview-card .candidato-preview-checkbox {
+    transition: none;
+  }
+}
+
+/* Grupo avatar + info: la foto tiene la altura del bloque de texto (nombre +
+   carrera + chips) y siempre es un círculo (pedido de Gonzalo, 2026-09-20).
+   El lado lo pone CandidatoPreview por style inline midiendo el bloque de
+   texto (con solo CSS, un ítem flex estirado no deriva su ancho de la
+   altura estirada, y la foto salía ovalada); 44px es el valor mientras no
+   se midió. */
+.candidato-preview-identidad {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.candidato-preview-avatar {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--blue-100, #dbeafe);
+  color: var(--blue-900);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.candidato-preview-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.candidato-preview-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.candidato-preview-info p {
+  margin: 0 0 2px;
+  font-size: 13px;
+  color: var(--neutral-900);
+}
+
+.candidato-preview-secundario {
+  color: var(--neutral-500) !important;
+}
+
+/* Carrera/universidad al lado del nombre, mismo renglón (pedido de
+   Gonzalo, 2026-09-17: antes iban en su propio <p> abajo del nombre) —
+   mismo formato que tenían ese <p> (13px, .candidato-preview-info p de
+   arriba), nada más que ahora conviven con el nombre dentro del mismo
+   <p className="candidato-nombre">, así que hace falta pisar a mano el
+   font-size/color que ese contenedor fuerza con !important. */
+/* 2026-09-20: vuelve a ir debajo del nombre (display:block), ahora con la
+   edad al final: "carrera · universidad · NN años". */
+.candidato-nombre-carrera {
+  display: block;
+  font-size: 12px !important;
+  font-weight: 400;
+  color: var(--neutral-600);
+  margin-top: 2px;
+}
+
+/* Nombre más grande, info en gris y más chica, chips más chicos (pedido de
+   Gonzalo, 2026-09-20). */
+
+.candidato-preview-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.candidato-preview-badges .stat-chip {
+  padding: 2px 8px;
+  font-size: 11px;
+  /* Flex para centrar en vertical el ícono, el texto y la fecha entre sí y
+     contra los chips sin ícono ("Le interesa"): con inline-block el ícono
+     de 16px agrandaba la línea y el texto quedaba más abajo. */
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1.4;
+}
+
+.candidato-preview-badges .stat-chip .icon-inline {
+  width: 12px;
+  height: 12px;
+  margin-right: 0;
+  vertical-align: baseline;
+}
+
+.candidato-preview-badges .stat-chip .stat-chip-separador {
+  margin: 0;
+}
+
+.candidato-preview-acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+/* Pedido de Gonzalo (2026-08-28): "Ver detalle de candidato" pasó de
+   .link-btn (texto suelto, sin borde) a .btn-secundario-outline (mismo
+   estilo que ya tenía "Agregar a shortlist"), y acá se centran los dos
+   y se les da el mismo ancho fijo — antes quedaban con anchos distintos
+   (cada uno se achicaba a su propio texto) y alineados a la izquierda. */
+.candidato-preview-acciones .btn-secundario-outline {
+  align-self: center;
+  width: 232px;
+}
+
+/* "Descartar" + "Agregar a preselección" van uno al lado del otro, ocupando
+   ENTRE LOS DOS el mismo ancho fijo de 172px que "Ver detalle de
+   candidato" de arriba (Ronda 54, 2026-09-17, pedido de Gonzalo) — la
+   regla de arriba (.candidato-preview-acciones .btn-secundario-outline)
+   les pondría 172px a cada uno por separado, así que acá se pisa a mano
+   con selectores más específicos, en orden después de esa regla. */
+.candidato-preview-acciones-par {
+  display: flex;
+  gap: 6px;
+  /* 232px (antes 172px, 2026-09-20): con la letra al mismo tamaño que
+     "Ver detalle de candidato" (12px), "Preseleccionar" necesita este
+     ancho. Igual que "Ver detalle de candidato" para que los dos renglones
+     queden alineados. Si queda un solo botón (ya descartado o
+     preseleccionado), ocupa todo el ancho. */
+  width: 232px;
+}
+
+.candidato-preview-acciones-par.candidato-preview-acciones-par .btn-secundario-outline {
+  width: auto;
+  flex: 1 1 0;
+  min-width: 0;
+  padding-left: 6px;
+  padding-right: 6px;
+  /* Mismo tamaño de letra que "Ver detalle de candidato" (.btn-chico). */
+  font-size: 12px;
+}
+
+/* Mismo tratamiento cromático "negativo" que .candidato-preview-card
+   (candidato-no-aplica) — un candidato descartado por la empresa se
+   atenúa con un borde rojo tenue en vez del gris neutro de "no aplica"
+   (Ronda 54, 2026-09-17). */
+.candidato-preview-card.candidato-descartado {
+  border-left: 3px solid var(--neutral-500);
+  background: var(--neutral-50);
+  opacity: 0.75;
+}
+
+/* Diferenciación visual entre "le interesa"/"no dijo nada"/"no le
+   interesa" (pedido de Gonzalo 2026-08-28) — mismo criterio cromático que
+   el resto del sistema (solo azul/neutro, sin verde/rojo): positivo se
+   destaca en azul (mismo tratamiento que .stat-chip-shortlist), neutro se
+   queda con el gris estándar de .stat-chip, negativo se atenúa (mismo
+   criterio que .candidato-preview-card.candidato-no-aplica). */
+.stat-chip-interes-positivo {
+  background: var(--blue-100);
+  border-color: var(--blue-500);
+  color: var(--blue-900);
+  font-weight: 700;
+}
+
+.stat-chip-interes-neutro {
+  background: var(--neutral-100);
+  border-color: var(--neutral-200);
+  color: var(--neutral-600);
+}
+
+.stat-chip-interes-negativo {
+  background: var(--neutral-50);
+  border-color: var(--neutral-200);
+  color: var(--neutral-500);
+}
+
+/* ============================================================
+   Auditoría de diseño panel empresa (2026-08-27) — ver
+   claude/rediseno-panel-empresa-auditoria-2026-08-27.md
+   ============================================================ */
+
+/* Sub-secciones con header, dentro de una grilla .perfil-grid más grande
+   (DetalleOfertaEmpresa.js, DetalleCandidatoEmpresa.js) — reemplaza la
+   tira plana de 20 campos "Label: valor" seguidos. */
+.detalle-seccion {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--neutral-200);
+}
+
+/* La primera .detalle-seccion después del bloque sticky de header+acciones
+   no necesita su propia línea divisoria — ese bloque ya termina con un
+   border-bottom, así que las dos juntas se veían como dos separadores con
+   un hueco vacío en el medio (pedido de Gonzalo, 2026-09-17). */
+.oferta-detalle-header-sticky + .detalle-seccion {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* Primera sección de "Perfil de la Empresa" (pedido de Gonzalo 2026-09-18):
+   viene justo después del header de logo+nombre, sin ningún otro elemento
+   con su propio margen/borde arriba — el margin-top de 28px de
+   .detalle-seccion de base sumaba un aire de más ahí. La línea divisoria en
+   sí se mantiene (separa el header del resto, como el resto de secciones). */
+.perfil-empresa-primera-seccion {
+  margin-top: 0;
+}
+
+.detalle-seccion-titulo {
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--blue-900);
+  margin-bottom: 16px;
+}
+
+/* La regla de acá arriba (2026-09-18, "Ver detalle" de una oferta) escopeaba
+   .perfil-label a var(--neutral-600) solo en esta pantalla por contraste —
+   quedó de baja el mismo día: .perfil-label pasó a var(--neutral-600) en la
+   base (pedido de Gonzalo: "mismo tono de gris que Publicar Oferta" en toda
+   la plataforma), así que ya no hace falta el override puntual acá. */
+
+/* Modificador de .perfil-item para un campo de texto largo que debe ocupar
+   las 2 columnas de .perfil-grid en vez de compartir fila. */
+.perfil-item-full {
+  grid-column: 1 / -1;
+}
+
+/* Fila de varios .perfil-item chicos juntos en una sola línea, ocupando las
+   2 columnas de .perfil-grid (ej: franja horaria/duración/fecha de inicio
+   en "Condiciones" del detalle de oferta, pedido de Gonzalo 2026-09-17) —
+   si no entran los tres en el ancho disponible, bajan de línea con wrap en
+   vez de comprimirse. */
+.perfil-fila {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.perfil-fila .perfil-item {
+  flex: 1 1 160px;
+}
+
+.perfil-item-full:not(.perfil-grid .perfil-item-full) {
+  margin-bottom: 16px;
+}
+
+.candidato-motivo-descarte-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--neutral-700);
+  background: var(--neutral-100);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+}
+
+.matcheabilidad-explicacion-lista {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 14px;
+  color: var(--neutral-900);
+}
+
+.matcheabilidad-explicacion-lista li {
+  margin-bottom: 4px;
+}
+
+/* Desglose de matcheabilidad por criterio (2026-09-28): a la izquierda
+   nombre, puntaje, barra y peso; a la derecha la justificación. */
+.match-desglose {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.match-criterio {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--neutral-200);
+}
+
+.match-criterio:first-child {
+  padding-top: 4px;
+}
+
+.match-criterio-resumen {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.match-criterio-nombre {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--neutral-900);
+}
+
+.match-criterio-score {
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.match-criterio-score strong {
+  font-size: 18px;
+  color: var(--blue-900);
+}
+
+.match-criterio-barra {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--neutral-200);
+  overflow: hidden;
+}
+
+.match-criterio-barra span {
+  display: block;
+  height: 100%;
+  background: var(--marca-700);
+  border-radius: 3px;
+}
+
+.match-criterio-peso {
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+
+.match-desglose .match-criterio-texto {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--neutral-900);
+}
+
+/* Criterio que no entra en la cuenta: atenuado, y la nota en gris. */
+.match-criterio-sin-puntaje .match-criterio-nombre,
+.match-criterio-sin-puntaje .match-criterio-texto {
+  color: var(--neutral-600);
+}
+
+.match-desglose .match-desglose-cuenta {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.match-desglose-cuenta strong {
+  color: var(--neutral-900);
+}
+
+@media (max-width: 640px) {
+  .match-criterio {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
+/* Formulario "Publicar oferta" dividido en 4 secciones (auditoría
+   2026-08-27, punto 4) — antes era una sola columna larga sin quiebre
+   visual. Comparte camposOferta() con el form de edición, así que el
+   mismo quiebre aplica ahí también (consistencia, no se duplicó el form). */
+/* Ronda 10 (Gonzalo — "que sea más coherente con la tarjeta que se ve
+   después en Mis Ofertas"): antes esta sección tenía su propia escala más
+   chica y comprimida (14px, separación entre secciones de solo 24px) —
+   ahora usa los mismos números que .detalle-seccion/.detalle-seccion-titulo
+   (la vista de "Ver detalle" de una oferta ya publicada, mismo patrón que
+   "Perfil de la Empresa"), para que crear/editar una oferta y verla
+   después se sientan la misma pantalla. El truco del margin-bottom
+   negativo en el título sigue haciendo falta porque acá los campos se
+   separan con flex+gap (20px) en vez de márgenes sueltos como en
+   .detalle-seccion — sin el ajuste, el título quedaría a 36px del primer
+   campo (20 de gap + 16 del propio título) en vez de los 16px reales que
+   tiene .detalle-seccion-titulo. */
+.form-seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Ronda 2026-09-15 (Gonzalo, "mismo formato que el formulario de registro
+   de alumno"): mismo tratamiento que .registro-seccion-titulo en
+   Registro.css (20px, azul-900, separador arriba) en vez del h3 16px de
+   antes — el separador se mueve del wrapper .form-seccion (que antes lo
+   traía él mismo, con su propio padding/margin) al título, así una sola
+   regla concentra tamaño + separador, igual que en Registro.css. */
+.form-seccion-titulo {
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--blue-900);
+  margin: 8px 0 4px;
+  padding-top: 20px;
+  border-top: 1px solid var(--neutral-300);
+}
+
+.form-seccion:first-child .form-seccion-titulo {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.form-seccion-titulo::before {
+  counter-increment: form-seccion;
+  content: counter(form-seccion) ". ";
+}
+
+/* Títulos de campo en mayúscula/gris/chico, igual que
+   ".registro-alumno .form-group > label:not(.checkbox-option)" en
+   Registro.css — reemplaza acá al label bold negro 13px que traía
+   ".form-group label" (regla genérica compartida con el resto de los
+   formularios del panel empresa, que se deja sin tocar). Scopeado a
+   .oferta-form porque esa es la única clase que envuelve el formulario de
+   creación/edición de oferta (ver camposOferta en PanelEmpresa.js) sin
+   pisar Perfil de la Empresa u otros formularios que reusan .form-group. */
+.oferta-form .form-group > label:not(.checkbox-option) {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--neutral-900);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.crear-oferta-acciones {
+  display: flex;
+  gap: 16px;
+}
+
+/* Barras de solo lectura para los pesos de matcheabilidad (auditoría
+   2026-08-27, punto 7) — misma idea de "barra + número" que los sliders
+   del formulario de creación, pero sin el control interactivo ni la caja
+   celeste de fondo (eso achicaba todo y lo centraba raro). Clases propias
+   en vez de reusar .pesos-sliders/.peso-slider-row para no heredar ese
+   tratamiento. */
+.pesos-lectura-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.pesos-lectura-fila {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) 1fr 30px;
+  align-items: center;
+  gap: 12px;
+}
+
+.pesos-lectura-label {
+  font-size: 13px;
+  color: var(--neutral-900);
+}
+
+.pesos-lectura-valor {
+  font-family: 'Red Hat Mono', source-code-pro, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue-900);
+  text-align: right;
+}
+
+/* Barra genérica reusada por los pesos de matcheabilidad (arriba) y por
+   las estadísticas de descarte (abajo). */
+.peso-barra-track {
+  flex: 1;
+  height: 8px;
+  background: var(--neutral-200);
+  border-radius: var(--radius-pill, 999px);
+  overflow: hidden;
+}
+
+.peso-barra-fill {
+  height: 100%;
+  background: var(--blue-500);
+  border-radius: var(--radius-pill, 999px);
+}
+
+/* "Inicio" (dashboard de la empresa). Rediseño 2026-09-19 (pedido de Gonzalo:
+   flujo lógico, tarjetas de igual forma/tamaño, menos aclaraciones, sin
+   elementos pegoteados). Estructura: fila de KPIs + secciones con título,
+   cada una con una grilla de 2 columnas de tarjetas idénticas (mismo padding,
+   mismo esqueleto título/subtítulo/cuerpo, mismo alto mínimo). Reemplaza el
+   layout tipo "masonry" en columnas de la versión anterior, que dejaba
+   tarjetas de alturas y anchos distintos. */
+.inicio-section {
+  padding: 0 0 40px;
+}
+
+/* Fila superior: tarjeta "Resumen" a la izquierda, "Requiere tu atención"
+   (más angosta) a la derecha, misma altura (el grid las estira). */
+.inicio-top {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .inicio-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.inicio-resumen {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin: auto 0;
+}
+
+.inicio-dato {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.inicio-dato-etiqueta {
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+
+.inicio-dato-valor {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  font-family: 'Red Hat Mono', source-code-pro, Menlo, Monaco, Consolas, monospace;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--blue-900);
+}
+
+.inicio-dato-detalle {
+  font-size: 12px;
+  color: var(--neutral-500);
+}
+
+.inicio-seccion {
+  margin-top: 40px;
+}
+
+.inicio-seccion-titulo {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--neutral-600);
+}
+
+.inicio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .inicio-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Tarjeta base (también la usan los KPIs y la de "atención"). */
+.inicio-card {
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-xl);
+  padding: 22px 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.inicio-grid > .inicio-card {
+  min-height: 260px;
+}
+
+/* "Tus candidatos": a la izquierda dos tarjetas apiladas (mismo alto total
+   que la de la derecha; si la derecha es más baja, la izquierda manda y la
+   derecha se estira). */
+.inicio-candidatos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.inicio-columna {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.inicio-columna > .inicio-card {
+  flex: 1;
+}
+
+.inicio-grid-despues {
+  margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+  .inicio-candidatos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.inicio-card-cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inicio-card-titulo {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--blue-900);
+}
+
+.inicio-card-subtitulo {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--neutral-600);
+}
+
+.inicio-card-cuerpo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.inicio-card-vacio {
+  margin: auto 0;
+  padding: 12px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--neutral-500);
+}
+
+/* Torta/donut (TortaChart): anillo por conic-gradient con un círculo blanco
+   en el centro + leyenda con el número real de cada categoría al lado. */
+.inicio-torta-row {
+  display: flex;
+  align-items: center;
+  gap: 20px 36px;
+  /* Sin wrap: la disposición (leyenda al costado en 1 o 2 columnas, o
+     debajo) la decide useTortaAdaptativa según el ancho disponible. */
+  flex-wrap: nowrap;
+  margin: auto 0;
+  /* Anclada a la izquierda con un margen proporcional al ancho de la tarjeta
+     (el % de un padding se calcula sobre el contenedor), no centrada: el
+     ancho de la leyenda cambia de una torta a otra (1 o 2 columnas, nombres
+     más o menos largos), y centrando cada una la torta terminaría en un
+     lugar distinto en cada tarjeta. Así la torta y la primera columna de la
+     leyenda quedan siempre en el mismo lugar, y el margen deja el caso más
+     ancho (2 columnas) aproximadamente centrado. */
+  padding-left: 8%;
+}
+
+/* Leyenda debajo del gráfico (solo si ni con el gráfico achicado entra al
+   costado): todo centrado. */
+.inicio-torta-row.inicio-torta-row-apilado {
+  flex-direction: column;
+  align-items: center;
+  padding-left: 0;
+  row-gap: 16px;
+}
+
+.inicio-torta {
+  position: relative;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.inicio-torta-svg {
+  position: absolute;
+  inset: 0;
+}
+
+/* Cada sector tiene su tooltip nativo (<title>); al pasar el mouse se
+   atenúa apenas para marcar cuál es. */
+.inicio-torta-sector:hover {
+  opacity: 0.8;
+}
+
+.inicio-torta-centro {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--neutral-0);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inicio-torta-centro-valor {
+  font-family: 'Red Hat Mono', source-code-pro, Menlo, Monaco, Consolas, monospace;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--blue-900);
+}
+
+/* Leyenda: cada columna es una grilla de 2 columnas (nombre | valor) con
+   un espacio chico entre ellas. Con muchas opciones son dos grupos de estas
+   (nombre | valor | nombre | valor). */
+.inicio-torta-leyenda {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 12px 40px;
+  min-width: 0;
+}
+
+.inicio-torta-leyenda-col {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  column-gap: 12px;
+  row-gap: 10px;
+  align-items: center;
+}
+
+.inicio-torta-leyenda-item {
+  display: contents;
+}
+
+.inicio-torta-leyenda-nombre {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--neutral-700);
+}
+
+.inicio-torta-leyenda-punto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.inicio-torta-leyenda-valor {
+  font-family: 'Red Hat Mono', source-code-pro, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue-900);
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* Barras verticales apiladas (carreras / universidades). Reusa los ejes,
+   la grilla y los títulos de .histograma-*; acá cada columna es una
+   categoría y cada barra se divide en sub-zonas por respuesta del alumno. */
+.barras-apiladas-cuerpo {
+  display: flex;
+  gap: 8px;
+  padding-top: 18px;
+}
+
+/* Variante que rellena el alto disponible de la tarjeta (el gráfico crece,
+   con un mínimo igual al alto fijo de siempre). */
+.barras-apiladas-expandible {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.barras-apiladas-expandible .barras-apiladas-cuerpo {
+  flex: 1;
+  min-height: 188px;
+}
+
+.barras-apiladas-expandible .histograma-eje-y,
+.barras-apiladas-expandible .histograma-area {
+  height: auto;
+}
+
+.barras-apiladas-col {
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 4px;
+  box-sizing: border-box;
+}
+
+.barras-apiladas-total {
+  flex: none;
+  margin-bottom: 3px;
+  font-family: 'Red Hat Mono', source-code-pro, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--neutral-700);
+}
+
+.barras-apiladas-barra {
+  flex: none;
+  width: 100%;
+  max-width: 56px;
+  display: flex;
+  flex-direction: column-reverse;
+  overflow: hidden;
+  border-radius: 4px 4px 0 0;
+}
+
+.barras-apiladas-seg {
+  min-height: 0;
+}
+
+/* Separación de 1.5px entre sub-zonas (la de arriba se dibuja sobre la de
+   abajo por column-reverse). */
+.barras-apiladas-seg + .barras-apiladas-seg {
+  border-bottom: 1.5px solid #fff;
+}
+
+.barras-apiladas-etiquetas {
+  display: flex;
+  margin: 8px 0 0 32px;
+}
+
+.barras-apiladas-etiquetas span {
+  flex: 1;
+  min-width: 0;
+  padding: 0 4px;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--neutral-700);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+
+.barras-apiladas-leyenda {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 12px;
+  color: var(--neutral-700);
+}
+
+.barras-apiladas-leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.barras-apiladas-leyenda-punto {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+/* Lista de "Requiere tu atención": se ven exactamente dos ofertas a la vez
+   (alto fijo por oferta) y el resto con scroll, con la barra separada de las
+   tarjetas. */
+.inicio-top {
+  --alerta-item-alto: 64px;
+  --alerta-separacion: 10px;
+}
+
+.inicio-alerta-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0 16px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--alerta-separacion);
+  max-height: calc(var(--alerta-item-alto) * 2 + var(--alerta-separacion));
+  overflow-y: auto;
+}
+
+.inicio-alerta-item {
+  flex: none;
+  height: var(--alerta-item-alto);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 14px;
+  background: var(--neutral-50);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-sm);
+}
+
+/* .btn-secundario-outline trae align-self: flex-start, que lo dejaba pegado
+   arriba en vez de centrado en la fila. */
+.inicio-alerta-item .btn-secundario-outline {
+  align-self: center;
+  flex-shrink: 0;
+}
+
+.inicio-alerta-texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.inicio-alerta-texto strong {
+  font-size: 13px;
+  color: var(--neutral-900);
+}
+
+.inicio-alerta-texto p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+
+/* Asignación estímulo (mercado / rubro): promedios y comparación arriba,
+   histograma abajo. Barras de un solo tono (magnitud), grilla apenas
+   visible, y una línea vertical por promedio: punteada gris para el
+   mercado/rubro, sólida azul oscuro para la empresa. */
+.inicio-asignaciones {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.inicio-asignaciones-resumen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.inicio-asignaciones-dato {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inicio-asignaciones-etiqueta {
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+
+.inicio-asignaciones-valor {
+  font-family: 'Red Hat Mono', source-code-pro, Menlo, Monaco, Consolas, monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--blue-900);
+}
+
+.inicio-asignaciones-comparacion {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--neutral-900);
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  border-radius: var(--radius-sm);
+}
+
+/* Por encima del promedio: verde. Por debajo: rojo. */
+.inicio-asignaciones-comparacion-arriba {
+  color: #14532d;
+  background: #e6f4ea;
+  border-color: #a8d5b5;
+}
+
+.inicio-asignaciones-comparacion-abajo {
+  color: #7f1d1d;
+  background: #fdeaea;
+  border-color: #f0b4b4;
+}
+
+.histograma-titulo-y,
+.histograma-titulo-x {
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+
+.histograma-titulo-y {
+  margin-bottom: 10px;
+}
+
+.histograma-titulo-x {
+  text-align: center;
+  margin-top: 6px;
+}
+
+.histograma-cuerpo {
+  display: flex;
+  gap: 8px;
+}
+
+.histograma-eje-y {
+  position: relative;
+  width: 24px;
+  height: 170px;
+  flex-shrink: 0;
+}
+
+.histograma-eje-y span {
+  position: absolute;
+  right: 0;
+  transform: translateY(50%);
+  font-size: 11px;
+  color: var(--neutral-600);
+  font-family: 'Red Hat Mono', source-code-pro, Menlo, Monaco, Consolas, monospace;
+}
+
+.histograma-area {
+  position: relative;
+  flex: 1;
+  height: 170px;
+  border-bottom: 1px solid var(--neutral-300);
+}
+
+.histograma-grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px solid var(--neutral-200);
+}
+
+.histograma-barras {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* El "espacio" entre barras es un margen dentro de cada columna (no un gap
+   del flex) para que todas las columnas midan exacto lo mismo y las líneas de
+   promedio, posicionadas en %, caigan en el lugar correcto. */
+.histograma-barra-col {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 1px;
+  box-sizing: border-box;
+}
+
+.histograma-barra {
+  width: 100%;
+  background: var(--blue-500);
+  border-radius: 4px 4px 0 0;
+}
+
+.histograma-barra-col:hover .histograma-barra {
+  background: var(--marca-700);
+}
+
+.histograma-marcador {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  pointer-events: none;
+}
+
+.histograma-marcador-referencia {
+  border-left: 2px dashed var(--neutral-700);
+}
+
+.histograma-marcador-empresa {
+  border-left: 2px solid var(--blue-950);
+}
+
+.histograma-eje-x {
+  position: relative;
+  height: 18px;
+  margin: 8px 0 0 32px;
+}
+
+.histograma-eje-x span {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--neutral-600);
+  white-space: nowrap;
+}
+
+.histograma-leyenda {
+  list-style: none;
+  margin: 12px 0 0 32px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 12px;
+  color: var(--neutral-700);
+}
+
+.histograma-leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Muestra de la línea en la leyenda: mismo trazo que en el gráfico, pero en
+   horizontal (los .histograma-marcador-* usan border-left). */
+.histograma-leyenda-linea {
+  display: inline-block;
+  width: 20px;
+  height: 0;
+  border-left: 0;
+}
+
+.histograma-leyenda-linea.histograma-marcador-referencia {
+  border-top: 2px dashed var(--neutral-700);
+}
+
+.histograma-leyenda-linea.histograma-marcador-empresa {
+  border-top: 2px solid var(--blue-950);
+}
+
+/* Contenedor del "mensaje predeterminado" en Mensajes (auditoría
+   2026-08-27, punto 7) — lo separa visualmente de la lista de
+   conversaciones, que antes quedaba pegada sin ningún quiebre. */
+.mensaje-predeterminado-widget {
+  background: var(--neutral-50);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+/* Logo de la empresa en "Perfil de la Empresa" (auditoría 2026-08-27,
+   pedido de Gonzalo) — mismo patrón visual que la foto de perfil del
+   alumno en PanelAlumno.css (.mi-cv-foto-row/.editar-perfil-foto-preview/
+   .cv-upload-btn), replicado acá porque PanelEmpresa.js no importa
+   PanelAlumno.css. */
+.mi-cv-foto-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-100);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.editar-perfil-foto-preview {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.perfil-logo-placeholder {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--blue-50);
+  color: var(--blue-900);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.cv-upload-btn {
+  /* Forma, tamaño y colores: botones.css. */
+  margin-top: 8px;
+}
+
+/* ============================================================
+   Detalle de candidato (DetalleCandidatoEmpresa.js) — 2026-09-19, pedido de
+   Gonzalo: mismo esqueleto que el detalle de oferta (bloque fijo arriba +
+   secciones numeradas .detalle-seccion) con el contenido del perfil del
+   alumno. Todo scopeado a .candidato-detalle-pagina: PanelAlumno.css define
+   las mismas .resumen-* con otros márgenes y ".oferta-card p" pisa a los <p>
+   de esas clases (CSS sin scoping entre paneles, ver CLAUDE.md).
+   ============================================================ */
+.candidato-perfil-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.candidato-detalle-pagina .candidato-avatar-grande {
+  width: 56px;
+  height: 56px;
+  font-size: 18px;
+  /* El encabezado es --blue-50, el mismo celeste del círculo: sin esto las
+     iniciales quedaban sueltas (2026-11-24). */
+  background: var(--neutral-0);
+  border: 1px solid var(--blue-100);
+}
+
+.candidato-detalle-pagina .candidato-perfil-nombre {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.candidato-perfil-edad {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--neutral-600);
+}
+
+.candidato-detalle-pagina .candidato-perfil-header .candidato-info-basica p {
+  margin: 0 0 2px;
+}
+
+/* Cuándo aplicó a la búsqueda (2026-11-19), debajo de carrera y universidad. */
+.candidato-detalle-pagina .candidato-perfil-header .candidato-info-basica .candidato-aplico-fecha {
+  font-size: 13px;
+  color: var(--neutral-500);
+}
+
+.candidato-perfil-badges {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.candidato-perfil-badges .badge {
+  margin-bottom: 0;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.candidato-avisos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.candidato-detalle-pagina .candidato-avisos p {
+  margin: 0;
+}
+
+/* "Ofertas a las que aplica" (2026-09-21, pedido de Gonzalo — segunda
+   vuelta: fuera de la tarjeta del candidato, no una sexta sección adentro):
+   una tarjeta de ancho completo por oferta, apiladas una abajo de la otra
+   (no grilla). Cada tarjeta reusa `.oferta-card` para el look "borde fino
+   sin sombra" ya establecido (fondo blanco + padding + borde — ver la
+   definición de `.oferta-card` más arriba), esta clase solo agrega el
+   layout interno. */
+/* Título de las tarjetas fuera del chat (2026-11-05). */
+.ofertas-aplica-encabezado {
+  margin-top: 24px;
+}
+
+.ofertas-aplica-encabezado .detalle-seccion-titulo {
+  margin: 0 0 2px;
+}
+
+.ofertas-aplica-encabezado p {
+  margin: 0;
+  color: var(--neutral-700);
+  font-size: 13px;
+}
+
+.ofertas-aplica-encabezado + .ofertas-aplica-lista {
+  margin-top: 12px;
+}
+
+.ofertas-aplica-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+  width: 100%;
+}
+
+/* Mismo layout en fila que .candidato-preview-card (CandidatoPreview.js):
+   identidad (acá logo + título) a la izquierda, gauge de matcheabilidad al
+   medio, y los botones apilados a la derecha (.candidato-preview-acciones/
+   -par, reusadas tal cual — pedido de Gonzalo 2026-09-21: "similar a como
+   se ven en el preview de cada candidato"). */
+.oferta-aplica-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.oferta-aplica-card-identidad {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+/* Logo más grande (pedido de Gonzalo 2026-09-22: "el tamaño del título lo
+   agrandaría también un poco, y con él el logo") — antes 36px, a tono con
+   .oferta-aplica-card-titulo de acá abajo. */
+.oferta-aplica-card-logo {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: var(--radius-circle);
+  background: var(--blue-50);
+  color: var(--blue-950);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  overflow: hidden;
+}
+
+.oferta-aplica-card-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Info de la oferta: título arriba, chip de estado (con "xx/yy
+   preseleccionados" adentro, mismo patrón que .badge-estado-fecha en "Mis
+   Ofertas": "Activa | 27/08/2026") debajo. El gauge de matcheabilidad NO va
+   acá — pedido de Gonzalo 2026-09-22 (última vuelta): "el gauge... quiero
+   que volvamos a ponerlo a la derecha, pegado a los botones" — es hijo
+   directo de .oferta-aplica-card, entre la identidad y
+   .candidato-preview-acciones (ver más abajo). */
+.oferta-aplica-card-info {
+  display: flex;
+  flex-direction: column;
+  /* align-items:flex-start (pedido de Gonzalo 2026-09-22: "no quiero que
+     los chips tengan el mismo largo que el título, sino el largo justo
+     para que le entre todo su texto") — sin esto, el stretch por default
+     de un flex column hace que el chip ocupe el ancho completo del
+     título/columna en vez de encogerse a su contenido. gap más chico
+     (2px, antes 6px) por el mismo pedido: "reducí el espacio entre título
+     y chip". */
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.oferta-aplica-card-titulo {
+  margin: 0;
+  font-size: 17px;
+  color: var(--neutral-900);
+}
+
+/* El gauge completo (ver .match-gauge más arriba) mide 56px de contenedor
+   con un svg de 64px adentro, pensado para el header grande del detalle —
+   acá, pegado a los botones de la derecha, se reduce al mismo tamaño (52px)
+   que usa el propio MatchGauge de CandidatoPreview.js. */
+.oferta-aplica-card > .match-gauge {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+}
+
+.oferta-aplica-card > .match-gauge svg {
+  width: 52px;
+  height: 52px;
+}
+
+.candidato-detalle-pagina .candidato-texto-libre {
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.candidato-detalle-pagina .resumen-entrada-seccion {
+  margin-bottom: 16px;
+}
+
+.candidato-detalle-pagina .resumen-entrada-encabezado,
+.candidato-detalle-pagina .resumen-entrada-descripcion {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--neutral-700);
+}
+
+.candidato-detalle-pagina .resumen-entrada-descripcion {
+  margin-top: 2px;
+  font-size: 13px;
+}
+
+.candidato-detalle-pagina .resumen-entrada-vacio {
+  margin: 2px 0 0;
+  color: var(--neutral-500);
+}
+
+.candidato-detalle-pagina .certificados-lista {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Texto del detalle de candidato en el mismo negro que la justificación de
+   matcheabilidad (pedido de Gonzalo, 2026-09-19, "probemos"): todo menos los
+   títulos de sección (h3.detalle-seccion-titulo, que siguen azules), los
+   links, el badge de verificación y los avisos de color (.candidato-avisos).
+   Especificidad alta a propósito para ganarle a ".oferta-card p" (que pinta
+   de gris) sin importar el orden de los CSS en el bundle. */
+.oferta-card.candidato-detalle-pagina :is(p, span, li, h4, strong, .perfil-label, .perfil-value):not(.badge, .btn-contador, .candidato-avisos *) {
+  color: var(--neutral-900);
+}
+
+/* CV: nombre del archivo + botones Ver / Descargar en una fila. */
+.candidato-cv-fila {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+/* --- Planes de empresa (2026-10-28, ver app/services/planes.py) ---------- */
+/* Funciones premium en plan tradicional: se ven igual que siempre (no en
+   gris) pero bloqueadas — sin interacción, cursor "prohibido" y candado
+   (pedido de Gonzalo 2026-10-28: que se vea que existen). */
+.bloque-premium-bloqueado {
+  position: relative;
+  cursor: not-allowed;
+  user-select: none;
+}
+
+.bloque-premium-bloqueado > *,
+.bloque-premium-bloqueado input {
+  pointer-events: none;
+}
+
+/* Los range deshabilitados mantienen el color normal (el navegador los
+   pinta de gris por default). */
+.bloque-premium-bloqueado input[type="range"]:disabled {
+  accent-color: var(--blue-700);
+  opacity: 1;
+}
+
+button.bloque-premium-bloqueado:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* Gauge de matcheabilidad bloqueado: candado en lugar del porcentaje. */
+.match-gauge-bloqueado {
+  position: relative;
+  display: inline-flex;
+  cursor: not-allowed;
+}
+
+.match-gauge-bloqueado .match-gauge-value {
+  visibility: hidden;
+}
+
+.match-gauge-candado {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--blue-700);
+  stroke-width: 1.8;
+}
+
+/* Cartel grande de "función premium" sobre una parte del contenido real
+   (BloqueoPremium.js): el contenido se ve recortado alrededor del cartel,
+   sin poder usarlo ni scrollearlo. */
+.bloqueo-premium {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.bloqueo-premium-fondo {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Velo que se va cerrando hacia abajo, para que solo se lea una parte. */
+.bloqueo-premium::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.55) 55%, rgba(255, 255, 255, 0.95) 100%);
+  pointer-events: none;
+}
+
+:root[data-tema="oscuro"] .bloqueo-premium::after {
+  background: linear-gradient(to bottom, rgba(10, 24, 41, 0.15) 0%, rgba(10, 24, 41, 0.55) 55%, rgba(10, 24, 41, 0.95) 100%);
+}
+
+.bloqueo-premium-cartel {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(460px, calc(100% - 32px));
+  padding: 28px 28px 24px;
+  border: 1px solid var(--blue-100);
+  border-radius: var(--radius-md);
+  background: var(--neutral-0);
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.18);
+  text-align: center;
+}
+
+.bloqueo-premium-solo {
+  padding: 40px 0;
+}
+
+.bloqueo-premium-solo::after {
+  display: none;
+}
+
+.bloqueo-premium-solo .bloqueo-premium-cartel {
+  position: static;
+  transform: none;
+  margin: 0 auto;
+}
+
+.bloqueo-premium-candado {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 10px;
+  fill: none;
+  stroke: var(--blue-900);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.bloqueo-premium-cartel h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: var(--blue-950);
+}
+
+.bloqueo-premium-cartel p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--neutral-700);
+}
+
+.bloqueo-premium-compacto .bloqueo-premium-cartel {
+  padding: 20px;
+}
+
+.bloqueo-premium-compacto .bloqueo-premium-candado {
+  width: 40px;
+  height: 40px;
+}
+
+.bloqueo-premium-compacto .bloqueo-premium-cartel h3 {
+  font-size: 17px;
+}
+
+/* Pantalla "Plan premium" (tab=plan). */
+.plan-actual {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  color: var(--neutral-900);
+}
+
+.plan-comparacion {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .plan-comparacion {
+    grid-template-columns: 1fr;
+  }
+}
+
+.plan-columna {
+  padding: 20px;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  background: var(--neutral-0);
+}
+
+.plan-columna-destacada {
+  border-color: var(--blue-500);
+}
+
+.plan-columna h3 {
+  margin: 0 0 4px;
+  color: var(--blue-900);
+}
+
+.plan-columna ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: var(--neutral-900);
+  line-height: 1.6;
+}
+
+.plan-precio {
+  margin: 0;
+  color: var(--neutral-600);
+}
+
+.plan-nota {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--neutral-600);
+}
+
+.bloque-premium-etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neutral-700);
+}
+
+.badge-plan-premium {
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  color: var(--blue-900);
+}
+
+.badge-plan-tradicional {
+  background: var(--neutral-100);
+  border: 1px solid var(--neutral-300);
+  color: var(--neutral-700);
+}
+
+/* Aviso de restricción de una facultad, arriba de todas las pestañas. */
+.aviso-plan-restringido {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--blue-100);
+  border-radius: var(--radius-sm);
+  background: var(--blue-50);
+  color: var(--neutral-900);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.aviso-plan-restringido .icon-inline {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--blue-700);
+}
+
+/* Una grilla de comparación con el mercado por tipo de puesto (Ronda 65). */
+.inicio-grid-mercado + .inicio-grid-mercado {
+  margin-top: 20px;
+}
+
+/* Días presencial / remoto debajo de "Modalidad" cuando es híbrida (Ronda 65). */
+.select-esquema-hibrido {
+  margin-top: 8px;
+}
+
+/* Anti-ghosting (Ronda 74) */
+.perfil-dato-bloqueado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--neutral-500);
+}
+.cierre-opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  text-align: left;
+}
+.cierre-rookees {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-sm);
+}
+.estado-busqueda-bloque {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 8px 0 16px;
+}
+
+/* Detalle de búsqueda en pestañas (2026-11-07): la tarjeta de arriba queda
+   solo con el encabezado (título, datos, números, preselección) y el
+   contenido de cada pestaña va debajo. */
+.oferta-detalle-pagina.oferta-detalle-encabezado {
+  padding-bottom: 0;
+}
+
+.oferta-detalle-pagina.oferta-detalle-encabezado .oferta-detalle-header-sticky {
+  margin-bottom: 0;
+  border-bottom: none;
+  border-radius: var(--radius-sm);
+}
+
+.oferta-detalle-secciones > .detalle-seccion:first-child {
+  margin-top: 0;
+}
+
+/* Encabezado del detalle (2026-11-23, boceto
+   https://claude.ai/artifact/Q9mW1reapfqCs8ggqcze9y): el recorrido como fila de
+   contadores que llevan a su pestaña o bloque, y lo pendiente en una línea. */
+.detalle-contadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin: 14px 0 4px;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-sm);
+  background: var(--neutral-0);
+  overflow: hidden;
+}
+.detalle-contador {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 0;
+  border-left: 1px solid var(--neutral-200);
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+}
+.detalle-contador:first-child { border-left: 0; }
+.detalle-contador-link {
+  cursor: pointer;
+  transition: background-color var(--t-estado) var(--t-curva);
+}
+.detalle-contador-link:hover { background: var(--blue-50); }
+.detalle-contador-link:focus-visible { outline: 2px solid var(--marca-700); outline-offset: -2px; }
+.detalle-contador-valor {
+  font-size: 22px;
+  line-height: 1.15;
+  color: var(--blue-900);
+  font-variant-numeric: tabular-nums;
+}
+.detalle-contador-texto {
+  font-size: 13px;
+  color: var(--neutral-500);
+}
+.detalle-pendiente-linea {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 12px;
+  padding: 12px 0 4px;
+  border-top: 1px solid var(--neutral-200);
+  font-size: 14px;
+  color: var(--neutral-700);
+}
+.detalle-pendiente-linea strong { color: var(--neutral-900); }
+.detalle-pendiente-linea span:nth-child(2) { flex: 1; min-width: 220px; }
+.detalle-pendiente-punto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue-500);
+  flex: none;
+}
+.cb-seccion[data-paso] {
+  /* "Editar" de la pestaña Búsqueda baja hasta la sección: que no quede
+     debajo de la barra fija con el título de la búsqueda. */
+  scroll-margin-top: 96px;
+}
+@media (max-width: 768px) {
+  .detalle-contadores { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+  .detalle-contador { padding: 8px; min-width: 0; }
+  .detalle-contador-texto { font-size: 12px; overflow-wrap: anywhere; }
+}
+.detalle-pestanas-fila {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 20px 0 16px;
+  border-bottom: 1px solid var(--neutral-200);
+}
+.detalle-pestanas-fila > .pestanas-internas {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  border-bottom: none;
+}
+.detalle-pestanas-fila > .filtro-caracteristicas {
+  flex: none;
+  margin: 0 0 0 auto;
+}
+.detalle-pestanas-fila .busquedas-controles { margin-bottom: 0; }
+.detalle-pestana-explicacion {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--neutral-500);
+}
+
+/* Borrador de "Nueva Búsqueda" (2026-11-07). */
+.aviso-borrador {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--blue-100);
+  border-radius: var(--radius-sm);
+  background: var(--blue-50);
+  color: var(--blue-900);
+  font-size: 14px;
+}
+
+.crear-oferta-acciones {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.crear-oferta-borrador-estado {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+/* "Quién maneja la cuenta" en Perfil Empresa (Ronda 84): nombre, apellido y rol. */
+.perfil-contacto-campos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.perfil-contacto-campos input,
+.perfil-contacto-campos select {
+  flex: 1 1 140px;
+  min-width: 0;
+}

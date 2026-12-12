@@ -1,0 +1,315 @@
+/* Cuerpo del detalle de una búsqueda del rookee (DetalleOfertaCuerpo.js,
+   2026-11-23). Una sola columna, secciones separadas por una línea fina y,
+   arriba, la ficha de condiciones. */
+
+.dof {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Ficha de condiciones: 3 columnas, 2 cuando no entra ---------------- */
+.dof-ficha {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 4px;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-lg, 12px);
+  overflow: hidden;
+}
+
+.dof-dato {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  border-left: 1px solid var(--neutral-200);
+  border-top: 1px solid var(--neutral-200);
+}
+
+.dof-dato:nth-child(3n + 1) { border-left: 0; }
+.dof-dato:nth-child(-n + 3) { border-top: 0; }
+
+/* El área, a todo el ancho debajo de los seis casilleros (2026-11-23): es el
+   séptimo y en tres columnas dejaría dos huecos. */
+.dof-dato-ancho {
+  grid-column: 1 / -1;
+  border-left: 0;
+}
+
+.dof-dato dt {
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+
+.dof-dato dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--neutral-900);
+  overflow-wrap: anywhere;
+}
+
+.dof-dato dd small {
+  display: block;
+  margin-top: 1px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--neutral-600);
+}
+
+@container (max-width: 460px) {
+  .dof-ficha { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dof-dato:nth-child(3n + 1) { border-left: 1px solid var(--neutral-200); }
+  .dof-dato:nth-child(-n + 3) { border-top: 1px solid var(--neutral-200); }
+  .dof-dato:nth-child(2n + 1) { border-left: 0; }
+  .dof-dato:nth-child(-n + 2) { border-top: 0; }
+}
+
+/* --- Secciones ----------------------------------------------------------- */
+.dof-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--neutral-200);
+}
+
+.dof-sec:last-child,
+.dof-sec:has(+ .dof-publicada) {
+  border-bottom: 0;
+}
+
+.dof .dof-titulo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  font-family: 'Red Hat Display', 'Red Hat Text', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--blue-900);
+}
+
+.dof-titulo-extra {
+  font-family: 'Red Hat Text', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue-700);
+}
+
+.dof-texto {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--neutral-900);
+  white-space: pre-line;
+}
+
+.dof-nota {
+  margin: 0;
+  font-size: 14px;
+  color: var(--neutral-700);
+}
+
+.dof-nota strong {
+  font-weight: 600;
+  color: var(--neutral-900);
+}
+
+/* --- Chips (habilidades y carreras) -------------------------------------- */
+.dof-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dof-chips li {
+  padding: 4px 11px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 999px;
+  background: var(--neutral-100);
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--neutral-900);
+}
+
+.dof-chips li.dof-chip-tuya {
+  border-color: var(--blue-100);
+  background: var(--blue-50);
+  font-weight: 600;
+  color: var(--blue-900);
+}
+
+/* --- Requisitos ---------------------------------------------------------- */
+.dof-req {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14.5px;
+  color: var(--neutral-900);
+}
+
+.dof-req > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--neutral-200);
+}
+
+.dof-req > li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.dof-req > li:last-child {
+  padding-bottom: 0;
+}
+
+.dof-req-marca {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--neutral-100);
+  color: var(--neutral-600);
+}
+
+.dof-req-marca.cumple {
+  background: var(--blue-50);
+  color: var(--blue-700);
+}
+
+.dof-req-marca.falta {
+  background: var(--error-50);
+  color: var(--error-700);
+}
+
+.dof-req-cuerpo {
+  flex: 1;
+  min-width: 0;
+}
+
+.dof-req-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.dof-req-falta {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--error-700);
+}
+
+.dof-ver {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue-700);
+  cursor: pointer;
+}
+
+.dof-ver:hover { text-decoration: underline; }
+
+.dof-ver-flecha {
+  display: inline-block;
+  margin-left: 4px;
+  transition: transform var(--t-desplegar) var(--t-curva);
+}
+
+.dof-ver-flecha.abierta { transform: rotate(180deg); }
+
+/* --- Beneficios ---------------------------------------------------------- */
+.dof-beneficios {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14.5px;
+  color: var(--neutral-900);
+}
+
+.dof-beneficios li {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dof-beneficios li::before {
+  content: "✓";
+  flex: none;
+  font-weight: 700;
+  color: var(--blue-700);
+}
+
+@container (max-width: 460px) {
+  .dof-beneficios { grid-template-columns: minmax(0, 1fr); }
+}
+
+.dof-publicada {
+  margin: 0;
+  padding-top: 4px;
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.dof-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Vista previa de la empresa (VistaPreviaBusqueda.js): el panel del rookee,
+   quieto y centrado dentro de la ventana de vista previa. */
+.vista-previa-busqueda {
+  width: min(660px, 100%);
+  margin: 0 auto;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-xl);
+  background: var(--neutral-0);
+  overflow: hidden;
+}
+
+.vista-previa-busqueda .detalle-busqueda-empresa {
+  cursor: default;
+}
+
+.vista-previa-busqueda .detalle-busqueda-empresa:hover {
+  text-decoration: none;
+}
+
+.vista-previa-busqueda-titulo {
+  margin: 0;
+  font-family: 'Red Hat Display', 'Red Hat Text', sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--blue-900);
+}

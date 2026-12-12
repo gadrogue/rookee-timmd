@@ -1,0 +1,298 @@
+/* Detalle de una búsqueda del lado rookee (DetalleBusqueda.js, 2026-11-12).
+   Computadora ancha: panel fijo a la derecha y la lista se corre para no
+   quedar tapada (:has(.detalle-busqueda), al final); arranca debajo de la
+   fila de listas y filtros y termina a 24px del borde de abajo. Entre 769 y
+   1199 px: el panel va encima de la lista, con fondo. Celular: hoja de
+   pantalla completa (movil.css). */
+
+.panel-container {
+  --detalle-ancho: clamp(440px, 42vw, 660px);
+  --detalle-arriba: 76px;
+}
+
+/* Una búsqueda sin responder: el mismo borde azul claro que las pendientes
+   de la lista (.busquedas-pendientes de PanelAlumno.css), un poco más grueso
+   para que se note. En el celular es una hoja de pantalla completa y va sin
+   borde. */
+@media (min-width: 769px) {
+  .detalle-busqueda.detalle-busqueda-pendiente {
+    border: 2px solid var(--blue-100);
+  }
+}
+
+.detalle-busqueda {
+  position: fixed;
+  top: var(--detalle-arriba);
+  right: 24px;
+  bottom: 24px;
+  z-index: 45;
+  width: var(--detalle-ancho);
+  display: flex;
+  flex-direction: column;
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(14, 47, 82, 0.08);
+  animation: detalle-busqueda-entra var(--t-entrada) var(--t-curva);
+}
+
+@keyframes detalle-busqueda-entra {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detalle-busqueda { animation: none; }
+}
+
+
+/* Pantallas medianas: el panel va encima, con un fondo que lo cierra. */
+.detalle-busqueda-fondo {
+  display: none;
+}
+
+@media (min-width: 769px) and (max-width: 1199px) {
+  .detalle-busqueda-fondo {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 44;
+    background: rgba(14, 24, 31, 0.28);
+  }
+}
+
+/* "← Volver" y la línea de datos, solo en el celular (movil.css los muestra). */
+.detalle-busqueda-datos-movil {
+  display: none;
+}
+
+.detalle-busqueda-volver {
+  display: none;
+}
+
+.detalle-busqueda-cab {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 22px 16px;
+  border-bottom: 1px solid var(--neutral-200);
+}
+
+.detalle-busqueda-identidad {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.detalle-busqueda-identidad > .oferta-empresa-logo,
+.detalle-busqueda-identidad > .oferta-empresa-logo-placeholder {
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+
+.detalle-busqueda-identidad > .match-gauge {
+  flex: none;
+}
+
+.detalle-busqueda-titulos {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.detalle-busqueda-titulos h2 {
+  margin: 0;
+  font-family: 'Red Hat Display', 'Red Hat Text', sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--blue-900);
+}
+
+/* El foco llega al título por código, al abrir: no hace falta el contorno. */
+.detalle-busqueda-titulos h2:focus {
+  outline: none;
+}
+
+.detalle-busqueda-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font-size: 14px;
+  color: var(--neutral-600);
+}
+
+.detalle-busqueda-empresa {
+  appearance: none;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--blue-700);
+  cursor: pointer;
+}
+
+.detalle-busqueda-empresa:hover {
+  text-decoration: underline;
+}
+
+.detalle-busqueda-cerrar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--neutral-200);
+  border-radius: 50%;
+  background: var(--neutral-0);
+  color: var(--neutral-700);
+  cursor: pointer;
+  transition: border-color var(--t-estado) var(--t-curva);
+}
+
+.detalle-busqueda-cerrar:hover {
+  border-color: var(--blue-700);
+}
+
+.detalle-busqueda-cerrar svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.detalle-busqueda-cuerpo {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 22px 24px;
+}
+
+.detalle-busqueda-pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border-top: 1px solid var(--neutral-200);
+  background: var(--neutral-0);
+}
+
+/* Desde 2026-11-23 el pie va también en la computadora: la lista pasó a
+   filas y, con el panel abierto, las filas no muestran botones. */
+
+/* --- Cuerpo: DetalleOfertaCuerpo.js (y .css) desde 2026-11-23. Acá quedan
+   solo las piezas que arma PanelAlumno.js: por qué matchea, la carta y los
+   perfiles de un programa. */
+
+/* "Por qué matcheás": plegado, con un resumen de una línea. */
+.detalle-match {
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-lg);
+  background: var(--neutral-50);
+}
+
+.detalle-match-boton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  color: var(--neutral-900);
+  cursor: pointer;
+}
+
+.detalle-match-boton strong {
+  display: block;
+  font-size: 15px;
+  color: var(--blue-900);
+}
+
+.detalle-match-boton span.detalle-match-resumen {
+  display: block;
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.detalle-match-boton .detalle-match-ver {
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue-700);
+}
+
+.detalle-match-flecha {
+  display: inline-block;
+  margin-left: 4px;
+  transition: transform var(--t-desplegar) var(--t-curva);
+}
+
+.detalle-match.abierto .detalle-match-flecha {
+  transform: rotate(180deg);
+}
+
+.detalle-match-cuerpo {
+  padding: 0 16px 16px;
+}
+
+.detalle-match-textos {
+  flex: 1;
+  min-width: 0;
+}
+
+.detalle-oferta-rookee-editar {
+  align-self: flex-start;
+}
+
+/* La lista se corre cuando el panel está abierto (computadora ancha). El
+   título y la línea de Activas | Cerradas, Filtros y Ordenar conservan todo
+   el ancho: el panel arranca debajo
+   (DetalleBusqueda.js). */
+@media (min-width: 1200px) {
+  .panel-container:has(.detalle-busqueda) .ofertas-section > :not(h2):not(.filtro-caracteristicas) {
+    margin-right: calc(var(--detalle-ancho) + 24px);
+  }
+}
+
+/* La línea de Filtros y Ordenar sigue a todo el ancho, a la derecha, con el
+   panel abierto; sus listas se abren por encima del panel. Entre 769 y
+   1199 px el panel va encima con fondo y la línea queda debajo de él. */
+@media (min-width: 1200px) {
+  .panel-container:has(.detalle-busqueda) .ofertas-section > .filtro-caracteristicas {
+    z-index: 46;
+  }
+}
+
+/* Programa de pasantías (Ronda 89): un bloque por perfil. */
+.detalle-programa-perfiles { display: flex; flex-direction: column; gap: 10px; }
+.detalle-programa-perfil {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 12px;
+  background: var(--neutral-0);
+}
+.detalle-programa-perfil.compatible { border-color: var(--blue-100); background: var(--blue-50); }
+.detalle-programa-perfil-cabecera { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.detalle-programa-perfil-cabecera strong { font-size: 15px; color: var(--neutral-900); }
+.detalle-programa-cupo { font-size: 13px; color: var(--neutral-600); }
+.detalle-programa-estado { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--neutral-600); }
+.detalle-programa-perfil.compatible .detalle-programa-estado { color: var(--blue-700); }
+.detalle-programa-perfil .detalle-oferta-rookee-texto { margin: 0; }

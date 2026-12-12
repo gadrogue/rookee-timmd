@@ -1,0 +1,92 @@
+/* Registro de empresa en dos pasos (Ronda 84, 2026-11-12). El armazón
+   (pasos, títulos, botones) viene de Registro.css; acá solo lo propio. */
+
+/* .registro-empresa-grupo y .registro-empresa-pastillas pasaron a
+   Registro.css (2026-11-24): las usa también el paso 2 del rookee. */
+
+/* Explica por qué pedimos CUIT, sitio web y email. */
+.registro-empresa-verificacion {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--blue-50);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--blue-900);
+}
+
+.registro-empresa-verificacion .icon-inline {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  fill: none;
+  stroke: var(--blue-700);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Logo a la izquierda, nombre comercial y rubro a la derecha. */
+.registro-empresa-identidad {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.registro-empresa-identidad .registro-foto-widget {
+  height: 140px;
+}
+
+.registro-empresa-identidad-campos {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.registro-empresa-identidad-campos .form-group {
+  margin: 0;
+}
+
+/* Tipo de empresa: tarjetas en tres columnas. */
+.registro-empresa-tipos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+}
+
+.registro-empresa-tipos .registro-situacion-opcion {
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  text-align: center;
+}
+
+.registro-empresa-tipos .registro-situacion-opcion strong {
+  font-size: 14px;
+}
+
+.sedes-form-una .sede-campos {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .registro-empresa-identidad {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .registro-empresa-identidad .registro-foto-widget {
+    align-self: center;
+    height: 132px;
+  }
+
+  .registro-empresa-tipos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

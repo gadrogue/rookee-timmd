@@ -1,0 +1,73 @@
+/* Pestañas dentro de una página (PestanasInternas.js). Subrayado con el
+   color de marca para la activa, sin tarjeta: el contenido de cada pestaña
+   trae su propio formato. */
+.pestanas-internas {
+  display: flex;
+  gap: 4px;
+  margin: 20px 0 16px;
+  border-bottom: 1px solid var(--neutral-200);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pestanas-internas::-webkit-scrollbar {
+  display: none;
+}
+
+.pestana-interna {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  margin-bottom: -1px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--neutral-600);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--t-estado) var(--t-curva), border-color var(--t-estado) var(--t-curva);
+}
+
+.pestana-interna:hover {
+  color: var(--neutral-900);
+}
+
+.pestana-interna.activa {
+  color: var(--blue-900);
+  border-bottom-color: var(--marca-700);
+}
+
+.pestana-interna:focus-visible {
+  outline: 2px solid var(--marca-700);
+  outline-offset: -2px;
+  border-radius: 6px 6px 0 0;
+}
+
+.pestana-interna-cantidad {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--neutral-100);
+  color: var(--neutral-700);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.pestana-interna.activa .pestana-interna-cantidad {
+  background: var(--blue-50);
+  color: var(--blue-900);
+}
+
+/* La primera sección después de las pestañas no lleva su línea de arriba:
+   la línea de las pestañas ya separa. */
+.pestanas-internas + .detalle-seccion {
+  margin-top: 0;
+  padding-top: 4px;
+  border-top: none;
+  background-image: none;
+}

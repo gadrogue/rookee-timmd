@@ -1,0 +1,254 @@
+/* Perfil de la facultad (Ronda 101, PerfilFacultad.js). Clases pfac-*.
+   Tokens de index.css: funciona en claro y oscuro. */
+
+.pfac-identidad {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.pfac-linea {
+  font-size: 14px;
+  color: var(--neutral-600);
+}
+
+.pfac-seccion-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pfac-ayuda {
+  display: block;
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--neutral-600);
+}
+
+.pfac-texto {
+  margin: 0 0 14px;
+  font-size: 15px;
+  color: var(--neutral-900);
+}
+
+/* 2. A quién cubre */
+.pfac-carreras {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+  border: 1px solid var(--neutral-200);
+  border-radius: 10px;
+}
+
+.pfac-carreras li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 170px;
+  align-items: center;
+  gap: 16px;
+  padding: 9px 18px;
+}
+
+.pfac-carrera-nombre {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--neutral-900);
+}
+
+.pfac-carrera-barra {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--neutral-100);
+  overflow: hidden;
+}
+
+.pfac-carrera-barra span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--blue-500);
+  transition: width var(--t-entrada) var(--t-curva);
+}
+
+.pfac-carrera-cantidad {
+  font-size: 14px;
+  text-align: right;
+  color: var(--neutral-900);
+}
+
+.pfac-carrera-vacia .pfac-carrera-nombre,
+.pfac-carrera-vacia .pfac-carrera-cantidad {
+  color: var(--neutral-500);
+  font-weight: 400;
+}
+
+.pfac-difundir {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--blue-50);
+}
+
+.pfac-difundir-texto {
+  flex: 1 1 220px;
+}
+
+.pfac-difundir-titulo {
+  margin: 0;
+  font-family: 'Red Hat Display', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--blue-900);
+}
+
+.pfac-difundir-acciones {
+  flex: 2 1 380px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pfac-difundir-acciones input {
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 38px;
+  box-sizing: border-box;
+  padding: 0 16px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--neutral-900);
+  background: var(--neutral-0);
+}
+
+/* 3. Cómo trabajás con rookee */
+.pfac-reglas {
+  display: flex;
+  flex-direction: column;
+}
+
+.pfac-regla {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--neutral-200);
+}
+
+.pfac-regla:first-child {
+  padding-top: 0;
+}
+
+.pfac-regla:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.pfac-regla-texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.pfac-regla-titulo {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--neutral-900);
+}
+
+.pfac-regla-valor {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--neutral-900);
+}
+
+.pfac-regla .link-btn {
+  white-space: nowrap;
+}
+
+.pfac-ayuda .link-btn {
+  white-space: normal;
+  font-size: inherit;
+}
+
+.pfac-solo-admin {
+  margin-top: 14px;
+}
+
+.pfac-interruptor {
+  position: relative;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.pfac-interruptor input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pfac-interruptor span {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--neutral-300);
+  transition: background var(--t-estado) var(--t-curva);
+  pointer-events: none;
+}
+
+.pfac-interruptor span::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform var(--t-estado) var(--t-curva);
+}
+
+.pfac-interruptor input:checked + span {
+  background: var(--marca-700);
+}
+
+.pfac-interruptor input:checked + span::after {
+  transform: translateX(20px);
+}
+
+.pfac-interruptor input:focus-visible + span {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+.pfac-interruptor input:disabled + span {
+  opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+  .pfac-carreras li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    padding: 10px 14px;
+  }
+
+  .pfac-carrera-barra {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .pfac-regla {
+    align-items: flex-start;
+  }
+}

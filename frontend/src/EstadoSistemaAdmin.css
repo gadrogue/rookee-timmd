@@ -1,0 +1,35 @@
+/* "Estado del sistema" del panel admin (2026-11-21). Clases `sis-*`; las
+   tarjetas y títulos son los `est-*` de EstadisticasAdmin.css. */
+.sis-tiles { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+.sis-estado { font-size: 17px; font-weight: 700; color: var(--blue-900); line-height: 1.3; }
+.sis-estado-peor,
+.sis-peor { color: var(--error-700); }
+.sis-error-texto { font-size: 12.5px; color: var(--error-700); overflow-wrap: anywhere; }
+.sis-unidad { font-size: 14px; font-weight: 500; color: var(--neutral-600); }
+
+/* Mails por día: barras chicas, fallidos encima en rojo. */
+.sis-barras { display: flex; align-items: flex-end; gap: 4px; height: 40px; margin-top: 6px; }
+.sis-barra {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: var(--blue-50);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.sis-barra-enviados { background: var(--blue-500); }
+.sis-barra-fallidos { background: var(--error-700); }
+
+/* Consultas a AFIP contra el tope del plan. */
+.sis-medidor { height: 8px; margin-top: 6px; background: var(--blue-50); border-radius: var(--radius-pill); overflow: hidden; }
+.sis-medidor span { display: block; height: 100%; background: var(--marca-700); border-radius: var(--radius-pill); }
+.sis-medidor .sis-medidor-cerca { background: var(--error-700); }
+
+.sis-config { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.sis-config .admin-aviso { margin: 0; }
+.sis-config-aviso { background: var(--neutral-0); border: 1px solid var(--neutral-300); color: var(--neutral-900); }
+
+.sis-error-detalle { overflow-wrap: anywhere; font-size: 13px; }

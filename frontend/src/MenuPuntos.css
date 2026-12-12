@@ -1,0 +1,115 @@
+/* Menú de tres puntitos (MenuPuntos.js). Mismo lenguaje que el selector de
+   tema de la barra superior: botón redondo de borde fino y lista flotante con
+   bordes redondeados y sombra suave. */
+.menu-puntos {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.menu-puntos-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-pill);
+  background: var(--neutral-0);
+  color: var(--neutral-700);
+  cursor: pointer;
+  transition: background-color var(--t-estado), border-color var(--t-estado), color var(--t-estado);
+}
+
+.menu-puntos-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.menu-puntos-btn:hover,
+.menu-puntos-btn[aria-expanded="true"] {
+  border-color: var(--blue-500);
+  background: var(--blue-50);
+  color: var(--blue-900);
+}
+
+.menu-puntos-btn:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+.menu-puntos-lista {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 60;
+  min-width: 220px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-xl);
+  background: var(--neutral-0);
+  box-shadow: var(--shadow-lg);
+  animation: t-aparecer-bajar var(--t-desplegar) var(--t-curva) backwards;
+}
+
+.menu-puntos-opcion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--neutral-700);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--t-estado), color var(--t-estado);
+}
+
+.menu-puntos-opcion:hover:not(:disabled) {
+  background: rgba(var(--blue-500-rgb), 0.1);
+  color: var(--blue-900);
+}
+
+.menu-puntos-opcion-peligro {
+  color: var(--peligro);
+}
+
+.menu-puntos-opcion-peligro:hover:not(:disabled) {
+  background: var(--peligro-fondo);
+  color: var(--peligro);
+}
+
+.menu-puntos-opcion:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-puntos-lista {
+    animation: none;
+  }
+}
+
+/* Sin lugar a la izquierda, la lista se abre hacia la derecha (MenuPuntos.js). */
+.menu-puntos-lista.menu-puntos-lista-derecha {
+  left: 0;
+  right: auto;
+}
+
+/* En el celular, del tamaño del dedo (medía 32px; 2026-11-24). */
+@media (max-width: 768px) {
+  .menu-puntos-btn {
+    width: 40px;
+    height: 40px;
+  }
+}

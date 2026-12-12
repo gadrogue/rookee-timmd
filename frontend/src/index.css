@@ -1,0 +1,292 @@
+:root {
+  /* Paleta de rookee — familia "Liviano" (azul) + "Suave frío" (neutros).
+     500/700 son los tonos de RELLENO (botones, bordes activos, acentos —
+     suelen llevar texto blanco encima, por eso pueden ser más claros).
+     900/950 son los tonos de TINTA (links, texto de tabs activas, labels
+     fuertes — el ojo necesita más contraste en trazos finos que en un
+     bloque de color sólido, así que van más oscuros). No usar 900/950
+     como fondo de botón ni 500/700 como color de texto sobre blanco. */
+  --blue-50: #F1F7FC;
+  --blue-100: #BFDCF2;
+  --blue-500: #5B9BD5;
+  --blue-500-rgb: 91, 155, 213;
+  --blue-700: #2F6BA0;
+  --blue-900: #16406B;
+  --blue-950: #0E2F52;
+
+  --neutral-0: #FFFFFF;
+  --neutral-50: #F8F9FB;
+  --neutral-100: #F3F6FA;
+  --neutral-200: #E3E8EE;
+  --neutral-300: #C9D2DC;
+  /* 2026-11-07: era #8891A0 (3,2:1 sobre blanco, por debajo del 4,5:1 que
+     pide un texto). Se usa para textos secundarios, así que tiene que leerse:
+     #687282 da 4,9:1 sobre blanco y 4,5:1 sobre --neutral-100. */
+  --neutral-500: #687282;
+  --neutral-600: #57626F;
+  --neutral-700: #3D4652;
+  --neutral-900: #14181F;
+
+  /* Error (2026-11-07): el único color semántico de la plataforma. Todo
+     mensaje de error (.error-message, errores de un campo) usa estos tres:
+     -700 para el texto y el borde del campo, -50 de fondo, -200 de borde
+     de la caja. Antes los errores eran grises y no se distinguían de una
+     aclaración. */
+  --error-50: #FEF3F2;
+  --error-200: #FECDCA;
+  --error-700: #B42318;
+
+  /* Halos de la tarjeta de oferta al responderla: sirven en claro y oscuro. */
+  --halo-exito-rgb: 34, 197, 94;
+  --halo-error-rgb: 240, 68, 56;
+
+  /* Radios — reemplazan los valores de border-radius que estaban sueltos
+     (números repetidos a mano) en PanelAlumno.css / PanelEmpresa.css.
+     Escala chica→grande; -pill y -circle son casos especiales (999px y 50%). */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 20px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* Sombras — mismo criterio: reemplazan los box-shadow tipeados a mano
+     con los mismos rgba repetidos en cada regla. */
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 8px 24px rgba(0, 0, 0, 0.2);
+  --shadow-top: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  --shadow-focus-ring: 0 0 0 3px var(--blue-50);
+  --shadow-focus-accent: 0 2px 8px rgba(var(--blue-500-rgb), 0.18);
+
+  /* Azules de marca FIJOS (2026-11-03, modo oscuro): los mismos valores que
+     --blue-700/900/950, pero no se invierten en modo oscuro. Van en todo lo
+     que es un bloque de color de marca con texto blanco encima (botones
+     rellenos, franja de bienvenida, círculos de ícono activos, degradés).
+     --blue-700/900/950 quedan para la TINTA (títulos, links, textos
+     fuertes), que en modo oscuro pasa a ser clara. */
+  --marca-700: #2F6BA0;
+  --marca-900: #16406B;
+  --marca-950: #0E2F52;
+}
+
+/* ---------------------------------------------------------------------------
+   Modo oscuro (2026-11-03). Lo activa tema.js poniendo data-tema="oscuro" en
+   <html> (preferencia de cada usuario: claro / oscuro / según el sistema,
+   SelectorTema.js en la barra superior). Base: el azul marino del logo;
+   los neutros se invierten (--neutral-0 es la superficie de las tarjetas,
+   --neutral-100 el lienzo de fondo, --neutral-900 el texto) y los azules de
+   tinta pasan a ser claros. Los de relleno (--blue-500 y los --marca-*) no
+   cambian. Para que algo nuevo funcione en los dos modos: usar estos tokens
+   (nunca "white" o un hex suelto para un fondo o un texto). */
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+
+  --blue-50: #142F4D;
+  --blue-100: #24466B;
+  --blue-500: #5B9BD5;
+  --blue-500-rgb: 91, 155, 213;
+  --blue-700: #8FBEEA;
+  --blue-900: #CFE3F6;
+  --blue-950: #E4EFFA;
+
+  --neutral-0: #11243B;
+  --neutral-50: #0E1F34;
+  --neutral-100: #0A1829;
+  --neutral-200: #213852;
+  --neutral-300: #355373;
+  --neutral-500: #8193A9;
+  --neutral-600: #A2B2C5;
+  --neutral-700: #C3CFDD;
+  --neutral-900: #EEF3F9;
+
+  --error-50: #3A1715;
+  --error-200: #7A271A;
+  --error-700: #FDA29B;
+
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --shadow-xl: 0 10px 28px rgba(0, 0, 0, 0.55);
+  --shadow-top: 0 -2px 10px rgba(0, 0, 0, 0.4);
+}
+
+body {
+  margin: 0;
+  background-color: var(--neutral-100);
+  color: var(--neutral-900);
+  font-family: 'Red Hat Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Salvaguarda general (auditoría 2026-08-27, ronda 7 del panel empresa,
+     bug reportado en la pestaña Mensajes con ventana angosta): si algún
+     bloque adentro llega a desbordar por un px, esto evita que la página
+     entera se vuelva scrolleable en horizontal y deje "navegar fuera de
+     la pantalla". El fix real está en los contenedores puntuales (ver
+     PanelEmpresa.css, .chat-layout), esto es solo el freno de mano. */
+  overflow-x: hidden;
+}
+
+/* Los <button>/<input>/<select>/<textarea> no heredan font-family del body por default —
+   el navegador les da la fuente nativa del sistema (ver user agent stylesheet). Sin esta
+   regla, cualquier botón o campo de la app (tabs de navegación incluidos) se sigue viendo
+   con la tipografía vieja aunque el resto de la página ya use Red Hat. */
+button, input, select, textarea, optgroup {
+  font-family: inherit;
+}
+
+/* Tipografía de rookee: familia Red Hat completa — Display para títulos, Text para el
+   resto del cuerpo. Regla global — cualquier h1-h6 de la app hereda esto sin necesitar
+   tocar cada CSS puntual. */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Red Hat Display', 'Red Hat Text', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', 'Roboto', sans-serif;
+  font-weight: 700;
+}
+
+code {
+  font-family: 'Red Hat Mono', source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Logo de rookee (LogoRookee.js). La altura define el tamaño; el ancho
+   sale de la proporción del SVG. */
+.marca-logo {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+/* El <picture> que elige el dibujo reducido en el celular no cuenta para el
+   layout: si no, la versión oculta del otro tema sumaría un hueco en un flex. */
+.marca-logo-picture { display: contents; }
+
+/* Logos con versión para cada tema (LogoRookee.js, LogoFacultad.js). */
+.marca-logo.marca-logo-solo-oscuro { display: none; }
+:root[data-tema="oscuro"] .marca-logo.marca-logo-solo-claro { display: none; }
+:root[data-tema="oscuro"] .marca-logo.marca-logo-solo-oscuro { display: inline-block; }
+
+.marca-logo-topbar { height: 28px; }
+.marca-logo-footer { height: 22px; }
+.marca-logo-header { height: 32px; }
+.marca-logo-acceso { height: 40px; }
+
+@media (max-width: 600px) {
+  .marca-logo-acceso { height: 32px; }
+}
+
+/* Logo de la facultad del estudiante al lado del de rookee en la barra
+   superior del panel (LogoFacultad.js), separados por una línea fina. */
+.app-topbar-logo-divisor {
+  width: 1px;
+  height: 28px;
+  margin: 0 8px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.marca-logo-facultad { height: 32px; }
+
+.marca-logo-facultad-circulo {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #fff;
+}
+
+@media (max-width: 600px) {
+  .app-topbar-logo-divisor { margin: 0 4px; height: 22px; }
+  .marca-logo-facultad { height: 24px; }
+  .marca-logo-facultad-circulo { width: 24px; height: 24px; }
+}
+
+/* Título de una oferta con la fecha de publicación chiquita debajo
+   ("Publicada 27/08/2026", 2026-11-03 — mismo criterio que la tabla de
+   ofertas del panel de facultad). El tipo de puesto va dentro del chip de
+   estado ("Activa | Pasantía · 20 hs semanales"). Tres clases en el h4 para
+   ganarle al min-height/margin de los h4 de tarjeta de cada panel. */
+.oferta-titulo-bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  /* Ocupa el lugar que antes tomaba el h4 en la fila del encabezado. */
+  flex: 1 1 240px;
+}
+
+.oferta-card .oferta-card-header .oferta-titulo-bloque h4 {
+  flex: none;
+  display: block;
+  min-height: 0;
+  margin: 0;
+}
+
+.oferta-fecha-publicacion {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--neutral-600);
+}
+
+
+/* ---------------------------------------------------------------------------
+   Errores (2026-11-07): un solo formato para toda la plataforma, con los
+   tokens --error-*. Antes había cuatro copias de .error-message (Login,
+   Registro, PanelAlumno, PanelEmpresa) y la que ganaba era gris.
+   - .error-message: caja de error de un formulario o de una pantalla.
+   - .campo-con-error: el campo que hay que corregir (input, select,
+     textarea o el contenedor de un buscador).
+   - .campo-error-texto: el texto del error, debajo de ese campo. */
+.error-message {
+  padding: 10px 12px;
+  background: var(--error-50);
+  border: 1px solid var(--error-200);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--error-700);
+}
+
+.campo-con-error,
+input.campo-con-error,
+select.campo-con-error,
+textarea.campo-con-error {
+  border-color: var(--error-700) !important;
+  box-shadow: 0 0 0 1px var(--error-700);
+}
+
+.campo-error-texto {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--error-700);
+}
+
+/* Grupo de un formulario con un campo para corregir (.form-group-con-error,
+   ver validarOferta en PanelEmpresa.js): el control queda con borde rojo,
+   incluidos los buscadores (BuscadorSelect / BuscadorMultiSelect). */
+.form-group-con-error input:not([type=checkbox]):not([type=radio]):not([type=range]),
+.form-group-con-error textarea,
+.form-group-con-error select,
+.form-group-con-error .buscador-select-boton,
+.form-group-con-error .buscador-select-buscador {
+  border-color: var(--error-700) !important;
+  box-shadow: 0 0 0 1px var(--error-700);
+}
+
+.form-group-con-error > label {
+  color: var(--error-700);
+}
+
+/* Mes y año (CampoMesAnio.js, 2026-11-27): dos selects lado a lado. */
+.campo-mes-anio {
+  display: flex;
+  gap: 8px;
+}
+.campo-mes-anio select {
+  flex: 1;
+  min-width: 0;
+}

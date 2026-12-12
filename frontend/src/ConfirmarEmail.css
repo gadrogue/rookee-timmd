@@ -1,0 +1,46 @@
+/* Pantalla del código para confirmar el email del rookee (ConfirmarEmail.js). */
+.confirmar-email {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.confirmar-email-titulo {
+  margin: 0;
+  font-size: 20px;
+  color: var(--neutral-900);
+}
+
+.confirmar-email-texto {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--neutral-900);
+}
+
+.confirmar-email .form-group {
+  margin: 4px 0 0;
+}
+
+.confirmar-email-codigo {
+  font-size: 22px !important;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+.confirmar-email-aviso {
+  margin: 0;
+  font-size: 14px;
+  color: var(--neutral-600);
+}
+
+.confirmar-email-btn {
+  width: 100%;
+}
+
+.confirmar-email-pie {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}

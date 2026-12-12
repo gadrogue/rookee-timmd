@@ -1,0 +1,380 @@
+/* Tarjeta de un rookee en las listas de la empresa (rediseño 2026-11-14,
+   CandidatoPreview.js). La caja (.candidato-preview-card), la foto y la
+   casilla de selección siguen en PanelEmpresa.css; acá va lo nuevo. */
+.candidato-preview-card.cp-tarjeta {
+  flex-wrap: nowrap;
+  gap: 16px;
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: border-color var(--t-estado) var(--t-curva);
+}
+
+.candidato-preview-card.cp-tarjeta:hover {
+  border-color: var(--blue-500);
+}
+
+.candidato-preview-card.cp-tarjeta.cp-seleccionada {
+  border-color: var(--marca-700);
+}
+
+.candidato-preview-card .cp-avatar {
+  width: 56px;
+  height: 56px;
+  font-size: 18px;
+}
+
+.cp-nombre-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.candidato-preview-info .cp-nombre {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--neutral-900);
+  text-decoration: none;
+}
+
+.candidato-preview-info .cp-nombre:hover {
+  color: var(--blue-700);
+}
+
+.candidato-preview-info .cp-sub {
+  margin: 3px 0 0;
+  font-size: 14px;
+  color: var(--neutral-700);
+}
+
+/* Un solo chip de estado, sin íconos, con la fuerza del azul según qué tan
+   avanzado está el rookee. El relleno usa --marca-700, que no se invierte en
+   modo oscuro, con letra blanca. */
+.cp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cp-chip-preseleccionado {
+  background: var(--marca-700);
+  color: #fff;
+}
+
+.cp-chip-sin-revisar {
+  background: var(--blue-50);
+  color: var(--blue-900);
+}
+
+.cp-chip-punto {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--marca-700);
+}
+
+.cp-chip-interes {
+  border-color: var(--blue-500);
+  background: var(--neutral-0);
+  color: var(--blue-900);
+}
+
+.cp-chip-descartado {
+  background: var(--neutral-100);
+  color: var(--neutral-600);
+}
+
+.cp-acciones {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 236px;
+}
+
+.cp-gauge {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 92px;
+}
+
+.cp-gauge .match-gauge {
+  margin: 0;
+}
+
+/* Celular: foto + nombre + gauge arriba y las decisiones abajo, a todo el ancho. */
+@media (max-width: 768px) {
+  .panel-container .candidato-preview-card.cp-tarjeta {
+    flex-wrap: wrap;
+    gap: 12px 10px;
+  }
+
+  .panel-container .cp-gauge {
+    order: 2;
+    width: auto;
+  }
+
+  .panel-container .cp-acciones {
+    order: 3;
+    flex: 1 0 100%;
+    min-width: 0;
+  }
+
+  .panel-container .cp-acciones > * {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+}
+.cp-tambien { margin: 2px 0 0; font-size: 12px; font-weight: 600; color: var(--blue-700); }
+.cp-opiniones { margin: 2px 0 0; font-size: 12px; color: var(--neutral-700); }
+
+/* Lista de rookees de una búsqueda en bloques plegables (2026-11-19,
+   DetalleOfertaEmpresa.js). Desde el 2026-11-23 (variante B1 del boceto
+   https://claude.ai/artifact/NhVey4dJKqQq2NTfNwmBDg) es UN solo recuadro: cada
+   bloque arranca con una franja con la flechita a la izquierda, el título y la
+   cantidad en una pastilla, y esa franja queda fija arriba mientras se recorre
+   su bloque (así no se pierde en qué bloque se está). Preseleccionados va
+   primero y con la franja azul. Ojo: ningún contenedor de la lista puede
+   llevar overflow hidden/auto, porque el sticky deja de andar; por eso las
+   esquinas se redondean a mano en la primera franja y la última fila. */
+.lista-bloques {
+  border: 1px solid var(--neutral-200);
+  border-radius: 12px;
+  background: var(--neutral-0);
+}
+
+.lista-bloque {
+  /* Que el bloque no quede tapado por la barra fija al traerlo a la vista. */
+  scroll-margin-top: 150px;
+}
+
+.lista-bloque-cabecera-fila {
+  position: sticky;
+  /* Debajo de la barra compacta del detalle, que aparece al scrollear. */
+  top: var(--alto-barra-detalle, 0px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border-top: 1px solid var(--neutral-200);
+  border-bottom: 1px solid var(--neutral-200);
+  background: var(--neutral-50);
+}
+
+.lista-bloque:first-child .lista-bloque-cabecera-fila {
+  border-top: 0;
+  border-radius: 12px 12px 0 0;
+}
+
+.lista-bloque:not(.abierto) .lista-bloque-cabecera-fila {
+  border-bottom-color: transparent;
+}
+
+.lista-bloque:last-child:not(.abierto) .lista-bloque-cabecera-fila {
+  border-radius: 0 0 12px 12px;
+}
+
+.lista-bloque:first-child:last-child:not(.abierto) .lista-bloque-cabecera-fila {
+  border-radius: 12px;
+}
+
+/* "Contactar preseleccionados" y "Compartir" (solo en Preseleccionados). */
+.lista-bloque-boton {
+  flex-shrink: 0;
+  /* Los botones traen align-self: flex-start (botones.css); acá va centrado
+     con el título. */
+  align-self: center;
+}
+
+.lista-bloque-cabecera {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 11px 4px;
+  border: none;
+  background: transparent;
+  color: var(--neutral-900);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lista-bloque-cabecera:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.lista-bloque-flecha {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: rotate(-90deg);
+  transition: transform var(--t-desplegar) var(--t-curva);
+}
+
+.lista-bloque.abierto .lista-bloque-flecha {
+  transform: rotate(0deg);
+}
+
+.lista-bloque-titulo {
+  font-family: 'Red Hat Display', 'Red Hat Text', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.lista-bloque-cantidad {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-pill);
+  background: var(--neutral-0);
+  color: var(--neutral-600);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Toda la franja es el botón que pliega y despliega. */
+.lista-bloque-cabecera:hover .lista-bloque-flecha {
+  color: var(--marca-700);
+}
+
+/* Filas en vez de tarjetas sueltas (2026-11-23, pedido de Gonzalo; mismo
+   formato que la lista de búsquedas): cada rookee una fila separada por una
+   línea fina. La foto y la matcheabilidad quedan en columnas fijas para
+   recorrerlas de un vistazo. */
+.lista-bloque .candidatos-preview-lista {
+  gap: 0;
+  margin: 0;
+}
+.lista-bloque .candidato-preview-card.cp-tarjeta {
+  gap: 14px;
+  padding: 10px 16px;
+  border: 0;
+  border-top: 1px solid var(--neutral-200);
+  border-radius: 0;
+  box-shadow: none;
+  transition: background-color var(--t-estado) var(--t-curva), opacity var(--t-estado);
+}
+.lista-bloque .candidatos-preview-lista > :first-child.cp-tarjeta { border-top: 0; }
+.lista-bloque:last-child .candidatos-preview-lista > :last-child { border-radius: 0 0 12px 12px; }
+.lista-bloque .candidato-preview-card.cp-tarjeta:hover { background: var(--neutral-50); }
+.lista-bloque .candidato-preview-card.cp-tarjeta.cp-seleccionada {
+  background: var(--blue-50);
+  box-shadow: inset 3px 0 0 var(--marca-700);
+}
+/* La franja de la izquierda de "no cumple" y "descartado" correría la fila:
+   el estado ya lo dicen el bloque y el chip. */
+.lista-bloque .candidato-preview-card.cp-tarjeta.candidato-no-aplica,
+.lista-bloque .candidato-preview-card.cp-tarjeta.candidato-descartado {
+  border-left: 0;
+}
+.lista-bloque .candidato-preview-card .cp-avatar {
+  width: 44px;
+  height: 44px;
+  font-size: 15px;
+}
+.lista-bloque .candidato-preview-info .cp-nombre { font-size: 16px; }
+.lista-bloque .candidato-preview-info .cp-sub { margin-top: 1px; font-size: 13.5px; }
+.lista-bloque .cp-gauge { min-width: 64px; }
+.lista-bloque .candidatos-preview-lista > .lista-bloque-separador {
+  margin: 0;
+  padding: 10px 16px 6px;
+  border-top: 1px solid var(--neutral-200);
+  background: var(--neutral-50);
+}
+.lista-bloque .candidatos-preview-lista > .lista-bloque-separador::after { display: none; }
+
+/* Preseleccionados: la franja en el azul de la marca. */
+.lista-bloque-preseleccionados .lista-bloque-cabecera-fila,
+.lista-bloque-compatibles-preseleccionados .lista-bloque-cabecera-fila {
+  background: var(--blue-50);
+}
+
+.lista-bloque-preseleccionados .lista-bloque-cabecera,
+.lista-bloque-compatibles-preseleccionados .lista-bloque-cabecera {
+  color: var(--blue-900);
+}
+
+.lista-bloque-preseleccionados .lista-bloque-cantidad,
+.lista-bloque-compatibles-preseleccionados .lista-bloque-cantidad {
+  border-color: var(--blue-100);
+  color: var(--blue-700);
+}
+
+/* Descartados: en gris hasta pasar el mouse o tener el foco adentro. */
+.lista-bloque-descartados .lista-bloque-cabecera,
+.lista-bloque-compatibles-descartados .lista-bloque-cabecera {
+  color: var(--neutral-600);
+}
+
+.lista-bloque-descartados .candidato-preview-card.cp-tarjeta,
+.lista-bloque-compatibles-descartados .candidato-preview-card.cp-tarjeta {
+  opacity: 0.6;
+  transition: opacity var(--t-estado), border-color var(--t-estado) var(--t-curva);
+}
+
+.lista-bloque-descartados .candidato-preview-card.cp-tarjeta:hover,
+.lista-bloque-descartados .candidato-preview-card.cp-tarjeta:focus-within,
+.lista-bloque-compatibles-descartados .candidato-preview-card.cp-tarjeta:hover,
+.lista-bloque-compatibles-descartados .candidato-preview-card.cp-tarjeta:focus-within {
+  opacity: 1;
+}
+
+/* "Dijeron que no les interesa": al fondo de cada bloque. */
+.lista-bloque-separador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 0;
+  color: var(--neutral-500);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lista-bloque-separador::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--neutral-200);
+}
+
+/* Rookee que dijo "No me interesa": en gris y sin botones (salvo "Quitar de
+   preselección"); tocar la tarjeta abre el perfil igual. */
+.candidato-preview-card.cp-tarjeta.cp-inerte,
+.lista-bloque-descartados .candidato-preview-card.cp-tarjeta.cp-inerte {
+  background: var(--neutral-50);
+  filter: grayscale(1);
+  opacity: 0.5;
+  transition: opacity var(--t-estado);
+}
+
+.candidato-preview-card.cp-tarjeta.cp-inerte:hover,
+.candidato-preview-card.cp-tarjeta.cp-inerte:focus-within {
+  border-color: var(--neutral-300);
+  opacity: 0.8;
+}

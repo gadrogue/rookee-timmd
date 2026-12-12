@@ -1,0 +1,314 @@
+/* Barra lateral minimizable (2026-11-04) — ver MenuLateral.js. Las reglas de
+   base (.sidebar, .sidebar-item...) siguen en PanelAlumno.css /
+   PanelEmpresa.css y los colores del layout claro en marca.css; acá solo va
+   lo nuevo: el botón de expandir, "Salir" abajo de todo y el modo minimizado.
+   Los selectores llevan .panel-container adelante para ganarle a las reglas
+   de base sin depender del orden en que CRA junta los .css. */
+
+.panel-container .sidebar {
+  transition: width var(--t-desplegar) var(--t-curva), padding var(--t-desplegar) var(--t-curva);
+}
+
+/* Ícono sin círculo para las dos acciones de la barra (expandir y salir), así
+   no se confunden con las secciones. */
+.panel-container .sidebar-icono-plano {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--neutral-600);
+}
+
+.panel-container .sidebar-icono-plano .icon-inline {
+  width: 18px;
+  height: 18px;
+  margin-right: 0;
+}
+
+.panel-container .sidebar-item:hover .sidebar-icono-plano {
+  color: var(--blue-900);
+}
+
+.panel-container .sidebar-item-toggle {
+  margin-bottom: 6px;
+}
+
+.panel-container .sidebar-item-toggle .sidebar-item-texto {
+  font-weight: 500;
+  color: var(--neutral-600);
+}
+
+/* "Salir" abajo de todo: .sidebar-nav es una columna con flex:1. */
+.panel-container .sidebar-item-salir {
+  margin-top: auto;
+}
+
+.panel-container .sidebar-item-texto {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/* Globito rojo con la cantidad de mensajes sin leer (botón "Mensajes" del
+   rookee y de la empresa; solo se dibuja si hay al menos uno). Expandida va
+   pegado a la derecha de la palabra; minimizada, arriba a la derecha del
+   ícono (más abajo). Rojo fijo con texto blanco en los dos temas. */
+.panel-container .sidebar-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-width: 20px;
+  height: 20px;
+  /* El ítem ya separa con un gap de 10px: queda a 8px de la palabra. */
+  margin-left: -2px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: #D92D20;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 2px var(--lienzo, var(--neutral-100));
+  animation: sidebar-badge-entrar var(--t-entrada) var(--t-curva) backwards;
+}
+
+@keyframes sidebar-badge-entrar {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --- Minimizada: solo íconos, el nombre aparece como cartelito ----------- */
+
+.panel-container .sidebar.sidebar-colapsado {
+  width: 68px;
+  padding-left: 10px;
+  padding-right: 10px;
+  /* Sin overflow para que el cartelito pueda salir por encima del contenido. */
+  overflow: visible;
+  position: relative;
+  z-index: 30;
+}
+
+.panel-container .sidebar-colapsado .sidebar-nav {
+  overflow: visible;
+}
+
+.panel-container .sidebar-colapsado .sidebar-item,
+.panel-container .sidebar-colapsado .sidebar-subitem {
+  position: relative;
+  padding: 9px 11px;
+  gap: 0;
+}
+
+.panel-container .sidebar-colapsado .sidebar-item-label {
+  gap: 0;
+}
+
+.panel-container .sidebar-colapsado .sidebar-chevron {
+  display: none;
+}
+
+.panel-container .sidebar-colapsado .sidebar-item-texto {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--neutral-900);
+  color: var(--neutral-0);
+  font-size: 12.5px;
+  font-weight: 600;
+  overflow: visible;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-estado);
+  z-index: 50;
+}
+
+.panel-container .sidebar-colapsado .sidebar-item-toggle .sidebar-item-texto {
+  color: var(--neutral-0);
+}
+
+.panel-container .sidebar-colapsado .sidebar-item:hover .sidebar-item-texto,
+.panel-container .sidebar-colapsado .sidebar-subitem:hover .sidebar-item-texto,
+.panel-container .sidebar-colapsado .sidebar-item:focus-visible .sidebar-item-texto,
+.panel-container .sidebar-colapsado .sidebar-subitem:focus-visible .sidebar-item-texto {
+  opacity: 1;
+}
+
+/* Subítems de los desplegables: mismo lugar que los ítems, con el círculo un
+   poco más chico para que se note que dependen del de arriba. */
+.panel-container .sidebar-colapsado .sidebar-subitem .sidebar-icon-circle {
+  width: 22px;
+  height: 22px;
+  margin: 2px;
+}
+
+/* Numerito de mensajes sin leer: arriba a la derecha del ícono. */
+.panel-container .sidebar-colapsado .sidebar-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  font-size: 10px;
+  margin-left: 0;
+}
+
+/* --- Pantallas angostas (2026-11-05) -------------------------------------
+   La barra se queda a la izquierda, igual que en pantalla grande (antes pasaba
+   a ser una fila arriba del contenido). Minimizada ocupa sus 68px de siempre;
+   expandida (.sidebar-flotante, ver MenuLateral.js) se superpone al contenido
+   en vez de empujarlo: el margen negativo le devuelve al contenido el ancho
+   que la barra suma al expandirse (240px - 68px), así no se reacomoda nada.
+   Se cierra al elegir una sección, al tocar el fondo o con Escape. */
+@media (max-width: 768px) {
+  .panel-container .panel-body {
+    gap: 12px;
+  }
+
+  .panel-container .sidebar.sidebar-flotante {
+    position: relative;
+    z-index: 40;
+    margin-right: -172px;
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+.sidebar-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  background: rgba(10, 24, 41, 0.28);
+}
+
+/* --- Pantallas muy angostas (≤600px, 2026-11-05) --------------------------
+   La barra no ocupa lugar: solo queda el botón de tres barritas
+   (.sidebar-boton-movil), ubicado arriba a la izquierda, a la altura de la
+   barra superior (que corre su logo para dejarle lugar). Al tocarlo, la barra
+   entra como panel desde la izquierda, a toda la altura. El botón va con
+   position:absolute respecto de la página (ningún contenedor del panel está
+   posicionado), así acompaña a la barra superior al hacer scroll. */
+.sidebar-boton-movil {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .sidebar-boton-movil {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    left: max(12px, env(safe-area-inset-left, 0px));
+    z-index: 20;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--neutral-300);
+    border-radius: 50%;
+    background: var(--neutral-0);
+    color: var(--neutral-700);
+    cursor: pointer;
+  }
+
+  .sidebar-boton-movil:hover {
+    border-color: var(--blue-500);
+    color: var(--blue-900);
+  }
+
+  /* Lugar para el botón a la izquierda del logo. */
+  body .panel-container.panel-marca .app-topbar {
+    padding-left: 60px;
+  }
+
+  .panel-container .sidebar {
+    display: none;
+  }
+
+  .panel-container .sidebar.sidebar-flotante {
+    display: flex;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 260px;
+    max-width: 85vw;
+    margin-right: 0;
+    box-sizing: border-box;
+    overflow-y: auto;
+    padding-top: calc(20px + env(safe-area-inset-top, 0px));
+    padding-left: max(14px, env(safe-area-inset-left, 0px));
+    background: var(--lienzo, var(--neutral-100));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-container .sidebar-badge {
+    animation: none;
+  }
+
+  .panel-container .sidebar,
+  .panel-container .sidebar-colapsado .sidebar-item-texto {
+    transition: none;
+  }
+}
+
+/* Tema dentro del menú abierto en el celular (TemaEnMenu de SelectorTema.js,
+   2026-11-23): va abajo, arriba de "Salir". */
+.panel-container .sidebar-tema {
+  margin-top: auto;
+  padding: 12px 8px 8px;
+}
+
+.panel-container .sidebar-tema + .sidebar-item-salir {
+  margin-top: 0;
+}
+
+.sidebar-tema-titulo {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--neutral-600);
+}
+
+.sidebar-tema-opciones {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 999px;
+}
+
+.sidebar-tema-opcion {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 4px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--neutral-700);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--t-estado), color var(--t-estado);
+}
+
+.sidebar-tema-opcion.activa {
+  background: var(--marca-700);
+  color: #fff;
+}

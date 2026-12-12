@@ -1,0 +1,313 @@
+/* Transiciones suaves globales (2026-09-20, pedido de Gonzalo: extender a
+   toda la plataforma la suavidad de la barra compacta del detalle de la
+   oferta). Solo animaciones de ENTRADA de elementos que aparecen (cambio de
+   pestaña, modales, desplegables, mensajes, tarjetas) — los cambios de
+   hover/estado tienen su `transition` en cada hoja, con los tokens de abajo.
+
+   Ritmo (2026-11-05, pedido de Gonzalo: "no tan rápido, pero sin pasarse de
+   rosca, un punto medio"): antes todo duraba 0,12–0,2 s y los desplegables
+   se sentían de golpe. Ahora hay cuatro duraciones fijas y una sola curva;
+   todo lo nuevo tiene que usar estos tokens, no un número suelto:
+     --t-estado    0,22 s  hover, foco, cambio de color de un botón o ítem.
+     --t-desplegar 0,3 s   desplegables, acordeones, menús, flechitas,
+                           abrir/cerrar la barra lateral.
+     --t-entrada   0,35 s  fundido al cambiar de pantalla, tarjetas que
+                           aparecen, mensajes.
+     --t-modal     0,32 s  ventanas modales.
+     --t-curva     desaceleración suave (arranca rápido y frena despacio):
+                   responde enseguida al click pero el final se ve.
+   Más suave (2026-11-23, pedido de Gonzalo: "están todas como muy
+   agresivas"): la curva anterior, cubic-bezier(0.22, 1, 0.36, 1), hacía el
+   95% del recorrido en el primer tercio y se sentía como un golpe con una
+   cola larga. Ahora es una desaceleración pareja (easeOutQuad), las entradas
+   duran un poco más, los desplazamientos son más cortos (4–5 px) y lo que se
+   abre también se cierra con movimiento (Plegable y Flotante de Animado.js,
+   con --t-cerrar). Valores actuales:
+     --t-estado 0,22 s · --t-desplegar 0,34 s · --t-entrada 0,42 s ·
+     --t-modal 0,36 s · --t-cerrar 0,2 s (cierre de listas flotantes: cerrar
+     un poco más rápido que abrir se siente liviano, no brusco).
+   Reglas de diseño:
+   - Los contenedores grandes (pestañas, tarjetas) animan solo la opacidad:
+     un transform, aunque sea por unos milisegundos, cambia el bloque
+     contenedor de elementos fixed/sticky que tengan adentro.
+   - fill-mode `backwards` (no `both`): al terminar, el elemento vuelve a su
+     estado normal. Con `both` el fundido dejaba un contexto de apilamiento
+     permanente en cada tarjeta y los desplegables que sobresalen de una
+     tarjeta quedaban tapados por la siguiente.
+   - Se respeta prefers-reduced-motion (abajo, todo se apaga).
+   Se importa una sola vez desde index.js. */
+
+:root {
+  --t-estado: 0.22s;
+  --t-desplegar: 0.34s;
+  --t-entrada: 0.42s;
+  --t-modal: 0.36s;
+  --t-cerrar: 0.2s;
+  --t-salida: 0.85s; /* tarjeta de oferta que sale al responderla; PanelAlumno.js espera este tiempo */
+  --t-curva: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-salida: 0s; --t-cerrar: 0s; }
+}
+
+@keyframes t-aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes t-aparecer-subir {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes t-aparecer-bajar {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes t-modal {
+  from { opacity: 0; transform: translateY(6px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes t-crecer {
+  from { transform: scaleY(0); }
+  to { transform: none; }
+}
+
+@keyframes t-circulo {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Cambio de pestaña / de pantalla dentro de un panel: lo que aparece en el
+   área principal entra con un fundido. */
+.main-content > * {
+  animation: t-aparecer var(--t-entrada) var(--t-curva) backwards;
+}
+
+/* Tarjetas y listas que se montan al cargar datos o al filtrar. */
+.oferta-card,
+.inicio-card,
+.candidato-preview-card,
+.carpeta-card,
+.estadisticas-oferta-bloque {
+  animation: t-aparecer var(--t-entrada) var(--t-curva) backwards;
+}
+
+/* Modales: el fondo hace fundido y la caja sube apenas. */
+.modal-overlay {
+  animation: t-aparecer var(--t-estado) ease-out backwards;
+}
+
+.modal-overlay > * {
+  animation: t-modal var(--t-modal) var(--t-curva) backwards;
+}
+
+/* Desplegables y paneles de filtros: bajan desde su disparador. */
+.orden-lista,
+.buscador-select-panel,
+.chat-menu-acciones-dropdown,
+.chat-menu-contextual {
+  animation: t-aparecer-bajar var(--t-desplegar) var(--t-curva) backwards;
+}
+
+/* Contenido que se despliega dentro de una pantalla: opciones de un filtro,
+   explicación de matcheabilidad, detalle expandido de un candidato u oferta,
+   formulario de edición y barras de acciones masivas. */
+.filtros-opciones,
+.oferta-detalle-alumno,
+.edicion-form,
+.rescate-masivo-barra,
+.buscador-select-lista,
+.admin-mensajes,
+.micv-desplegable ~ * {
+  animation: t-aparecer-bajar var(--t-desplegar) var(--t-curva) backwards;
+}
+
+/* Elementos chicos que aparecen o cambian de lugar: chips de filtros
+   aplicados y de opciones elegidas, barra de selección, detalle de carpeta. */
+.filtro-chip,
+.buscador-multi-chip,
+.barra-seleccion-sticky,
+.carpeta-detalle-section {
+  animation: t-aparecer var(--t-desplegar) var(--t-curva) backwards;
+}
+
+/* Gráficos: las barras crecen desde la base y los anillos/tortas aparecen
+   con un pequeño zoom. */
+.barras-apiladas-barra,
+.histograma-barra {
+  transform-origin: bottom;
+  animation: t-crecer 0.6s var(--t-curva) backwards;
+}
+
+.inicio-torta-svg,
+.donut-chart svg {
+  animation: t-circulo var(--t-entrada) var(--t-curva) backwards;
+}
+
+/* Mensajes de chat nuevos, avisos y confirmaciones. */
+.chat-burbuja,
+.error-message,
+.mensaje-confirmacion-oferta {
+  animation: t-aparecer-subir var(--t-entrada) var(--t-curva) backwards;
+}
+
+/* Movimiento sutil (2026-11-03): el arco de los gauges de matcheabilidad
+   se llena desde cero (cada gauge pasa su circunferencia en --gauge-c), las
+   métricas de los paneles de facultad/admin entran escalonadas y las barras
+   de progreso crecen desde la izquierda. Los números que suben son
+   NumeroAnimado.js. Cambio de sección en empresa/facultad/admin: fundido,
+   igual que .main-content del panel del rookee. */
+@keyframes t-gauge {
+  from { stroke-dashoffset: var(--gauge-c); }
+}
+
+@keyframes t-crecer-x {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}
+
+.gauge-arco {
+  animation: t-gauge 0.9s var(--t-curva) backwards;
+}
+
+.panel-content > * {
+  animation: t-aparecer var(--t-entrada) var(--t-curva) backwards;
+}
+
+.admin-metrica {
+  animation: t-aparecer-subir var(--t-entrada) var(--t-curva) backwards;
+}
+
+.admin-metrica:nth-child(2) { animation-delay: 0.05s; }
+.admin-metrica:nth-child(3) { animation-delay: 0.1s; }
+.admin-metrica:nth-child(4) { animation-delay: 0.15s; }
+.admin-metrica:nth-child(5) { animation-delay: 0.2s; }
+
+.facultad-progreso-barra > span,
+.facultad-est-paso-barra > span,
+.facultad-est-barra-verif > span {
+  transform-origin: left;
+  animation: t-crecer-x 0.7s var(--t-curva) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-content > *,
+  .oferta-card,
+  .inicio-card,
+  .candidato-preview-card,
+  .carpeta-card,
+  .estadisticas-oferta-bloque,
+  .modal-overlay,
+  .modal-overlay > *,
+  .filtros-opciones,
+  .oferta-detalle-alumno,
+  .edicion-form,
+  .rescate-masivo-barra,
+  .buscador-select-lista,
+  .filtro-chip,
+  .buscador-multi-chip,
+  .barra-seleccion-sticky,
+  .carpeta-detalle-section,
+  .barras-apiladas-barra,
+  .histograma-barra,
+  .inicio-torta-svg,
+  .donut-chart svg,
+  .orden-lista,
+  .buscador-select-panel,
+  .chat-menu-acciones-dropdown,
+  .chat-menu-contextual,
+  .admin-mensajes,
+  .micv-desplegable ~ *,
+  .sidebar-subitems-popover,
+  .sidebar-subitems-interior,
+  .chat-burbuja,
+  .error-message,
+  .mensaje-confirmacion-oferta,
+  .gauge-arco,
+  .panel-content > *,
+  .admin-metrica,
+  .facultad-progreso-barra > span,
+  .facultad-est-paso-barra > span,
+  .facultad-est-barra-verif > span {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Desplegables de la barra lateral ("Ofertas disponibles" del rookee, "Mis
+   Ofertas" de la empresa), 2026-11-05. Antes se montaban/desmontaban de
+   golpe y lo de abajo saltaba; ahora quedan siempre montados y se abren y
+   cierran animando el alto (grid 0fr → 1fr) y la opacidad, en los dos
+   sentidos. Cerrados quedan con visibility:hidden para no recibir el foco
+   con Tab (el cambio de visibility espera a que termine el cierre). */
+.sidebar-subitems-popover {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows var(--t-desplegar) var(--t-curva),
+    opacity var(--t-desplegar) ease, visibility 0s linear var(--t-desplegar);
+}
+
+.sidebar-subitems-popover.abierto {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition: grid-template-rows var(--t-desplegar) var(--t-curva),
+    opacity var(--t-desplegar) ease, visibility 0s;
+}
+
+.sidebar-subitems-interior {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Barra minimizada: los subítems se ven siempre y sus cartelitos tienen que
+   poder salir de la columna. */
+.sidebar-colapsado .sidebar-subitems-interior {
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-subitems-popover,
+  .sidebar-subitems-popover.abierto {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Salida de los carteles (2026-11-23): salidaModales.js deja un instante el
+   cartel que React sacó, con .modal-saliendo, mientras se desvanece. Cerrar
+   dura menos que abrir (--t-cerrar) y acelera hacia el final (ease-in): se
+   siente liviano, no brusco. En el celular la hoja baja (movil.css). */
+@keyframes t-fondo-salir {
+  to { opacity: 0; }
+}
+
+@keyframes t-modal-salir {
+  to { opacity: 0; transform: translateY(4px) scale(0.99); }
+}
+
+.modal-saliendo {
+  pointer-events: none;
+  animation: t-fondo-salir var(--t-cerrar) ease-in forwards !important;
+}
+
+.modal-saliendo > * {
+  animation: t-modal-salir var(--t-cerrar) ease-in forwards !important;
+}
+
+/* Un cartel que abre otro: la copia no oscurece dos veces. */
+.modal-saliendo-sin-fondo {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+
+/* Un iframe sacado del DOM se recarga (y el blob del CV puede ya no estar). */
+.modal-saliendo iframe {
+  visibility: hidden;
+}

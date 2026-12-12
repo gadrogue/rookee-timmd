@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/favicon-16.png" />
+    <!-- Google solo muestra en los resultados un favicon de un múltiplo de 48 px. -->
+    <link rel="icon" type="image/png" sizes="48x48" href="%PUBLIC_URL%/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="%PUBLIC_URL%/favicon-96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="%PUBLIC_URL%/favicon-192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#16406B" />
+    <meta
+      name="description"
+      content="rookee es un portal de empleos para estudiantes y jóvenes profesionales de Argentina: pasantías, part-time y full-time. Armás tu CV, ves las búsquedas que encajan con vos y aplicás en un toque."
+    />
+    <link rel="canonical" href="https://rookee.ar/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="rookee" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:url" content="https://rookee.ar/" />
+    <meta property="og:title" content="rookee · Portal de empleos y pasantías para estudiantes y jóvenes profesionales" />
+    <meta property="og:description" content="Pasantías, part-time y full-time para estudiantes y jóvenes profesionales de Argentina. Que buscar trabajo no sea un trabajo." />
+    <meta property="og:image" content="https://rookee.ar/rookee-icono-app-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://rookee.ar/#organizacion",
+            "name": "rookee",
+            "alternateName": ["Rookee", "rookee.ar"],
+            "url": "https://rookee.ar/",
+            "logo": "https://rookee.ar/rookee-icono-app-512.png",
+            "description": "Portal de empleos y pasantías que conecta a estudiantes y jóvenes profesionales de Argentina con empresas.",
+            "areaServed": { "@type": "Country", "name": "Argentina" }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://rookee.ar/#sitio",
+            "name": "rookee",
+            "alternateName": "rookee · portal de empleos",
+            "url": "https://rookee.ar/",
+            "inLanguage": "es-AR",
+            "publisher": { "@id": "https://rookee.ar/#organizacion" }
+          }
+        ]
+      }
+    </script>
+    <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon-180.png" />
+    <!--
+      manifest.json provides metadata used when your web app is installed on a
+      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
+    -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Red+Hat+Display:wght@600;700;800;900&family=Red+Hat+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <!--
+      Notice the use of %PUBLIC_URL% in the tags above.
+      It will be replaced with the URL of the `public` folder during the build.
+      Only files inside the `public` folder can be referenced from the HTML.
+
+      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
+      work correctly both with client-side routing and a non-root public URL.
+      Learn how to configure a non-root public URL by running `npm run build`.
+    -->
+    <title>rookee · Portal de empleos y pasantías para estudiantes y jóvenes profesionales</title>
+    <!-- Tema claro/oscuro antes de que cargue React, para que no parpadee
+         (misma lógica que src/tema.js). -->
+    <script>
+      (function () {
+        try {
+          var p = localStorage.getItem('rookee-tema') || 'claro';
+          var oscuro = p === 'oscuro' || (p === 'sistema' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.setAttribute('data-tema', oscuro ? 'oscuro' : 'claro');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <h1>rookee · Portal de empleos para estudiantes y jóvenes profesionales</h1>
+      <p>rookee conecta a estudiantes y jóvenes profesionales de Argentina con empresas que buscan pasantes, part-time y full-time. Armás tu CV, ves las búsquedas que encajan con tu perfil y aplicás en un toque. Las empresas publican búsquedas y revisan a los rookees compatibles.</p>
+      <p>Para usar rookee hace falta activar JavaScript.</p>
+    </noscript>
+    <div id="root"></div>
+    <!--
+      This HTML file is a template.
+      If you open it directly in the browser, you will see an empty page.
+
+      You can add webfonts, meta tags, or analytics to this file.
+      The build step will place the bundled scripts into the <body> tag.
+
+      To begin the development, run `npm start` or `yarn start`.
+      To create a production bundle, use `npm run build` or `yarn build`.
+    -->
+  </body>
+</html>

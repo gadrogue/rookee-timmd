@@ -1,0 +1,1017 @@
+/* "Mi CV" del rookee — rediseño de la Ronda 68 (2026-11-04), ver MiCV.js.
+   Todo con tokens (index.css) para que funcione en claro y en oscuro; los
+   bloques de color de marca con texto blanco usan --marca-*. Clases con
+   prefijo micv- para no chocar con PanelAlumno.css/PanelEmpresa.css (CRA
+   los junta en un solo bundle). */
+
+.micv {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.micv-nota {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--neutral-600);
+}
+
+.micv-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--blue-700);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.micv-link:hover {
+  color: var(--blue-900);
+}
+
+.micv-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+  padding: 2px 9px;
+  background: var(--blue-100);
+  color: var(--blue-900);
+  border: 1px solid var(--blue-100);
+  white-space: nowrap;
+}
+
+/* --- Cabecera: tus CVs + descargar --------------------------------------- */
+
+.micv-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.micv-cabecera .btn-primario {
+  align-self: center;
+}
+
+.micv-cvs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.micv-cvs-rotulo {
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.micv-cv {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--neutral-300);
+  background: var(--neutral-0);
+  padding: 0 4px;
+}
+
+.micv-cv.activo {
+  border-color: var(--marca-700);
+  background: var(--marca-700);
+}
+
+.micv-cv-nombre {
+  background: none;
+  border: none;
+  padding: 0 10px;
+  height: 100%;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neutral-700);
+  cursor: pointer;
+}
+
+.micv-cv.activo .micv-cv-nombre {
+  color: #fff;
+  cursor: default;
+}
+
+.micv-cv-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--radius-circle);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.micv-cv-icono:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.micv-cv-icono .icon-inline-standalone {
+  width: 15px;
+  height: 15px;
+}
+
+.micv-cv-nuevo {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--neutral-300);
+  background: transparent;
+  color: var(--blue-700);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.micv-cv-nuevo:hover:not(:disabled) {
+  border-color: var(--blue-500);
+}
+
+.micv-renombrar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.micv-renombrar input {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-pill);
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+  font: inherit;
+  font-size: 13px;
+}
+
+/* --- Layout: panel + vista previa fija ----------------------------------- */
+
+.micv-layout {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.micv-panel {
+  flex: 1 1 360px;
+  max-width: 440px;
+  min-width: 0;
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-xl);
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.micv-preview {
+  flex: 999 1 420px;
+  min-width: 0;
+  position: sticky;
+  top: var(--micv-top, 90px);
+  height: var(--micv-alto, 70vh);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px 16px;
+  border-radius: var(--radius-xl);
+  background: var(--neutral-200);
+}
+
+@media (max-width: 900px) {
+  .micv-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .micv-panel {
+    max-width: none;
+  }
+
+  .micv-preview {
+    position: static;
+    height: auto;
+  }
+
+  .micv-hoja-area {
+    max-height: 80vh;
+  }
+}
+
+/* --- Pestañas Diseño / Contenido ------------------------------------------ */
+
+.micv-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--neutral-100);
+}
+
+.micv-tabs button {
+  height: 38px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--neutral-600);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.micv-tabs button.activo {
+  background: var(--neutral-0);
+  color: var(--blue-900);
+  box-shadow: var(--shadow-sm);
+}
+
+.micv-grupos,
+.micv-secciones {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.micv-secciones {
+  gap: 12px;
+}
+
+.micv-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.micv-panel .micv-grupo-titulo {
+  margin: 0;
+  font-family: 'Red Hat Display', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--blue-900);
+}
+
+/* Plantillas con miniatura real (la hoja a 150px de ancho). */
+.micv-plantillas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.micv-plantilla {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-lg);
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--t-estado), background var(--t-estado);
+}
+
+.micv-plantilla:hover {
+  border-color: var(--blue-500);
+}
+
+.micv-plantilla.seleccionada {
+  border-color: var(--marca-700);
+  box-shadow: inset 0 0 0 1px var(--marca-700);
+  background: var(--blue-50);
+}
+
+.micv-miniatura {
+  position: relative;
+  width: 132px;
+  height: 187px;
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  pointer-events: none;
+}
+
+.micv-miniatura iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 794px;
+  height: 1123px;
+  border: none;
+  transform: scale(0.1663);
+  transform-origin: top left;
+}
+
+.micv-plantilla-nombre {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.micv-plantilla-desc {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--neutral-600);
+}
+
+/* Colores */
+.micv-paleta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.micv-color {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: var(--radius-circle);
+  border: 2px solid var(--neutral-0);
+  box-shadow: 0 0 0 1px var(--neutral-300);
+  cursor: pointer;
+}
+
+.micv-color.seleccionado {
+  box-shadow: 0 0 0 2px var(--blue-700);
+}
+
+.micv-color-otro {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+  font-size: 13px;
+  color: var(--neutral-700);
+}
+
+.micv-color-otro input[type='color'] {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  background: none;
+  cursor: pointer;
+}
+
+/* Tipografías: cada nombre escrito en su propia letra. */
+.micv-fuentes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.micv-fuente {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-lg);
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+  text-align: left;
+  cursor: pointer;
+}
+
+.micv-fuente:hover {
+  border-color: var(--blue-500);
+}
+
+.micv-fuente.seleccionada {
+  border-color: var(--marca-700);
+  box-shadow: inset 0 0 0 1px var(--marca-700);
+  background: var(--blue-50);
+}
+
+.micv-fuente-muestra {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.micv-fuente-mas {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--neutral-700);
+}
+
+.micv-fuente-detalle {
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+
+/* Orden de las secciones */
+.micv-desplegable {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.micv-chevron {
+  color: var(--neutral-600);
+  transition: transform var(--t-desplegar) var(--t-curva);
+}
+
+.micv-chevron.abierto {
+  transform: rotate(180deg);
+}
+
+.micv-orden {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.micv-orden.una-columna {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.micv-orden-columna {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 64px;
+  padding: 10px;
+  border: 1px dashed var(--neutral-300);
+  border-radius: var(--radius-md);
+}
+
+.micv-orden-titulo {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--neutral-600);
+}
+
+.micv-orden-vacia {
+  padding: 8px;
+  font-size: 12.5px;
+  text-align: center;
+  color: var(--neutral-600);
+}
+
+.micv-orden-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-sm);
+  background: var(--blue-50);
+  color: var(--neutral-900);
+  font-size: 13px;
+  cursor: grab;
+  user-select: none;
+}
+
+.micv-orden-chip.arrastrando {
+  opacity: 0.4;
+  border-color: var(--blue-500);
+}
+
+.micv-orden-handle {
+  color: var(--neutral-600);
+}
+
+.micv-restablecer {
+  align-self: flex-start;
+  font-size: 13px;
+}
+
+/* --- Contenido: una tarjeta por sección ----------------------------------- */
+
+.micv-seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-lg);
+  background: var(--neutral-0);
+}
+
+.micv-seccion.sacada {
+  background: var(--neutral-50);
+}
+
+.micv-seccion.sacada .micv-seccion-titulos strong {
+  color: var(--neutral-600);
+}
+
+.micv-seccion-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.micv-seccion-titulos {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.micv-seccion-titulos strong {
+  font-size: 14.5px;
+  color: var(--neutral-900);
+}
+
+.micv-seccion-titulos span {
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+
+.micv-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 4px 0;
+  border: none;
+  background: none;
+  color: var(--neutral-700);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.micv-switch {
+  display: inline-flex;
+  align-items: center;
+  width: 40px;
+  height: 24px;
+  padding: 3px;
+  box-sizing: border-box;
+  border-radius: var(--radius-pill);
+  background: var(--neutral-300);
+  transition: background var(--t-estado);
+}
+
+.micv-switch.encendido {
+  background: var(--marca-700);
+}
+
+.micv-switch-perilla {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-circle);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform var(--t-estado);
+}
+
+.micv-switch.encendido .micv-switch-perilla {
+  transform: translateX(16px);
+}
+
+.micv-seccion-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* "Mi texto | Versión IA | Retocada": siempre debajo del título, a todo el
+   ancho, con las opciones del mismo tamaño. */
+.micv-segmentado {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--neutral-100);
+}
+
+.micv-segmentado button {
+  flex: 1 1 0;
+  height: 30px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--neutral-700);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.micv-segmentado button.activo {
+  background: var(--marca-700);
+  color: #fff;
+}
+
+.micv-segmentado button:disabled {
+  cursor: progress;
+}
+
+.micv-texto {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--neutral-50);
+  color: var(--neutral-900);
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-line;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.micv-texto-editable {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  max-height: none;
+  min-height: 64px;
+  border: 1px solid var(--neutral-200);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  resize: none;
+  overflow: hidden;
+}
+
+.micv-texto-editable:focus {
+  outline: none;
+  border-color: var(--blue-500);
+  background: var(--neutral-0);
+  box-shadow: 0 0 0 3px var(--blue-100);
+}
+
+.micv-ayuda {
+  margin-top: -4px;
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+
+.micv-texto-vacio {
+  color: var(--neutral-600);
+  font-style: italic;
+}
+
+/* Botones de cada tarjeta (Editar / Cambio con IA, Guardar / Cancelar,
+   Aplicar / Cancelar): siempre del mismo tamaño y ocupando todo el ancho del
+   cuadro de texto. */
+.micv-seccion-botones {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.micv-seccion-botones .btn-secundario-outline,
+.micv-seccion-botones .btn-primario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+  padding-left: 10px;
+  padding-right: 10px;
+  box-sizing: border-box;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.micv-pedido {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.micv-pedido input {
+  width: 100%;
+  height: 34px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+  font: inherit;
+  font-size: 13px;
+}
+
+.micv-aviso-seccion {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--blue-50);
+  color: var(--blue-900);
+  font-size: 12.5px;
+}
+
+/* --- Historial ------------------------------------------------------------ */
+
+.micv-historial {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.micv-historial-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.micv-version {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-lg);
+  background: var(--neutral-0);
+}
+
+.micv-version.viendo {
+  border-color: var(--marca-700);
+  box-shadow: inset 0 0 0 1px var(--marca-700);
+  background: var(--blue-50);
+}
+
+.micv-version-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--neutral-900);
+}
+
+.micv-version-fecha {
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+
+.micv-version-resumen {
+  font-size: 13px;
+  color: var(--neutral-700);
+}
+
+.micv-version-acciones {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* --- Vista previa ---------------------------------------------------------- */
+
+.micv-preview-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.micv-preview-titulos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.micv-preview-titulos strong {
+  font-family: 'Red Hat Display', sans-serif;
+  font-size: 15px;
+  color: var(--blue-900);
+}
+
+.micv-preview-paginas {
+  font-size: 12.5px;
+  color: var(--neutral-700);
+}
+
+.micv-preview-controles {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.micv-zoom {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-pill);
+  background: var(--neutral-0);
+  overflow: hidden;
+}
+
+.micv-zoom button {
+  height: 100%;
+  min-width: 32px;
+  padding: 0 8px;
+  border: none;
+  background: transparent;
+  color: var(--neutral-700);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.micv-zoom button:hover:not(:disabled) {
+  background: var(--blue-50);
+  color: var(--blue-900);
+}
+
+.micv-zoom button:disabled {
+  color: var(--neutral-300);
+  cursor: default;
+}
+
+.micv-zoom .micv-zoom-valor {
+  min-width: 108px;
+  font-size: 12.5px;
+  border-left: 1px solid var(--neutral-200);
+}
+
+.micv-zoom input[type='range'] {
+  width: 130px;
+  margin: 0 4px;
+  accent-color: var(--marca-700);
+  cursor: pointer;
+}
+
+/* Deshacer / rehacer + guardar / descartar */
+.micv-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.micv-pasos {
+  display: inline-flex;
+  height: 32px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-pill);
+  background: var(--neutral-0);
+  overflow: hidden;
+}
+
+.micv-pasos button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  border: none;
+  background: transparent;
+  color: var(--neutral-900);
+  cursor: pointer;
+}
+
+.micv-pasos button + button {
+  border-left: 1px solid var(--neutral-200);
+}
+
+.micv-pasos button:hover:not(:disabled) {
+  background: var(--blue-50);
+  color: var(--blue-900);
+}
+
+.micv-pasos button:disabled {
+  color: var(--neutral-300);
+  cursor: default;
+}
+
+.micv-rehacer {
+  transform: scaleX(-1);
+}
+
+.micv-estado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-lg);
+  background: var(--neutral-0);
+  color: var(--neutral-700);
+  font-size: 13px;
+}
+
+.micv-estado-acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.micv-aviso {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue-900);
+}
+
+.micv-aviso.error {
+  color: var(--error-700);
+}
+
+/* La hoja ocupa todo el ancho de la columna y se scrollea por dentro. La
+   barra vertical se ve siempre; la horizontal aparece solo cuando el zoom
+   hace la hoja más ancha que la columna (pedido de Gonzalo, Ronda 69). */
+.micv-hoja-area {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: scroll;
+  padding: 2px 16px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--neutral-500) transparent;
+}
+
+.micv-hoja-area::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.micv-hoja-area::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--neutral-500);
+  border: 2px solid var(--neutral-200);
+}
+
+.micv-hoja-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.micv-hoja {
+  position: relative;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  background: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+.micv-hoja iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: none;
+  transform-origin: top left;
+}
+
+.micv-hoja iframe.solo-lectura {
+  pointer-events: none;
+}
+
+.micv-corte {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 2px dashed var(--blue-500);
+  pointer-events: none;
+}
+
+.micv-corte span {
+  position: absolute;
+  right: 8px;
+  top: 4px;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--marca-700);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
